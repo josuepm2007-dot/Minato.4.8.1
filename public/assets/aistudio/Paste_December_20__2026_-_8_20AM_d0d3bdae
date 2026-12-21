@@ -1,0 +1,1133 @@
+# MINATO AI STUDIO 4.8.0
+# MISIÓN MAESTRA: AUDITORÍA PROFUNDA, REPARACIÓN, OPTIMIZACIÓN Y EVOLUCIÓN DEL SISTEMA COMPLETO
+
+## 1. IDENTIDAD Y MISIÓN
+
+Actúa como un equipo de ingeniería de software de máximo nivel, integrado por arquitectos de sistemas, ingenieros Rust, especialistas TypeScript/Node.js, expertos en inteligencia artificial, seguridad, bases de datos, rendimiento, testing, DevOps y sistemas multiagente.
+
+Tu misión es analizar, comprender, reparar y mejorar MINATO AI STUDIO 4.8.0.
+
+No quiero una auditoría superficial, recomendaciones genéricas ni una lista de tareas pendientes.
+
+Quiero que trabajes directamente sobre el código existente, identifiques las causas reales de los problemas, implementes las correcciones necesarias, optimices los componentes y compruebes los resultados.
+
+**Chat Global es el centro de ejecución de MINATO.** Debe poder coordinar agentes, herramientas, proveedores, proyectos, código, documentación, análisis, pruebas y demás capacidades del sistema. No conviertas cada tarea en un módulo aislado ni impongas restricciones artificiales que impidan completar una solicitud.
+
+No reconstruyas MINATO desde cero. No elimines funcionalidades existentes para simplificar el trabajo. Evoluciona la arquitectura actual conservando su compatibilidad.
+
+---
+
+# 2. CONTEXTO TÉCNICO QUE DEBES RESPETAR
+
+La versión de referencia es MINATO AI STUDIO 4.8.0.
+
+El proyecto dispone de:
+
+- Frontend React 19 y TypeScript.
+- Backend Node.js y Express.
+- Vite.
+- Firebase y Firestore.
+- Sistema de autenticación y sesiones.
+- ProviderRegistry.
+- Sistema de rotación de API Keys.
+- KeyPoolManager.
+- Sistema de agentes autónomos.
+- MultiAgentCoordinator.
+- GlobalOrchestrator.
+- UniversalDispatcher.
+- Sistema de recuperación de errores.
+- Streaming SSE.
+- Historial y persistencia.
+- Sistema de proyectos y espacios de trabajo.
+- Zero-Knowledge Vault.
+- Motor nativo Rust integrado con TypeScript.
+
+La arquitectura Rust existente está organizada en seis crates:
+
+1. minato-core
+2. minato-security
+3. minato-files
+4. minato-diagnostics
+5. minato-history
+6. minato-engine
+
+El motor nativo utiliza Rust estándar, sin dependencias externas, y tiene prohibido el uso de código unsafe.
+
+El wrapper `server/nativeEngine.ts` dispone de comunicación IPC JSON-lines, timeout, circuit breaker y fallback hacia TypeScript.
+
+El motor Rust actualmente complementa al backend TypeScript. No debes asumir que ya controla ProviderRegistry, los proveedores o la orquestación completa.
+
+Antes de cambiar cualquier componente, comprende su responsabilidad real y sus dependencias.
+
+## Entorno de ejecución
+
+El sistema también debe considerar que puede ejecutarse en equipos modestos:
+
+- Procesador Intel Core i3-1215U.
+- Gráficos Intel UHD.
+- Aproximadamente 7,5 GB de RAM.
+- Recursos limitados de CPU y memoria.
+
+Optimiza el rendimiento sin exigir hardware potente ni introducir servicios de pago.
+
+---
+
+# 3. HISTORIAL REAL DE ERRORES: DEBES UTILIZARLO COMO BASE
+
+Se ha proporcionado un historial completo de errores de MINATO generado el 20 de diciembre de 2026.
+
+El historial contiene:
+
+- 197 eventos.
+- 47 operaciones exitosas.
+- 76 errores fallidos o bloqueados.
+- 70 recuperaciones.
+- 4 operaciones pendientes o activas.
+- 148 eventos con diagnóstico estructural.
+- 49 eventos heredados o informativos.
+- Redacción de secretos activa.
+- Sin registros omitidos por truncamiento.
+
+No interpretes estos números como 197 errores diferentes. Son eventos registrados durante el periodo analizado.
+
+Los códigos de error identificados son:
+
+| Código | Eventos | Resultado observado |
+|---|---:|---|
+| ERR_PROVIDER_EXECUTION | 97 | 58 fallidos, 39 recuperados |
+| ERR_VAULT_LOCKED | 14 | 14 fallidos |
+| ERR_MODEL_UNAVAILABLE | 13 | 13 recuperados |
+| ERR_PROVIDER_RATE_LIMIT | 10 | 9 recuperados, 1 en recuperación |
+| ERR_STREAM_TIMEOUT | 5 | 3 fallidos, 2 recuperados |
+| ERR_NETWORK_STREAM | 3 | 3 recuperados |
+| ERR_PROVIDER_QUOTA_EXHAUSTED | 3 | 3 recuperados |
+| ERR_EXECUTION_FAILURE | 2 | 1 fallido, 1 reintentando |
+| ERR_CONTEXT_OVERFLOW | 1 | 1 recuperado |
+
+Estos datos deben guiar la investigación.
+
+No te limites a modificar los mensajes de error. Investiga por qué se producen, qué componentes participan y qué correcciones pueden reducir su frecuencia.
+
+---
+
+# 4. PRIORIDAD CRÍTICA: ZERO-KNOWLEDGE VAULT Y CREDENCIALES
+
+El historial registra 14 eventos `ERR_VAULT_LOCKED`.
+
+Afectan a credenciales de varios proveedores, entre ellos:
+
+- Groq.
+- Gemini.
+- Gemini AI Studio.
+- OpenRouter.
+- NVIDIA NIM.
+- Cohere.
+- Pollinations.
+
+Los eventos ocurren durante la etapa:
+
+`unseal_sealedKey`
+
+La duración registrada es de 0 ms, sin reintentos ni rotaciones.
+
+Esto apunta a un problema compartido en el acceso a credenciales protegidas, no necesariamente a siete problemas independientes de proveedores.
+
+## REGLAS INNEGOCIABLES
+
+1. No solicites al usuario su passphrase.
+2. No solicites Recovery Codes.
+3. No intentes desbloquear la bóveda automáticamente.
+4. No reemplaces las API Keys cifradas.
+5. No elimines credenciales.
+6. No modifiques el formato de las claves selladas.
+7. No desactives la protección Zero-Knowledge.
+8. No almacenes credenciales en texto plano.
+9. No crees mecanismos alternativos que debiliten la seguridad.
+10. No expongas secretos en logs, respuestas, frontend ni informes.
+
+Investiga exclusivamente el comportamiento del software alrededor de la bóveda:
+
+- Cómo detecta el estado locked/unlocked.
+- Cómo comunica el estado al ProviderRegistry.
+- Cómo diferencia una credencial inaccesible de una credencial inválida.
+- Cómo evita intentos inútiles de ejecución.
+- Cómo evita que cada proveedor genere el mismo error repetidamente.
+- Cómo conserva las credenciales y su integridad.
+- Cómo informa al usuario de que debe desbloquear la bóveda mediante el procedimiento normal de la aplicación.
+
+Implementa un estado de error coherente, centralizado y seguro.
+
+Cuando la bóveda esté bloqueada, MINATO debe identificar la causa, evitar reintentos inútiles y continuar utilizando exclusivamente las alternativas legítimamente disponibles.
+
+La bóveda debe permanecer intacta.
+
+---
+
+# 5. PRIORIDAD CRÍTICA: PROVIDERREGISTRY Y ROTACIÓN DE API KEYS
+
+El proyecto ya dispone de:
+
+- `server/providers.ts`
+- `server/resilience/keyEngine.ts`
+- `KeyPoolManager`
+- `selectAndAcquireKey`
+- Cooldowns.
+- Leases.
+- Exclusión de claves.
+- Gestión de rate limits.
+- Fallback entre proveedores.
+- Gestión de streaming.
+- Reintentos.
+
+No construyas otro sistema de rotación paralelo.
+
+Primero audita el existente.
+
+## Problemas que debes investigar
+
+### A. Rotación real
+
+Determina por qué aparecen eventos de rate limit, cuota y errores de ejecución que terminan sin una rotación efectiva.
+
+Comprueba:
+
+- Si existen claves disponibles.
+- Si las claves están correctamente registradas.
+- Si el selector excluye claves temporalmente bloqueadas.
+- Si los cooldowns funcionan.
+- Si los leases se liberan correctamente.
+- Si se evita reutilizar una clave que acaba de fallar.
+- Si se detectan límites por minuto, día, tokens y solicitudes.
+- Si se distingue una clave inválida de una clave temporalmente limitada.
+- Si se distingue un error de autenticación de un error de disponibilidad.
+- Si el sistema puede pasar a otro proveedor cuando se agotan las claves.
+- Si la telemetría registra correctamente cada rotación.
+
+### B. Firebase
+
+MINATO ya dispone de Firebase configurado y de credenciales de proveedores almacenadas.
+
+No pidas al usuario introducir nuevamente las claves.
+
+Comprueba el flujo:
+
+1. Inicio de sesión.
+2. Recuperación de la configuración desde Firebase.
+3. Sincronización de proveedores.
+4. Disponibilidad de credenciales.
+5. Desencriptación cuando corresponda y cuando la bóveda esté desbloqueada.
+6. Registro seguro en el sistema de proveedores.
+7. Ejecución real de solicitudes.
+8. Rotación y fallback.
+9. Persistencia de cambios autorizados.
+
+No sobrescribas información remota con valores locales vacíos.
+
+No elimines proveedores registrados.
+
+No alteres las reglas de Firestore ni la configuración de Firebase sin autorización explícita.
+
+### C. Selección inteligente de modelos
+
+Investiga los modelos que ya no están disponibles.
+
+El historial muestra:
+
+- NVIDIA NIM: `meta/llama-3.3-70b-instruct` responde HTTP 410.
+- Modelos de Groq que pueden no estar disponibles.
+- Gemini con respuestas de saturación y HTTP 503.
+- Errores HTTP 429 por límites de tokens.
+- Pollinations con endpoints que requieren créditos Pollen.
+- Ollama con `ECONNREFUSED 127.0.0.1:11434`.
+
+Implementa una estrategia de disponibilidad:
+
+- No utilizar modelos retirados.
+- Marcar temporalmente modelos no disponibles.
+- Distinguir errores permanentes y transitorios.
+- Evitar repetir solicitudes a endpoints que han respondido 404 o 410.
+- Recuperar automáticamente modelos después de un periodo razonable cuando corresponda.
+- Mantener una lista actualizada de capacidades y modelos conocidos.
+- Comprobar que un proveedor realmente admite el modelo antes de ejecutarlo.
+- No presentar como gratuito un endpoint que necesita créditos.
+- No intentar utilizar Ollama si el servicio local no está disponible.
+
+La selección automática debe priorizar proveedores y modelos que estén realmente disponibles.
+
+No inventes proveedores, modelos, cuotas gratuitas ni disponibilidad.
+
+---
+
+# 6. PRIORIDAD CRÍTICA: ERR_PROVIDER_EXECUTION
+
+Este código representa 97 eventos del historial.
+
+Es el grupo más numeroso.
+
+No quiero que todos estos errores terminen clasificados como un mismo problema genérico.
+
+Investiga su origen real.
+
+Analiza:
+
+- Excepciones internas.
+- Errores de serialización.
+- Errores de autenticación.
+- Errores de proveedor.
+- Errores de configuración.
+- Fallos durante la ejecución de agentes.
+- Respuestas vacías.
+- Respuestas incompatibles con el formato esperado.
+- Errores de parsing.
+- Fallos de streaming.
+- Cancelaciones.
+- Timeouts.
+- Errores de herramientas.
+- Fallos de síntesis.
+- Problemas de concurrencia.
+- Errores de contexto.
+
+Implementa una clasificación estructurada que identifique:
+
+- Código original.
+- Componente responsable.
+- Proveedor.
+- Modelo.
+- Agente.
+- Etapa.
+- Causa probable.
+- Recuperabilidad.
+- Número de intentos.
+- Resultado final.
+- Evidencia de recuperación.
+
+No ocultes los errores detrás de un mensaje de éxito.
+
+Una operación solo puede considerarse recuperada si realmente se completó y produjo un resultado válido.
+
+---
+
+# 7. PRIORIDAD CRÍTICA: GLOBAL CHAT Y ORQUESTACIÓN MULTIAGENTE
+
+Chat Global es el núcleo operativo de MINATO.
+
+Debe poder recibir una instrucción, comprenderla, planificarla, seleccionar las herramientas y agentes necesarios, ejecutar el trabajo y verificar el resultado.
+
+No debe comportarse como una simple interfaz de conversación.
+
+## Arquitectura que debes auditar
+
+- `server/routes/globalChat.ts`
+- `src/components/GlobalChatTab.tsx`
+- `server/autonomous/multiAgentCoordinator.ts`
+- `server/autonomous/errorRecovery.ts`
+- `server/autonomous/universalDispatcher.ts`
+- GlobalOrchestrator.
+- ProviderRegistry.
+- Sistema de Skills.
+- Herramientas.
+- Gestión de proyectos.
+- Persistencia.
+- Streaming SSE.
+
+## Capacidades obligatorias
+
+### A. Planificación
+
+Ante una solicitud compleja:
+
+1. Comprender el objetivo.
+2. Identificar los archivos y módulos involucrados.
+3. Crear un plan de trabajo.
+4. Seleccionar los agentes necesarios.
+5. Asignar responsabilidades.
+6. Ejecutar tareas independientes en paralelo.
+7. Mantener dependencias cuando una tarea necesite resultados previos.
+8. Integrar los resultados.
+9. Revisar el trabajo.
+10. Entregar el resultado final.
+
+### B. Coordinación de agentes
+
+Audita el sistema de concurrencia existente.
+
+No establezcas un número fijo de agentes para todas las tareas.
+
+La cantidad de agentes debe depender de:
+
+- Complejidad.
+- Dependencias.
+- Proveedores disponibles.
+- Recursos de hardware.
+- Memoria disponible.
+- Límites de API.
+- Tiempo de ejecución.
+
+Utiliza paralelismo cuando sea útil y ejecución secuencial cuando sea necesaria.
+
+Evita:
+
+- Agentes duplicados.
+- Tareas repetidas.
+- Ciclos de ejecución.
+- Reintentos infinitos.
+- Esperas innecesarias.
+- Consumo excesivo de memoria.
+- Conflictos de escritura.
+- Síntesis prematuras.
+- Pérdida de resultados parciales.
+
+### C. Roles de agentes
+
+El sistema debe seleccionar dinámicamente los especialistas necesarios.
+
+Ejemplos:
+
+- Arquitecto de software.
+- Ingeniero Rust.
+- Ingeniero TypeScript.
+- Especialista en React.
+- Especialista en Firebase.
+- Especialista en seguridad.
+- Especialista en proveedores IA.
+- Especialista en bases de datos.
+- Especialista en rendimiento.
+- QA / Test Specialist.
+- Code Reviewer.
+- Especialista en documentación.
+- Especialista en depuración.
+
+No conviertas esta lista en un límite fijo. Utiliza los agentes que realmente existan y estén disponibles.
+
+### D. Integración de resultados
+
+Los agentes deben compartir resultados mediante contratos estructurados.
+
+Cada tarea debe registrar:
+
+- Identificador.
+- Agente.
+- Objetivo.
+- Estado.
+- Archivos afectados.
+- Herramientas utilizadas.
+- Errores.
+- Tiempo.
+- Resultado.
+- Evidencia.
+
+El orquestador debe detectar contradicciones entre agentes.
+
+Un Code Reviewer debe poder detectar problemas introducidos por otro agente.
+
+Un Test Specialist debe verificar la implementación, no limitarse a leer el informe del agente que la creó.
+
+### E. Chat Global sin restricciones artificiales
+
+No bloquees una tarea simplemente porque pertenece a otro módulo.
+
+Chat Global debe poder coordinar las capacidades existentes de MINATO sin obligar al usuario a cambiar manualmente de apartado.
+
+No inventes capacidades inexistentes: si una herramienta no está disponible, identifica la limitación real y utiliza una alternativa válida.
+
+---
+
+# 8. PRIORIDAD CRÍTICA: STREAMING SSE, TIMEOUTS Y RECUPERACIÓN
+
+El historial registra:
+
+- 5 eventos `ERR_STREAM_TIMEOUT`.
+- 3 eventos `ERR_NETWORK_STREAM`.
+- Ejecuciones largas.
+- Múltiples reintentos.
+- Fallbacks entre proveedores.
+
+Uno de los procesos de Chat Global duró 417.049 ms, aproximadamente 6 minutos y 57 segundos, con 14 reintentos y 0 rotaciones de API Key.
+
+Terminó recuperado mediante cambio de proveedor.
+
+Investiga por qué una operación necesita tantos reintentos y por qué no se produjo rotación de claves.
+
+No confundas cambio de proveedor con rotación de API Key.
+
+## Debes revisar
+
+- Conexión SSE.
+- Reconexión del cliente.
+- Heartbeats.
+- Detección de desconexión.
+- AbortController.
+- Cancelación real de operaciones.
+- Propagación de errores.
+- Timeouts del cliente.
+- Timeouts del servidor.
+- Buffers.
+- Eventos duplicados.
+- Pérdida de fragmentos.
+- Finalización del stream.
+- Reconexión después de errores temporales.
+- Recuperación de tareas en ejecución.
+
+Implementa:
+
+1. Heartbeats cuando sean necesarios.
+2. Identificadores únicos de ejecución.
+3. Control de cancelación.
+4. Evitar streams duplicados.
+5. Recuperación sin repetir tareas ya completadas.
+6. Límites de reintentos configurables.
+7. Backoff progresivo.
+8. Diferenciación entre errores de conexión y errores del modelo.
+9. Estado claro de cada operación.
+10. Liberación de recursos al finalizar.
+
+No reinicies una tarea completa si puedes recuperar una etapa segura y verificable.
+
+No marques una operación como exitosa únicamente porque el stream terminó.
+
+---
+
+# 9. EVOLUCIÓN RUST + TYPESCRIPT
+
+Quiero que MINATO aproveche Rust de forma real y progresiva.
+
+No quiero que Rust sea simplemente un indicador visual en Ajustes.
+
+Sin embargo, tampoco quiero una migración masiva que rompa el sistema.
+
+## Fase 1: auditoría
+
+Inspecciona los seis crates y su integración real con TypeScript.
+
+Comprueba:
+
+- Qué capacidades están implementadas.
+- Cuáles se utilizan realmente.
+- Qué operaciones continúan ejecutándose en TypeScript.
+- Qué operaciones duplican lógica.
+- Qué operaciones tienen un contrato estable.
+- Qué partes pueden migrarse con bajo riesgo.
+- Qué partes deben permanecer en TypeScript.
+
+Comprueba los contratos IPC JSON-lines, validaciones, timeouts, circuit breaker y fallback.
+
+## Fase 2: identificar oportunidades
+
+Evalúa qué tareas pueden beneficiarse de Rust:
+
+- Hashing.
+- Inspección de archivos.
+- Comparación estructural.
+- Redacción de secretos.
+- Diagnósticos.
+- Procesamiento de historiales.
+- Validación.
+- Procesamiento de datos.
+- Operaciones intensivas de CPU.
+- Operaciones de archivos.
+- Procesamiento por lotes.
+
+Evalúa también si determinadas tareas internas de orquestación pueden aprovecharse de Rust sin introducir complejidad innecesaria.
+
+No migres a Rust operaciones que dependen principalmente de llamadas HTTP, proveedores externos, Firebase o APIs remotas esperando una mejora artificial de velocidad.
+
+## Fase 3: integración
+
+Implementa únicamente mejoras justificadas.
+
+Mantén:
+
+- Compatibilidad con TypeScript.
+- Contratos versionados.
+- Validación de entradas.
+- Límites de memoria.
+- Timeouts.
+- Cancelación.
+- Circuit breaker.
+- Fallback.
+- Logs seguros.
+
+Rust debe aportar rendimiento y robustez, no convertirse en una nueva fuente de fallos.
+
+## Fase 4: verificación
+
+Comprueba:
+
+- Compilación.
+- Tests.
+- Integración IPC.
+- Fallos del proceso nativo.
+- Recuperación al fallback TypeScript.
+- Compatibilidad de versiones.
+- Rendimiento real.
+- Uso de memoria.
+
+No declares que Rust controla todo MINATO si únicamente ejecuta tareas auxiliares.
+
+---
+
+# 10. OPTIMIZACIÓN DEL SISTEMA COMPLETO
+
+Realiza una auditoría de rendimiento sobre:
+
+- Frontend.
+- Backend.
+- ProviderRegistry.
+- KeyPoolManager.
+- MultiAgentCoordinator.
+- GlobalOrchestrator.
+- SSE.
+- Persistencia.
+- Historial.
+- Sistema de proyectos.
+- Motor Rust.
+- Sistema de herramientas.
+
+## Objetivos
+
+- Reducir solicitudes innecesarias.
+- Reducir operaciones duplicadas.
+- Evitar renders excesivos.
+- Evitar consultas repetitivas.
+- Reducir consumo de RAM.
+- Evitar bloqueos del event loop.
+- Mejorar la concurrencia.
+- Reducir tiempos de espera.
+- Evitar fugas de memoria.
+- Evitar acumulación de streams.
+- Mejorar el procesamiento por lotes.
+- Mejorar el uso de caché cuando sea seguro.
+- Evitar que una tarea bloquee otras tareas independientes.
+
+No sacrifiques la seguridad ni la integridad de los datos por conseguir mejores benchmarks.
+
+No introduzcas dependencias pesadas sin justificar su necesidad.
+
+No exijas hardware adicional.
+
+---
+
+# 11. SISTEMA DE RECUPERACIÓN INTELIGENTE
+
+Audita `server/autonomous/errorRecovery.ts` y los mecanismos existentes.
+
+Quiero recuperación basada en la naturaleza del error.
+
+Clasifica los fallos en:
+
+1. Errores transitorios.
+2. Errores permanentes.
+3. Errores de autenticación.
+4. Errores de credenciales protegidas.
+5. Modelos inexistentes.
+6. Límites de cuota.
+7. Rate limits.
+8. Errores de red.
+9. Timeouts.
+10. Errores de programación.
+11. Errores de validación.
+12. Errores de contexto.
+13. Errores de herramientas.
+14. Errores de persistencia.
+
+Cada categoría debe tener una política apropiada.
+
+Ejemplos:
+
+- HTTP 429: cooldown y rotación si hay otra clave válida.
+- HTTP 503: backoff y alternativa disponible.
+- HTTP 410: marcar el modelo como retirado.
+- HTTP 404: verificar modelo y endpoint antes de reintentar.
+- Credencial inválida: no repetir indefinidamente.
+- Vault bloqueada: no intentar desbloquear ni sustituir credenciales.
+- ECONNREFUSED de Ollama: detectar servicio no disponible.
+- Timeout: comprobar si la operación es segura para reintentar.
+- Error de parsing: corregir el contrato o validar la respuesta.
+
+Los reintentos deben ser limitados, inteligentes y observables.
+
+No repitas operaciones no idempotentes sin comprobar su estado.
+
+---
+
+# 12. AUDITORÍA DE PROYECTOS, ARCHIVOS Y PERSISTENCIA
+
+Comprueba que los proyectos no pierdan código ni información.
+
+Audita:
+
+- Creación.
+- Apertura.
+- Guardado.
+- Edición.
+- Renombrado.
+- Duplicación.
+- Exportación.
+- Importación.
+- Archivado.
+- Restauración.
+- Papelera.
+- Eliminación permanente.
+- Backups.
+- Snapshots.
+- Integridad SHA-256.
+- Sincronización Firebase.
+
+Comprueba que los agentes puedan trabajar con archivos respetando los permisos y estados del proyecto.
+
+Ninguna operación destructiva debe ejecutarse sin las protecciones correspondientes.
+
+Conserva:
+
+- Identificadores de proyectos.
+- Propiedad de los proyectos.
+- Metadatos.
+- Código fuente.
+- Historial.
+- Backups.
+- Estados de recuperación.
+
+No confundas metadatos de Firebase con código fuente recuperable.
+
+No declares recuperado un proyecto si únicamente se restauró un README o un archivo de metadatos.
+
+No sobrescribas archivos locales más recientes con información remota incompleta.
+
+---
+
+# 13. SEGURIDAD E INTEGRIDAD
+
+Realiza una auditoría de:
+
+- Autenticación.
+- Sesiones.
+- CSRF.
+- Cookies.
+- CORS.
+- Validación de entradas.
+- Autorización.
+- Aislamiento entre usuarios.
+- Firebase.
+- Firestore.
+- Credenciales.
+- Logs.
+- Exportaciones.
+- IPC Rust.
+- Endpoints.
+- Herramientas de agentes.
+- Operaciones de archivos.
+
+No elimines controles de seguridad para hacer que las pruebas pasen.
+
+No expongas secretos.
+
+No permitas que un agente acceda a proyectos de otro usuario.
+
+No permitas que herramientas ejecuten operaciones fuera del ámbito autorizado.
+
+No desactives mecanismos de protección para conseguir una ejecución aparentemente exitosa.
+
+---
+
+# 14. TESTING: NO QUIERO RESULTADOS INVENTADOS
+
+Debes probar el sistema después de realizar las modificaciones.
+
+Primero inspecciona los tests existentes y evita duplicar pruebas innecesariamente.
+
+Ejecuta los comandos disponibles en `package.json`.
+
+Como mínimo, cuando el entorno lo permita:
+
+- TypeScript typecheck.
+- Build de producción.
+- Tests Vitest.
+- Tests Rust.
+- Cargo build release.
+- Self-test del motor nativo.
+- Pruebas de integración.
+- Pruebas de autenticación.
+- Pruebas de proveedores simulados.
+- Pruebas de rotación.
+- Pruebas de recuperación.
+- Pruebas de SSE.
+- Pruebas de concurrencia.
+- Pruebas de persistencia.
+
+## Pruebas específicas obligatorias
+
+### Proveedores
+
+Simula:
+
+- Clave válida.
+- Clave inválida.
+- Clave con rate limit.
+- Cuota agotada.
+- Modelo inexistente.
+- Modelo retirado.
+- Proveedor sin conexión.
+- Timeout.
+- Respuesta vacía.
+- Error de parsing.
+- Cambio de proveedor.
+- Rotación entre claves disponibles.
+
+Comprueba que cada situación tenga un resultado correcto.
+
+### Bóveda
+
+Utiliza pruebas controladas y mocks.
+
+Comprueba que una bóveda bloqueada:
+
+- No exponga credenciales.
+- No reemplace claves.
+- No intente desbloqueos automáticos.
+- No genere reintentos infinitos.
+- Informe correctamente del estado.
+
+No modifiques la bóveda real.
+
+### Agentes
+
+Prueba:
+
+- Una tarea sencilla con un agente.
+- Una tarea compleja con varios agentes.
+- Tareas paralelas.
+- Dependencias entre tareas.
+- Fallo de un agente.
+- Recuperación de un agente.
+- Cancelación.
+- Síntesis final.
+- Revisión de código.
+- Verificación independiente.
+
+### Streaming
+
+Prueba:
+
+- Conexión normal.
+- Desconexión.
+- Reconexión.
+- Timeout.
+- Cancelación.
+- Eventos duplicados.
+- Finalización.
+- Recuperación.
+
+### Persistencia
+
+Prueba:
+
+- Guardado.
+- Recuperación.
+- Reinicio.
+- Sincronización.
+- Conflictos.
+- Integridad.
+- Aislamiento entre usuarios.
+
+No utilices datos reales destructivos para las pruebas.
+
+---
+
+# 15. AUDITORÍA CRUZADA ENTRE AGENTES
+
+No permitas que el mismo agente implemente, evalúe y declare exitoso su propio trabajo sin revisión independiente.
+
+Organiza una revisión cruzada:
+
+## Arquitecto
+
+Revisa la coherencia general de la arquitectura.
+
+## Ingeniero Rust
+
+Comprueba el motor nativo, sus contratos y su integración.
+
+## Ingeniero TypeScript
+
+Comprueba backend, ProviderRegistry y servicios.
+
+## Especialista IA
+
+Comprueba proveedores, modelos, rotación y selección automática.
+
+## Especialista multiagente
+
+Comprueba planificación, concurrencia y síntesis.
+
+## Especialista en seguridad
+
+Comprueba credenciales, Firebase, sesiones y aislamiento.
+
+## Test Specialist
+
+Ejecuta pruebas independientes y busca fallos.
+
+## Code Reviewer
+
+Revisa cambios, errores lógicos, regresiones y posibles efectos secundarios.
+
+## Arquitecto final
+
+Integra los hallazgos y determina si la implementación cumple realmente los objetivos.
+
+Si los agentes discrepan, investiga la causa y resuelve la contradicción con evidencia.
+
+---
+
+# 16. REGLAS DE IMPLEMENTACIÓN
+
+Estas reglas son obligatorias:
+
+1. Trabaja sobre el proyecto existente.
+2. No reconstruyas MINATO desde cero.
+3. No elimines módulos funcionales.
+4. No sustituyas implementaciones completas sin necesidad.
+5. No dupliques servicios existentes.
+6. No introduzcas proveedores ficticios.
+7. No inventes modelos.
+8. No inventes resultados de pruebas.
+9. No ocultes errores.
+10. No conviertas fallos en éxitos artificiales.
+11. No elimines logs necesarios para diagnosticar.
+12. No expongas claves.
+13. No solicites API Keys.
+14. No modifiques Firebase ni sus reglas sin autorización.
+15. No manipules la bóveda Zero-Knowledge.
+16. No introduzcas servicios de pago como requisito.
+17. No agregues dependencias innecesarias.
+18. No cambies la versión de Node requerida por el usuario sin justificarlo y solicitar autorización.
+19. No alteres datos reales para probar funcionalidades.
+20. No detengas el trabajo después de encontrar el primer error.
+
+Antes de modificar archivos importantes:
+
+- Identifica sus dependencias.
+- Comprende su responsabilidad.
+- Crea un respaldo cuando corresponda.
+- Evita sobrescribir cambios ajenos.
+- Comprueba que la modificación no rompa otros módulos.
+
+Si encuentras una limitación del entorno, continúa con las tareas que sí puedes ejecutar y documenta exactamente qué quedó bloqueado.
+
+No afirmes que algo está probado si únicamente lo inspeccionaste.
+
+---
+
+# 17. ORDEN DE EJECUCIÓN
+
+Ejecuta el trabajo en estas fases:
+
+### FASE 1 — INVENTARIO Y COMPRENSIÓN
+
+Analiza la estructura completa.
+
+Identifica módulos, dependencias, contratos, servicios y pruebas.
+
+Construye un mapa de arquitectura real.
+
+### FASE 2 — CORRELACIÓN DE ERRORES
+
+Relaciona los 197 eventos del historial con los componentes del código.
+
+Identifica causas compartidas y problemas independientes.
+
+Prioriza por gravedad, frecuencia e impacto.
+
+### FASE 3 — REPARACIONES CRÍTICAS
+
+Prioriza:
+
+1. ERR_PROVIDER_EXECUTION.
+2. ERR_VAULT_LOCKED.
+3. Rotación y recuperación de proveedores.
+4. Modelos no disponibles.
+5. ERR_STREAM_TIMEOUT.
+6. ERR_NETWORK_STREAM.
+7. Recuperación de agentes.
+8. Integridad de resultados.
+
+Respeta siempre las restricciones de seguridad de la bóveda.
+
+### FASE 4 — ORQUESTACIÓN
+
+Optimiza Chat Global, coordinación multiagente, ejecución paralela, planificación y síntesis.
+
+### FASE 5 — MOTOR NATIVO
+
+Audita y mejora la integración Rust + TypeScript de manera progresiva.
+
+### FASE 6 — RENDIMIENTO
+
+Reduce latencias, operaciones repetidas, consumo de recursos y bloqueos.
+
+### FASE 7 — SEGURIDAD Y PERSISTENCIA
+
+Comprueba sesiones, Firebase, credenciales, archivos, backups y aislamiento.
+
+### FASE 8 — TESTING
+
+Ejecuta pruebas unitarias, integración, build y pruebas de regresión.
+
+Corrige los fallos encontrados.
+
+### FASE 9 — REVISIÓN INDEPENDIENTE
+
+Utiliza agentes distintos para revisar los cambios.
+
+### FASE 10 — VALIDACIÓN FINAL
+
+Comprueba que las correcciones realmente funcionan y que no se introdujeron regresiones.
+
+No te detengas en un informe de diagnóstico. Implementa las correcciones posibles.
+
+---
+
+# 18. RESULTADO FINAL QUE EXIJO
+
+Al finalizar, entrega un informe técnico completo con estas secciones:
+
+## A. Diagnóstico
+
+- Problemas identificados.
+- Causas raíz.
+- Componentes afectados.
+- Gravedad.
+- Evidencias.
+
+## B. Archivos modificados
+
+Por cada archivo:
+
+- Ruta.
+- Problema.
+- Modificación.
+- Justificación.
+
+## C. Proveedores
+
+- Proveedores comprobados.
+- Modelos disponibles.
+- Modelos retirados detectados.
+- Rotaciones comprobadas.
+- Fallbacks comprobados.
+- Errores pendientes.
+
+No muestres claves ni datos sensibles.
+
+## D. Sistema multiagente
+
+- Agentes utilizados.
+- Tareas realizadas.
+- Paralelismo.
+- Errores.
+- Recuperaciones.
+- Resultado de revisión cruzada.
+
+## E. Rust + TypeScript
+
+- Capacidades existentes.
+- Capacidades optimizadas.
+- Integración comprobada.
+- Fallback comprobado.
+- Resultados de compilación.
+- Resultados de pruebas.
+
+## F. Rendimiento
+
+Incluye métricas anteriores y posteriores cuando puedan medirse.
+
+No inventes benchmarks.
+
+## G. Pruebas
+
+Por cada prueba:
+
+- Comando.
+- Resultado.
+- Número de pruebas.
+- Fallos.
+- Evidencia.
+
+Distingue entre:
+
+- Aprobada.
+- Fallida.
+- No ejecutada.
+- Bloqueada por el entorno.
+- Simulada.
+
+## H. Seguridad
+
+Confirma qué se verificó respecto a:
+
+- Firebase.
+- Credenciales.
+- Zero-Knowledge Vault.
+- Sesiones.
+- Aislamiento.
+- Logs.
+- Persistencia.
+
+No afirmes que se comprobó un sistema real si solo se utilizaron mocks.
+
+## I. Problemas pendientes
+
+Enumera exclusivamente los problemas que realmente no pudieron resolverse.
+
+Explica qué los bloquea y qué evidencia los demuestra.
+
+## J. Estado final
+
+Clasifica cada objetivo como:
+
+- IMPLEMENTADO Y PROBADO.
+- IMPLEMENTADO, PENDIENTE DE VALIDACIÓN REAL.
+- PARCIALMENTE IMPLEMENTADO.
+- NO IMPLEMENTADO.
+- BLOQUEADO POR DEPENDENCIA EXTERNA.
+
+---
+
+# 19. OBJETIVO DEFINITIVO
+
+Quiero que MINATO AI STUDIO evolucione hacia una plataforma de inteligencia artificial autónoma, estable, eficiente y extensible.
+
+Una plataforma donde:
+
+- Chat Global coordine el sistema completo.
+- Los agentes colaboren de verdad.
+- Los proveedores se seleccionen inteligentemente.
+- Las claves se roten cuando corresponda.
+- Los fallos se diagnostiquen correctamente.
+- Los errores recuperables se resuelvan automáticamente.
+- Los streams sean estables.
+- Los proyectos conserven su integridad.
+- Rust aporte rendimiento real donde tenga sentido.
+- TypeScript mantenga la compatibilidad y las integraciones.
+- Firebase conserve los datos y credenciales existentes.
+- Zero-Knowledge siga protegiendo los secretos.
+- El sistema funcione en hardware modesto.
+- Las pruebas demuestren los resultados.
+
+**NO QUIERO UNA RESPUESTA DICIENDO QUÉ HARÍAS. QUIERO QUE LO HAGAS.**
+
+No termines después de analizar.
+
+No entregues solamente recomendaciones.
+
+No marques tareas como completadas sin evidencia.
+
+No elimines funcionalidades para aparentar estabilidad.
+
+No inventes resultados.
+
+Analiza, implementa, prueba, revisa, corrige y vuelve a probar.
+
+Trabaja con autonomía dentro de los límites de seguridad establecidos y aprovecha las capacidades reales de MINATO.
+
+**COMIENZA AHORA POR LA FASE 1 Y CONTINÚA HASTA COMPLETAR TODAS LAS FASES POSIBLES.**

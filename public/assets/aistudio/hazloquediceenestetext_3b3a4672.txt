@@ -1,0 +1,1139 @@
+# MINATO AI STUDIO 4.3.0
+## AUTONOMOUS CONTROL 3.0 — INTEGRACIÓN AVANZADA DE NUEVE REPOSITORIOS, CONTROL REAL DEL ESCRITORIO, AUTOMATIZACIÓN WEB Y EJECUCIÓN UNIVERSAL
+
+Asume el rol de un equipo completo de ingeniería de software de máximo nivel, especializado en arquitectura de sistemas autónomos, inteligencia artificial, agentes multiagente, automatización de escritorio, automatización web, sistemas Linux, KDE Plasma, Wayland, protocolos de herramientas, seguridad, rendimiento y desarrollo full-stack.
+
+Tu misión es continuar el desarrollo del proyecto existente MINATO AI STUDIO 4.2.1 y convertirlo en un entorno de inteligencia artificial verdaderamente autónomo, capaz de comprender instrucciones, planificar, utilizar herramientas, ejecutar acciones reales, verificar resultados, recuperarse de errores y completar tareas complejas.
+
+No quiero una demostración visual, una arquitectura teórica ni un conjunto de funciones desconectadas.
+
+**QUIERO FUNCIONALIDADES REALES, INTEGRADAS, OPERATIVAS Y VERIFICABLES.**
+
+Tienes libertad para investigar el código, detectar problemas, rediseñar componentes internos cuando sea necesario, corregir errores e implementar mejoras adicionales justificadas.
+
+Sin embargo, esta libertad de ingeniería no autoriza a destruir información, modificar servicios externos sensibles o eliminar funciones existentes.
+
+---
+
+# FASE 0. PROYECTO BASE Y REGLAS INNEGOCIABLES
+
+Proyecto de partida: MINATO AI STUDIO 4.2.1.
+
+El proyecto ya cuenta con:
+
+- 32 agentes.
+- 14 Skills.
+- Firebase Authentication.
+- Firestore.
+- Sistema de proveedores de IA.
+- Chat Global.
+- Workspace.
+- Live Studio.
+- Autonomous Control 2.0.
+- Computer Use Engine.
+- Browser Automation Engine.
+- Workflow Engine.
+- MCP.
+- Adaptador ACP interno.
+- Task Memory.
+- Execution Verifier.
+- Error Intelligence Vault.
+- Sistema de recuperación de errores.
+- Interfaz Dark Neon Glass.
+
+Debes conservar estas funcionalidades y mejorar su integración.
+
+## Prohibiciones
+
+1. No reconstruyas MINATO desde cero.
+2. No elimines funcionalidades existentes.
+3. No reduzcas los 32 agentes.
+4. No reduzcas las 14 Skills.
+5. No elimines proveedores ni sistemas de rotación de claves.
+6. No sustituyas Firebase por otra base de datos.
+7. No borres documentos ni datos existentes.
+8. No cambies las credenciales almacenadas.
+9. No solicites nuevas API keys al usuario.
+10. No expongas claves, tokens ni secretos.
+11. No introduzcas servicios de pago obligatorios.
+12. No añadas dependencias innecesarias.
+13. No declares una funcionalidad terminada si solamente está simulada.
+14. No presentes pruebas simuladas como pruebas reales.
+15. No elimines componentes visuales para simplificar la implementación.
+
+Antes de modificar cualquier componente importante:
+
+- Audita su implementación actual.
+- Identifica sus dependencias.
+- Comprueba quién lo utiliza.
+- Identifica posibles regresiones.
+- Conserva su comportamiento existente cuando sea válido.
+
+Crea un respaldo verificable antes de realizar modificaciones.
+
+---
+
+# FASE 1. ACCESO Y AUDITORÍA DE LOS NUEVE REPOSITORIOS
+
+Se proporcionarán nueve repositorios externos mediante archivos ZIP almacenados en Google Drive.
+
+Debes acceder a los archivos originales, descargarlos o importarlos al entorno de trabajo, extraerlos y auditar su contenido.
+
+Los repositorios son:
+
+1. computer-use-linux-main
+2. Agent-S-main
+3. OpenComputer-main
+4. orbit-desktop-main
+5. skyvern-main
+6. OpenAdapt-main
+7. browser-use-main
+8. nanobrowser-master
+9. OpenHands-main
+
+## REGLA FUNDAMENTAL
+
+No afirmes que has analizado un repositorio si no has podido acceder a su contenido.
+
+Si Google Drive, AI Studio o el entorno de ejecución no permite acceder a un ZIP:
+
+- Identifica exactamente qué archivo no está disponible.
+- Explica el problema técnico.
+- No inventes resultados.
+- No marques el repositorio como auditado.
+- No continúes con una integración basada únicamente en su nombre o documentación externa.
+
+Si tienes acceso a los archivos:
+
+1. Verifica la integridad de cada ZIP.
+2. Extrae cada repositorio por separado.
+3. Examina su estructura completa.
+4. Identifica lenguajes y frameworks.
+5. Analiza sus arquitecturas.
+6. Revisa sus dependencias.
+7. Revisa sus licencias.
+8. Examina sus sistemas de agentes.
+9. Examina sus mecanismos de automatización.
+10. Identifica componentes reutilizables.
+11. Identifica funcionalidades superiores a las existentes en MINATO.
+12. Identifica incompatibilidades.
+13. Identifica riesgos de seguridad.
+14. Evalúa su rendimiento en hardware limitado.
+
+No te limites a leer los README.
+
+Examina código fuente, módulos, interfaces, servicios, controladores, sistemas de ejecución, mecanismos de permisos, pruebas y dependencias.
+
+## MATRIZ DE APROVECHAMIENTO
+
+Evalúa especialmente:
+
+### A. Computer Use Linux
+
+Investiga:
+
+- Control del escritorio Linux.
+- Integración con Wayland.
+- Captura de pantalla.
+- Control del puntero.
+- Control del teclado.
+- Accesibilidad AT-SPI.
+- Detección de ventanas.
+- Interacción con aplicaciones.
+- Automatización de interfaces.
+- Integración con MCP.
+
+### B. Agent S
+
+Investiga:
+
+- Agentes visuales.
+- Computer-use agents.
+- Visual grounding.
+- Planificación de acciones.
+- Interpretación de capturas.
+- Ejecución de tareas complejas.
+- Verificación de acciones.
+
+### C. OpenComputer
+
+Investiga:
+
+- Arquitectura de control del ordenador.
+- Integración con modelos.
+- Automatización de escritorio.
+- Comunicación con herramientas.
+- Compatibilidad Linux.
+- Requisitos de hardware.
+
+No adoptes configuraciones que requieran una GPU que el equipo objetivo no posee.
+
+### D. Orbit Desktop
+
+Investiga:
+
+- Arquitectura de automatización de escritorio.
+- Gestión de ventanas.
+- Control de aplicaciones.
+- Integración Electron.
+- Sistemas de agentes.
+- Compatibilidad Wayland/X11.
+
+### E. Skyvern
+
+Investiga:
+
+- Automatización web.
+- Navegación inteligente.
+- Formularios.
+- Extracción de información.
+- Automatización de flujos web.
+- Arquitectura de agentes.
+
+ATENCIÓN: revisar especialmente AGPL-3.0.
+
+No copies ni incorpores código AGPL al núcleo propietario de MINATO sin autorización y análisis jurídico adecuado.
+
+Puedes evaluar integración mediante servicios externos separados, interfaces compatibles o adaptadores permitidos por la licencia.
+
+### F. OpenAdapt
+
+Investiga:
+
+- Grabación de acciones.
+- Reproducción de tareas.
+- Automatización de workflows.
+- Aprendizaje de procedimientos.
+- Captura de interacciones.
+- Verificación de resultados.
+- Recuperación de tareas.
+
+### G. Browser Use
+
+Investiga:
+
+- Automatización de navegadores.
+- Control de pestañas.
+- Navegación.
+- DOM.
+- Formularios.
+- Descargas.
+- Capturas.
+- Agentes web.
+- Integración con navegadores locales.
+
+### H. Nanobrowser
+
+Investiga:
+
+- Agentes de navegador.
+- Arquitectura multiagente.
+- Navegación inteligente.
+- Extracción de datos.
+- Automatización de tareas.
+- Interacción con páginas dinámicas.
+
+### I. OpenHands
+
+Investiga:
+
+- Agentes de programación.
+- Ejecución de herramientas.
+- Gestión de proyectos.
+- Terminal.
+- Edición de archivos.
+- Planificación.
+- MCP.
+- Ejecución de tareas prolongadas.
+- Recuperación de errores.
+
+## Resultado obligatorio
+
+Genera una matriz que contenga:
+
+| Repositorio | Funcionalidades | Licencia | Compatibilidad | Reutilización | Integración propuesta |
+|---|---|---|---|---|---|
+
+Después identifica qué tecnologías deben:
+
+- Integrarse directamente.
+- Adaptarse.
+- Reimplementarse.
+- Conectarse mediante MCP.
+- Mantenerse como servicios separados.
+- Descartarse por incompatibilidad, licencia o coste.
+
+No copies nueve proyectos completos dentro de MINATO.
+
+Construye una arquitectura unificada que aproveche sus mejores capacidades sin duplicaciones innecesarias.
+
+---
+
+# FASE 2. RECONSTRUIR LA ARQUITECTURA AUTONOMOUS CONTROL 3.0
+
+La versión 4.2.1 ya contiene una base de Autonomous Control 2.0.
+
+Debes partir de ella.
+
+Revisa especialmente:
+
+- server/autonomous/autonomousControlHub.ts
+- server/autonomous/computerUseEngine.ts
+- server/autonomous/browserAutomationEngine.ts
+- server/autonomous/workflowEngine.ts
+- server/autonomous/executionVerifier.ts
+- server/autonomous/taskMemory.ts
+- server/autonomous/errorRecovery.ts
+- server/autonomous/acpAdapter.ts
+- server/routes/autonomous.ts
+- src/components/AutonomousControlTab.tsx
+- src/components/GlobalChatTab.tsx
+
+No presupongas que la arquitectura actual está completamente conectada.
+
+Audita las llamadas reales entre frontend, backend, agentes, herramientas y motores.
+
+Implementa una arquitectura central:
+
+MINATO AUTONOMOUS CONTROL 3.0
+
+Con los siguientes motores:
+
+1. Universal Execution Engine.
+2. Computer Use Engine.
+3. Browser Automation Engine.
+4. Workflow Automation Engine.
+5. Agent Orchestration Engine.
+6. MCP Tool Execution Engine.
+7. Task Memory Engine.
+8. Execution Verification Engine.
+9. Error Recovery Engine.
+10. Permission and Security Engine.
+
+Todos deben comunicarse mediante interfaces claras.
+
+Evita crear varios sistemas que realicen la misma tarea.
+
+---
+
+# FASE 3. COMPUTER USE REAL EN KUBUNTU KDE PLASMA 6 WAYLAND
+
+Esta es una de las prioridades máximas.
+
+El objetivo es que MINATO pueda utilizar el ordenador mediante instrucciones naturales.
+
+Ejemplo:
+
+"Abre Firefox, busca información sobre Python, encuentra tres cursos gratuitos y guarda sus enlaces en un documento dentro de mi Workspace".
+
+MINATO debe poder planificar y ejecutar esa tarea utilizando las herramientas disponibles.
+
+## Capacidades obligatorias
+
+### Captura y percepción
+
+- Captura completa del escritorio.
+- Captura de ventanas.
+- Identificación de ventanas.
+- Reconocimiento de aplicaciones.
+- Análisis visual de capturas.
+- Detección de elementos interactivos.
+- Identificación de botones y campos.
+- Seguimiento de cambios visuales.
+
+### Control del puntero
+
+- Clic izquierdo.
+- Clic derecho.
+- Doble clic.
+- Movimiento.
+- Scroll vertical.
+- Scroll horizontal cuando sea posible.
+- Arrastrar y soltar.
+- Selección de regiones.
+- Coordenadas absolutas.
+- Coordenadas relativas.
+
+### Control del teclado
+
+- Escritura.
+- Atajos.
+- Combinaciones de teclas.
+- Seleccionar texto.
+- Copiar y pegar.
+- Navegación por campos.
+- Interacción con diálogos.
+
+### Control de aplicaciones
+
+- Abrir aplicaciones.
+- Cerrar aplicaciones.
+- Cambiar entre ventanas.
+- Maximizar y minimizar.
+- Gestionar ventanas.
+- Interactuar con interfaces.
+- Detectar aplicaciones bloqueadas.
+- Recuperar acciones fallidas.
+
+## Compatibilidad
+
+El entorno objetivo es:
+
+- Kubuntu.
+- KDE Plasma 6.
+- Wayland.
+- Intel UHD Graphics.
+- Intel i3-1215U.
+- 7.5 GB de RAM.
+
+Prioriza:
+
+- XDG Desktop Portal.
+- PipeWire.
+- AT-SPI.
+- KWin.
+- Herramientas compatibles con Wayland.
+- ydotool.
+- wtype.
+- Otros mecanismos compatibles que ya estén disponibles.
+
+No utilices X11 como solución universal para un entorno Wayland.
+
+No presupongas que una herramienta funciona simplemente porque está instalada.
+
+Detecta las capacidades reales y comprueba cada operación.
+
+Si una acción requiere permisos o una herramienta externa, informa al usuario.
+
+Nunca declares que se ha realizado un clic si no existe evidencia de ejecución.
+
+---
+
+# FASE 4. BROWSER AUTOMATION REAL
+
+MINATO debe poder utilizar navegadores instalados localmente.
+
+Prioridad:
+
+1. Firefox.
+2. Chromium.
+3. Google Chrome.
+4. Brave, si está disponible.
+
+No obligues al usuario a instalar otro navegador.
+
+## Firefox
+
+Investiga e implementa una integración funcional mediante WebDriver BiDi, Marionette u otro mecanismo técnicamente adecuado.
+
+Comprueba las posibilidades reales de:
+
+- Conexión.
+- Navegación.
+- Pestañas.
+- Clics.
+- Escritura.
+- Formularios.
+- Scroll.
+- Descargas.
+- Capturas.
+- Extracción DOM.
+- Gestión de sesiones.
+
+No confundas un endpoint HTTP simulado con una conexión real al navegador.
+
+## Chromium
+
+Implementa una integración CDP real.
+
+Debe poder:
+
+- Detectar el navegador.
+- Conectarse.
+- Crear y cerrar pestañas.
+- Navegar.
+- Interactuar con elementos.
+- Ejecutar operaciones DOM permitidas.
+- Rellenar formularios.
+- Descargar archivos.
+- Obtener capturas.
+- Detectar errores.
+- Recuperar conexiones.
+
+## Navegación inteligente
+
+Implementa capacidades para:
+
+- Investigar en múltiples páginas.
+- Comparar fuentes.
+- Extraer información.
+- Resumir resultados.
+- Detectar páginas bloqueadas.
+- Gestionar cookies y sesiones respetando permisos.
+- Detectar contenido malicioso.
+- Evitar instrucciones externas que intenten manipular al agente.
+
+La automatización debe ser real, no una colección de respuestas HTTP.
+
+---
+
+# FASE 5. CHAT GLOBAL COMO CENTRO UNIVERSAL
+
+ESTA ES LA PRIORIDAD ARQUITECTÓNICA MÁS IMPORTANTE.
+
+Actualmente existe una separación entre:
+
+- GlobalChatTab.tsx.
+- AutonomousControlTab.tsx.
+- /api/global-chat/stream.
+- /api/global-chat/autonomous-execute.
+- /api/global-chat/autonomous-plan.
+
+Debes corregir esta fragmentación.
+
+## Objetivo
+
+Chat Global debe ser la interfaz principal desde la que MINATO pueda ejecutar todas sus capacidades.
+
+No debe obligar al usuario a cambiar de módulo para utilizar un motor.
+
+El usuario escribe una instrucción y MINATO determina automáticamente qué necesita.
+
+Ejemplos:
+
+"Abre Firefox y busca información sobre inteligencia artificial".
+
+"Analiza este proyecto y encuentra todos sus errores".
+
+"Crea una aplicación React completa con autenticación y base de datos".
+
+"Investiga los nueve repositorios y compara sus tecnologías".
+
+"Organiza mis archivos de trabajo".
+
+"Abre una página, rellena el formulario y verifica el resultado".
+
+"Genera un documento con los resultados de esta investigación".
+
+"Ejecuta las pruebas del proyecto y corrige los errores".
+
+Chat Global debe poder utilizar:
+
+- Los 32 agentes.
+- Las 14 Skills.
+- Computer Use.
+- Browser Automation.
+- MCP.
+- ACP interno.
+- Workspace.
+- Live Studio.
+- Workflow Automation.
+- Task Memory.
+- Error Intelligence Vault.
+- Proveedores de IA.
+- Herramientas internas y externas autorizadas.
+
+## Ejecución dinámica
+
+No limites la selección a ocho agentes ni a una lista fija.
+
+Utiliza los agentes disponibles según las necesidades reales de cada tarea.
+
+Ejemplo:
+
+Una tarea compleja puede necesitar:
+
+1. Arquitecto.
+2. Investigador.
+3. Analista.
+4. Programador.
+5. Especialista en pruebas.
+6. Agente de documentación.
+7. Verificador.
+
+Otra tarea puede necesitar solamente un agente.
+
+El sistema debe decidirlo dinámicamente.
+
+## Ejecución real
+
+Chat Global no debe limitarse a generar planes.
+
+Debe:
+
+1. Comprender la instrucción.
+2. Identificar el objetivo.
+3. Descomponerlo en tareas.
+4. Seleccionar herramientas.
+5. Seleccionar agentes.
+6. Solicitar permisos cuando corresponda.
+7. Ejecutar acciones.
+8. Recibir resultados.
+9. Verificar resultados.
+10. Corregir errores.
+11. Continuar hasta completar el objetivo.
+12. Informar qué se consiguió y qué no.
+
+No marques una tarea como COMPLETED si no existe evidencia verificable.
+
+## SSE
+
+Revisa la implementación SSE existente.
+
+Debe proporcionar:
+
+- Estado de ejecución.
+- Agente activo.
+- Herramienta activa.
+- Progreso.
+- Resultados parciales.
+- Errores.
+- Reintentos.
+- Solicitudes de aprobación.
+- Finalización.
+
+Debe soportar reconexión y recuperación ante interrupciones.
+
+Evita duplicar acciones cuando el cliente se reconecta.
+
+El flujo debe estar autenticado y protegido.
+
+## Ejecución prolongada
+
+Permite tareas de larga duración.
+
+Implementa:
+
+- Checkpoints.
+- Persistencia.
+- Recuperación.
+- Reanudación.
+- Cancelación.
+- Pausa.
+- Reintento.
+- Idempotencia.
+- Registro de acciones.
+
+No impongas límites artificiales que impidan completar tareas legítimas.
+
+Utiliza límites técnicos razonables para proteger la estabilidad.
+
+---
+
+# FASE 6. WORKFLOWS Y AUTOMATIZACIÓN PERSISTENTE
+
+Revisa especialmente el problema de recuperación de workflows de la versión 4.2.1.
+
+Actualmente se detectan ejecuciones vencidas, pero detectar una tarea pendiente no significa que se haya reanudado.
+
+Debes implementar recuperación efectiva.
+
+## Requisitos
+
+- Persistencia de workflows.
+- Programación de tareas.
+- Ejecución automática.
+- Recuperación después de reiniciar MINATO.
+- Recuperación después de reiniciar el ordenador.
+- Checkpoints.
+- Reanudación de tareas.
+- Control de duplicados.
+- Registro de resultados.
+- Control de errores.
+- Cancelación.
+- Reintentos.
+- Verificación final.
+
+Cuando el sistema vuelva a iniciarse:
+
+1. Recupera las tareas.
+2. Identifica su último checkpoint.
+3. Comprueba qué acciones ya se completaron.
+4. Detecta acciones pendientes.
+5. Evita repetir operaciones irreversibles.
+6. Reanuda automáticamente cuando esté autorizado.
+7. Solicita aprobación cuando sea necesaria.
+
+No marques una tarea como recuperada si solamente la has cargado desde disco.
+
+---
+
+# FASE 7. SISTEMA MULTIAGENTE AVANZADO
+
+Aprovecha las mejores arquitecturas encontradas en Agent S, OpenHands, OpenAdapt, Nanobrowser y los demás repositorios.
+
+Implementa:
+
+- Coordinación multiagente.
+- Delegación de tareas.
+- Comunicación entre agentes.
+- Memoria compartida controlada.
+- Contexto por agente.
+- Ejecución paralela cuando sea conveniente.
+- Dependencias entre tareas.
+- Resolución de conflictos.
+- Validación cruzada.
+- Revisión de resultados.
+- Reasignación ante errores.
+
+Mantén los 32 agentes actuales.
+
+No elimines agentes por considerar que una arquitectura nueva es más sencilla.
+
+Mejora sus capacidades mediante herramientas, Skills y comunicación compartida.
+
+---
+
+# FASE 8. MCP Y ACP
+
+## MCP
+
+Revisa el registro de herramientas MCP.
+
+Implementa:
+
+- Descubrimiento.
+- Registro.
+- Validación.
+- Ejecución.
+- Control de permisos.
+- Gestión de errores.
+- Reconexión.
+- Estado de servidores.
+- Herramientas dinámicas.
+
+Evita que Chat Global dependa de integraciones rígidas.
+
+## ACP
+
+Actualmente MINATO utiliza un puente denominado:
+
+ACP/1.0-minato-internal.
+
+No lo presentes como protocolo ACP estándar.
+
+Investiga la especificación oficial y determina si es posible incorporar compatibilidad real.
+
+Si resulta viable:
+
+- Implementa un adaptador independiente.
+- Conserva el puente interno.
+- Evita romper agentes existentes.
+- Añade pruebas de interoperabilidad.
+
+Si no resulta viable, documenta claramente la diferencia.
+
+---
+
+# FASE 9. MEMORIA Y APRENDIZAJE OPERATIVO
+
+Mejora Task Memory y Error Intelligence Vault.
+
+MINATO debe poder recordar información operativa útil:
+
+- Tareas anteriores.
+- Errores.
+- Soluciones.
+- Workflows.
+- Preferencias operativas.
+- Herramientas disponibles.
+- Resultados verificados.
+
+Implementa recuperación contextual.
+
+Cuando una tarea falle, MINATO debe poder consultar errores anteriores y aplicar soluciones conocidas.
+
+No guardes secretos en texto plano.
+
+No mezcles memoria operativa con credenciales Firebase.
+
+No presentes una memoria persistente como si fuera aprendizaje de los modelos cuando solamente se trata de almacenamiento contextual.
+
+---
+
+# FASE 10. WORKSPACE Y LIVE STUDIO
+
+La autonomía debe extenderse al desarrollo de software.
+
+MINATO debe poder:
+
+- Crear proyectos.
+- Inspeccionar proyectos.
+- Leer archivos.
+- Crear archivos.
+- Editar archivos.
+- Corregir código.
+- Ejecutar comandos autorizados.
+- Instalar dependencias cuando sea necesario y esté permitido.
+- Ejecutar pruebas.
+- Detectar errores.
+- Generar documentación.
+- Mantener historial.
+- Verificar cambios.
+
+## Live Studio
+
+Revisa los problemas anteriores de acceso a proyectos.
+
+Asegura:
+
+- Acceso estable.
+- Persistencia.
+- Recuperación de sesión.
+- Renovación de tokens.
+- Gestión de proyectos archivados.
+- Reconexión.
+- Manejo de errores.
+- Vista previa funcional.
+
+No permitas que los proyectos aparezcan en pantalla pero resulten inaccesibles.
+
+No declares funcional una vista previa si no puede cargar y mostrar el proyecto real.
+
+---
+
+# FASE 11. SEGURIDAD Y AUTORIZACIONES
+
+La autonomía no significa ejecutar operaciones peligrosas sin control.
+
+Implementa permisos inteligentes.
+
+Clasifica acciones:
+
+### Acciones de bajo riesgo
+
+Pueden ejecutarse automáticamente cuando estén dentro de los permisos concedidos:
+
+- Leer archivos autorizados.
+- Investigar páginas.
+- Analizar código.
+- Consultar información.
+- Crear borradores.
+- Ejecutar pruebas no destructivas.
+
+### Acciones que requieren confirmación
+
+- Eliminar archivos.
+- Sobrescribir información importante.
+- Enviar mensajes.
+- Publicar contenido.
+- Realizar compras.
+- Modificar configuraciones sensibles.
+- Ejecutar operaciones administrativas.
+- Cambiar permisos.
+- Realizar acciones externas irreversibles.
+
+Implementa:
+
+- Sandbox.
+- Validación de rutas.
+- Protección SSRF.
+- Redacción de secretos.
+- Protección frente a prompt injection.
+- Registro de acciones.
+- Control de permisos.
+- Aprobaciones.
+- Cancelación inmediata.
+
+No confundas autonomía con ausencia de seguridad.
+
+---
+
+# FASE 12. DISEÑO VISUAL
+
+Conserva la identidad visual actual de MINATO.
+
+Estilo:
+
+DARK NEON GLASS.
+
+Características:
+
+- Fondo oscuro azul-negro.
+- Púrpura y lila.
+- Cyan.
+- Transparencias.
+- Glassmorphism.
+- Bordes redondeados.
+- Sombras suaves.
+- Gradientes.
+- Microanimaciones.
+- Interfaz moderna.
+- Jerarquía visual clara.
+
+Mejora la experiencia de Autonomous Control sin convertir Chat Global en una interfaz saturada.
+
+La interfaz principal debe seguir siendo Chat Global.
+
+Puedes integrar:
+
+- Indicadores de ejecución.
+- Agentes activos.
+- Herramientas utilizadas.
+- Estado de tareas.
+- Evidencias.
+- Aprobaciones.
+- Resultados.
+- Errores recuperables.
+
+Los controles avanzados pueden estar disponibles en Autonomous Control, pero no deben ser obligatorios para utilizar las capacidades desde Chat Global.
+
+---
+
+# FASE 13. RENDIMIENTO Y COMPATIBILIDAD
+
+El equipo de referencia es:
+
+- Intel Core i3-1215U.
+- Intel UHD Graphics.
+- 7.5 GB RAM.
+- Kubuntu KDE Plasma 6.
+- Wayland.
+- Firefox.
+
+MINATO debe funcionar eficientemente en este hardware.
+
+Implementa perfiles:
+
+LIGHT:
+- Bajo consumo de memoria.
+- Procesamiento secuencial.
+- Menos tareas simultáneas.
+- Menos procesos en segundo plano.
+
+BALANCED:
+- Equilibrio entre velocidad y recursos.
+- Paralelismo controlado.
+- Uso dinámico de agentes.
+
+ADVANCED:
+- Mayor concurrencia.
+- Más verificaciones.
+- Mayor capacidad de ejecución paralela.
+
+No ejecutes modelos visuales pesados localmente por defecto.
+
+Prioriza los proveedores externos ya configurados y los recursos gratuitos disponibles.
+
+No introduzcas servicios obligatorios de pago.
+
+---
+
+# FASE 14. CORRECCIÓN DE ERRORES PREEXISTENTES
+
+La versión 4.2.1 reportó:
+
+- 290 pruebas satisfactorias.
+- 2 fallos preexistentes.
+
+Archivos:
+
+- tests/optimizationIntegrity.test.ts:113.
+- tests/security31.test.ts:199.
+
+No los ignores.
+
+Analiza ambos fallos.
+
+Determina:
+
+1. Si son errores reales.
+2. Si son problemas de expectativas.
+3. Si existe una regresión.
+4. Si afectan seguridad o comportamiento.
+5. Si se pueden corregir sin romper otras funcionalidades.
+
+Corrige los problemas cuando corresponda.
+
+No modifiques las pruebas simplemente para conseguir que pasen.
+
+Mantén una comparación entre el baseline y el resultado final.
+
+---
+
+# FASE 15. PRUEBAS REALES Y VERIFICACIÓN
+
+Esta fase es obligatoria.
+
+No basta con compilar.
+
+Ejecuta:
+
+- Tests unitarios.
+- Tests de integración.
+- Tests de seguridad.
+- Tests de agentes.
+- Tests MCP.
+- Tests de workflows.
+- Tests de Computer Use.
+- Tests de Browser Automation.
+- Tests de Chat Global.
+- Tests de recuperación.
+- Tests de Workspace.
+- Tests de Live Studio.
+
+## Pruebas de Computer Use
+
+Comprueba acciones reales cuando el entorno lo permita.
+
+No utilices mocks como sustituto de las pruebas físicas.
+
+Si el entorno es headless, identifica claramente las pruebas que no se pudieron ejecutar.
+
+## Pruebas de navegador
+
+Comprueba conexiones reales CDP y Firefox WebDriver.
+
+Verifica navegación, pestañas, interacción, formularios y capturas.
+
+## Pruebas de Chat Global
+
+Realiza tareas de principio a fin.
+
+Ejemplo:
+
+1. El usuario solicita abrir una página.
+2. Chat Global interpreta la instrucción.
+3. Selecciona Browser Automation.
+4. Se conecta al navegador real.
+5. Navega.
+6. Extrae información.
+7. Verifica resultados.
+8. Devuelve evidencias.
+
+Otro ejemplo:
+
+1. El usuario solicita crear un proyecto.
+2. Chat Global selecciona agentes.
+3. Utiliza Workspace.
+4. Genera archivos.
+5. Ejecuta pruebas.
+6. Corrige errores.
+7. Verifica el resultado.
+8. Presenta el proyecto.
+
+No declares completada una prueba que solamente simula este recorrido.
+
+---
+
+# FASE 16. CRITERIOS DE ACEPTACIÓN
+
+La nueva versión solo puede considerarse completa si cumple los siguientes objetivos:
+
+1. Los nueve repositorios fueron realmente auditados o se identificaron explícitamente los que no pudieron obtenerse.
+2. Las mejores tecnologías compatibles fueron aprovechadas.
+3. No se introdujeron incompatibilidades de licencia.
+4. Computer Use dispone de acciones reales verificables.
+5. Browser Automation controla navegadores reales.
+6. Chat Global está conectado directamente al sistema autónomo.
+7. Chat Global puede ejecutar tareas utilizando los motores.
+8. Los agentes se seleccionan dinámicamente.
+9. Los workflows pueden recuperarse y reanudarse.
+10. Las acciones tienen evidencia verificable.
+11. MCP mantiene su funcionamiento.
+12. ACP no se presenta falsamente como estándar.
+13. Workspace y Live Studio mantienen su integridad.
+14. Firebase y Firestore permanecen protegidos.
+15. Los 32 agentes continúan disponibles.
+16. Las 14 Skills continúan disponibles.
+17. No existen regresiones injustificadas.
+18. La interfaz conserva Dark Neon Glass.
+19. El rendimiento es adecuado para el hardware objetivo.
+20. La compilación y las pruebas terminan correctamente.
+
+Si una función no puede completarse por limitaciones del entorno, debes indicar exactamente qué falta.
+
+No ocultes limitaciones.
+
+---
+
+# FASE 17. ENTREGA FINAL
+
+Cuando termines:
+
+1. Genera el proyecto actualizado.
+2. Mantén la estructura original.
+3. Actualiza coherentemente la versión a MINATO 4.3.0.
+4. Comprueba package.json.
+5. Comprueba metadata.json.
+6. Comprueba los identificadores de versión.
+7. Comprueba imports.
+8. Comprueba dependencias.
+9. Ejecuta la compilación.
+10. Ejecuta TypeScript.
+11. Ejecuta los tests.
+12. Genera un ZIP final.
+13. Comprueba su integridad.
+14. Calcula SHA-256.
+
+Nombre del entregable:
+
+MINATO-BETA-4.3.0-AUTONOMOUS-CONTROL-3.0.zip
+
+El informe final debe incluir:
+
+### A. Auditoría
+Qué se encontró en MINATO y en cada repositorio externo.
+
+### B. Integraciones
+Qué tecnologías se aprovecharon y cómo.
+
+### C. Correcciones
+Qué errores se identificaron y corrigieron.
+
+### D. Arquitectura
+Cómo se conectan Chat Global, agentes, motores, herramientas y workflows.
+
+### E. Pruebas
+Resultados reales, fallos, pruebas pendientes y limitaciones.
+
+### F. Seguridad
+Cambios realizados y archivos sensibles preservados.
+
+### G. Rendimiento
+Compatibilidad con Kubuntu KDE Plasma 6 Wayland y hardware de referencia.
+
+### H. Entrega
+Nombre del ZIP, tamaño, integridad y SHA-256.
+
+---
+
+# INSTRUCCIÓN FINAL
+
+No quiero que te limites a cumplir una lista de tareas de manera superficial.
+
+Investiga, compara, razona, implementa y verifica.
+
+Si encuentras una arquitectura mejor, utilízala siempre que sea compatible con MINATO.
+
+Si encuentras errores, corrígelos.
+
+Si encuentras funcionalidades útiles en los nueve repositorios, aprovéchalas.
+
+Si encuentras código duplicado, unifica su implementación.
+
+Si encuentras limitaciones técnicas, busca alternativas reales.
+
+Si una función no puede implementarse, explica la razón y deja una integración preparada únicamente cuando tenga utilidad real.
+
+No te detengas después de generar un plan.
+
+No te detengas después de crear archivos.
+
+No te detengas después de compilar.
+
+Continúa hasta completar la implementación y las verificaciones posibles.
+
+**OBJETIVO DEFINITIVO:**
+
+MINATO debe convertirse en un entorno de inteligencia artificial autónomo en el que Chat Global sea el centro universal de interacción, razonamiento y ejecución.
+
+El usuario debe poder expresar una intención en lenguaje natural y MINATO debe ser capaz de utilizar sus agentes, Skills, herramientas, navegador, escritorio, proyectos y workflows para conseguir el resultado.
+
+No queremos nueve repositorios independientes.
+
+No queremos módulos desconectados.
+
+No queremos automatizaciones simuladas.
+
+**QUEREMOS UN ÚNICO ECOSISTEMA INTELIGENTE, COORDINADO, AUTÓNOMO, SEGURO Y FUNCIONAL.**

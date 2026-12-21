@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/minato-core",
+    "crates/minato-security",
+    "crates/minato-files",
+    "crates/minato-diagnostics",
+    "crates/minato-history",
+    "crates/minato-engine",
+]
+
+[workspace.package]
+version = "4.8.0"
+edition = "2021"
+license = "MIT"
+authors = ["MINATO Core Team"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "unwind"

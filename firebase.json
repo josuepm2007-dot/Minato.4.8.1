@@ -1,0 +1,6 @@
+{
+  "firestore": {
+    "database": "ai-studio-minatoaistudio-1e0f02f7-4255-4b87-882b-0af3351a1253",
+    "rules": "firestore.rules"
+  }
+}

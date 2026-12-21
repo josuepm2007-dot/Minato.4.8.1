@@ -1,0 +1,9 @@
+[package]
+name = "minato-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Core contract v1.0.0, lossless JSON AST, RFC 6234 SHA-256, and adaptive bounded concurrency for MINATO 4.8.0"
+
+[lints]
+workspace = true

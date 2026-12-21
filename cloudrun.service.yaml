@@ -1,0 +1,71 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: minato-beta
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "5"
+    spec:
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/REPO/minato-beta:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: MINATO_PORT
+              value: "3000"
+            - name: MINATO_TRUST_PROXY
+              value: "1"
+            # Multi-instance session signing key (REQUIRED when maxScale > 1).
+            # Provide a 256-bit cryptographically random secret (>= 32 chars) via Secret Manager:
+            # - name: MINATO_API_SECRET
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: minato-api-secret
+            #       key: latest
+            # - name: MINATO_REQUIRE_SHARED_SIGNING_KEY
+            #   value: "true"
+            # Persistent Credential Service (enc:v3) - non-blocking startup without VAULT_KEY_MISSING.
+            # Production & Cloud Run REQUIRE a 256-bit cryptographically random master key via Secret Manager
+            # or Cloud KMS (predictable cloud_run_managed active encryption has been removed):
+            # - name: MINATO_SECRET_MANAGER_SECRET
+            #   value: "projects/PROJECT_ID/secrets/minato-credential-master-key/versions/latest"
+            # - name: MINATO_CREDENTIAL_KEY_ID
+            #   value: "sm-prod-26"
+            # Or mount via Secret Manager volume/env secretKeyRef:
+            # - name: MINATO_CREDENTIAL_MASTER_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: minato-credential-master-key
+            #       key: latest
+            # Alternative Cloud KMS envelope key wrapping:
+            # - name: MINATO_KMS_KEY_RESOURCE
+            #   value: "projects/PROJECT_ID/locations/global/keyRings/minato/cryptoKeys/credentials"
+            # - name: MINATO_KMS_WRAPPED_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: minato-kms-wrapped-key
+            #       key: latest
+            # Optional key rotation ring, read-only historical cr*/cs* recovery & legacy enc:v2/enc:v1 recovery:
+            # - name: MINATO_CREDENTIAL_PREVIOUS_KEYS
+            #   value: ""
+            # - name: MINATO_HISTORICAL_CLOUD_RUN_SERVICES
+            #   value: ""
+            # - name: MINATO_HISTORICAL_GCP_PROJECT
+            #   value: ""
+            # - name: MINATO_HISTORICAL_NUMERIC_PROJECT
+            #   value: ""
+            # - name: MINATO_HISTORICAL_SA_EMAIL
+            #   value: ""
+            # - name: MINATO_LEGACY_VAULT_SECRET
+            #   value: ""
+          resources:
+            limits:
+              cpu: "2"
+              memory: 2Gi

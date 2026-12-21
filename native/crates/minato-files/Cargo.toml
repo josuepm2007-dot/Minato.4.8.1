@@ -1,0 +1,13 @@
+[package]
+name = "minato-files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Streaming SHA-256 batch file inspection, metadata extraction, and change detection for MINATO 4.8.0"
+
+[dependencies]
+minato-core = { path = "../minato-core" }
+minato-security = { path = "../minato-security" }
+
+[lints]
+workspace = true

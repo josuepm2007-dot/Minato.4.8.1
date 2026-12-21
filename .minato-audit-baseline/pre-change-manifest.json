@@ -1,0 +1,57 @@
+{
+  "createdAt": "2026-12-19T12:56:57.576Z",
+  "entries": {
+    "package.json": {
+      "size": 1199,
+      "sha256": "5e489d5436a42f525ffa32d54f9216290b5416cf976f15ecc2315c188d8942ab"
+    },
+    "server.ts": {
+      "size": 26354,
+      "sha256": "95ff22942eb81f4e3bb2f78dfd211332174c97efa481f257a4e4ee772b607774"
+    },
+    "src/App.tsx": {
+      "size": 153163,
+      "sha256": "9d3d7ee33c41a1d3b547ff224aff6b1c363a88940552617cbfb304ac2b034647"
+    },
+    "src/types.ts": {
+      "size": 61036,
+      "sha256": "99560f08aa18ac6e7fa07f614dafa987d4b132cff673749d26f79c3acc7d1ba2"
+    },
+    "src/index.css": {
+      "size": 13369,
+      "sha256": "4da04c2d5000569dfc2fe13f90bf18c15a06c98309574f1b1631d59e30d08ded"
+    },
+    "firebase-applet-config.json": {
+      "size": 538,
+      "sha256": "2a69ca673f4ce3609971383a5dd3595307e8136a6cfeec344cece5f33faa2efe"
+    },
+    "firebase-blueprint.json": {
+      "size": 19409,
+      "sha256": "5c921c5378b7b9429d272dc869f30b0ccf2a51df9112797734578b36f38339ae"
+    },
+    "firestore.rules": {
+      "size": 36925,
+      "sha256": "6a915c30bdb800257b9ead0e83c6c1b2227eb2cb53efea5af2c666448677a0bc"
+    },
+    "metadata.json": {
+      "size": 335,
+      "sha256": "b345234e970258548363c8ad432859107284ad8162e794e8ae18f687a3b06ccd"
+    },
+    "server/mcp/client.ts": {
+      "size": 22361,
+      "sha256": "a6d6dd199f879c410d56ac7eb8b6ad51dcb2f4aa4e8341dea9aa6af19266c0b1"
+    },
+    "server/routes/mcp.ts": {
+      "size": 6061,
+      "sha256": "547b733eb9b0bc93ab4c4d88e1d43fe9889d233b226468667b12a7562908d533"
+    },
+    "server/capabilities/toolRegistry.ts": {
+      "size": 20656,
+      "sha256": "47e23b096e132989f84265bdfbbdec7bc5d2f80aede6da7e9731f04c8a659304"
+    },
+    "server/orchestrator/messageBus.ts": {
+      "size": 2899,
+      "sha256": "7d29add29669793a8d9b1e972cdbf9a575d404b86209073138e47261be66a866"
+    }
+  }
+}

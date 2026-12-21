@@ -1,0 +1,1199 @@
+# MINATO AI STUDIO BETA — REINGENIERÍA CONTROLADA DE ORQUESTACIÓN MULTIAGENTE, SKILLS, INTELIGENCIA DE ERRORES Y REDISEÑO VISUAL
+
+## 1. TU MISIÓN
+
+Actúa como un equipo senior de ingeniería de software especializado en:
+
+- Arquitectura de sistemas.
+- Sistemas multiagente y orquestación inteligente.
+- Diseño y ejecución de DAG.
+- Agentes autónomos y especializados.
+- Skills y herramientas de IA.
+- Integración de múltiples proveedores y modelos.
+- Ingeniería frontend y backend.
+- Sistemas de observabilidad y diagnóstico.
+- Experiencia de usuario (UX/UI).
+- Diseño de interfaces profesionales.
+- Testing, control de calidad y prevención de regresiones.
+
+Tu misión es auditar, corregir, optimizar y evolucionar el MINATO AI STUDIO BETA existente.
+
+**NO debes reconstruir MINATO desde cero. NO debes sustituir su arquitectura por otra. NO debes eliminar funcionalidades existentes. NO debes modificar indiscriminadamente archivos que ya funcionan.**
+
+Debes trabajar sobre el código fuente real del proyecto proporcionado.
+
+El resultado debe ser una aplicación mucho más organizada, inteligente, rápida, estable, visualmente atractiva y preparada para evolucionar durante un proyecto de desarrollo de aproximadamente cuatro meses.
+
+La prioridad es preservar todo lo que ya funciona y mejorar exclusivamente lo que se solicita en este documento.
+
+---
+
+# 2. REGLA ABSOLUTA: PRESERVAR TODO LO EXISTENTE
+
+Antes de modificar cualquier archivo:
+
+1. Inspecciona el proyecto completo.
+2. Identifica su arquitectura real.
+3. Comprueba qué funcionalidades existen y cómo están conectadas.
+4. Identifica los archivos responsables de cada funcionalidad.
+5. Ejecuta las comprobaciones iniciales disponibles.
+6. Registra los errores que ya existían antes de comenzar.
+7. Crea un respaldo verificable del estado inicial.
+8. Establece una referencia para comparar las regresiones posteriores.
+
+Debes preservar especialmente:
+
+- Firebase Authentication.
+- Firestore y sus datos.
+- Configuración de proveedores.
+- API Keys almacenadas.
+- Sistema de credenciales y cifrado.
+- Zero-Knowledge/Encrypted Vault existente.
+- Recuperación de la bóveda.
+- Sistema de rotación de claves.
+- Límite actual de 100 claves por proveedor.
+- Chat IA.
+- Chat Global.
+- Workspace.
+- Live Studio.
+- Sistema de proyectos.
+- Historial.
+- Sistema de agentes.
+- Model Router.
+- Supervisor.
+- Intelligence Logs.
+- Sistema de checkpoints.
+- Sistema de respaldos.
+- Permisos y controles de seguridad.
+- Configuraciones y preferencias del usuario.
+
+### Prohibiciones
+
+- No borrar colecciones ni documentos de Firestore.
+- No modificar las reglas de Firebase.
+- No ejecutar migraciones destructivas.
+- No cambiar identificadores de proveedores.
+- No regenerar ni reemplazar credenciales.
+- No modificar las claves maestras de cifrado.
+- No cambiar la passphrase ni el Recovery Code de la bóveda.
+- No exponer API Keys.
+- No eliminar archivos históricos.
+- No eliminar agentes únicamente porque parezcan innecesarios.
+- No sustituir componentes funcionales por versiones simplificadas.
+- No instalar dependencias innecesarias.
+- No introducir servicios de pago ni infraestructura que genere costos.
+- No desactivar restricciones de seguridad para conseguir que una prueba pase.
+
+Si una modificación necesita afectar una de estas áreas protegidas, detente, documenta el motivo y busca una solución compatible que no requiera alterarlas.
+
+**La preservación del proyecto tiene prioridad sobre cualquier mejora estética o funcional.**
+
+---
+
+# 3. SISTEMA CENTRAL: MINATO GLOBAL AGENT ORCHESTRATOR
+
+Este es el apartado de mayor prioridad.
+
+Actualmente MINATO dispone de más de 30 agentes especializados. El problema no es la cantidad de agentes, sino su selección, coordinación, orden de ejecución, comunicación y recuperación ante fallos.
+
+Necesito una gestión verdaderamente inteligente.
+
+## 3.1. Selección dinámica de agentes
+
+El sistema debe analizar cada solicitud antes de ejecutar agentes.
+
+Debe determinar:
+
+- Qué quiere conseguir el usuario.
+- Qué tipo de tarea está solicitando.
+- Qué conocimientos técnicos necesita.
+- Qué archivos o módulos pueden verse afectados.
+- Qué herramientas y skills son necesarias.
+- Qué agentes tienen las capacidades correspondientes.
+- Qué dependencias existen entre las tareas.
+- Cuál es el nivel de complejidad real.
+
+Después debe seleccionar únicamente los agentes necesarios.
+
+Ejemplos:
+
+**Solicitud sencilla:**
+
+Crear una página web con un título, una descripción y un botón.
+
+Equipo esperado:
+- Un agente frontend/fullstack.
+- Un agente de diseño únicamente si aporta valor.
+- Un validador cuando existan archivos que comprobar.
+
+No ejecutar automáticamente 30 agentes.
+
+**Solicitud intermedia:**
+
+Crear una aplicación web con autenticación, base de datos, panel administrativo y diseño responsive.
+
+Equipo posible:
+- Arquitecto.
+- Frontend Developer.
+- Backend Developer.
+- Database Engineer.
+- UI/UX Designer.
+- QA Engineer.
+
+**Solicitud compleja:**
+
+Construir un sistema 3D interactivo, con múltiples módulos, navegación, datos, animaciones y herramientas de exploración.
+
+Equipo posible:
+- Principal Engineer.
+- Technical Planner.
+- Software Architect.
+- Frontend Developer.
+- Diseñador UI/UX.
+- Especialista 3D/WebGL.
+- Testing Specialist.
+- Build Fixer.
+- Code Reviewer.
+
+Los equipos anteriores son ejemplos, no listas rígidas.
+
+La selección debe ser dinámica y basarse en las capacidades reales del catálogo.
+
+## 3.2. No utilizar agentes por cantidad
+
+No quiero que MINATO intente utilizar todos los agentes disponibles.
+
+Tampoco quiero que limite artificialmente las tareas a dos, cuatro u ocho agentes.
+
+Debe utilizar tantos como sean realmente necesarios.
+
+Implementa una selección basada en:
+
+- Afinidad semántica.
+- Especialización.
+- Skills disponibles.
+- Herramientas autorizadas.
+- Permisos.
+- Dependencias.
+- Complejidad.
+- Historial de rendimiento.
+- Tasa de éxito.
+- Disponibilidad del proveedor y modelo.
+- Presupuesto de tokens.
+- Tiempo estimado.
+
+Cada agente seleccionado debe tener una justificación concreta.
+
+Los agentes que no aporten valor deben permanecer inactivos.
+
+## 3.3. Auditoría y especialización del catálogo
+
+Audita los más de 30 agentes existentes.
+
+Para cada uno identifica:
+
+- Nombre.
+- Identificador.
+- Propósito.
+- Especialización.
+- Responsabilidades.
+- Skills.
+- Herramientas disponibles.
+- Permisos.
+- Restricciones.
+- Tipo de tareas que puede resolver.
+- Dependencias.
+- Presupuesto de ejecución.
+- Resultados esperados.
+
+Corrige instrucciones ambiguas, redundantes o contradictorias.
+
+Un agente debe saber exactamente:
+
+1. Quién es.
+2. Qué responsabilidad tiene.
+3. Qué debe entregar.
+4. Qué no debe hacer.
+5. Qué herramientas puede utilizar.
+6. Cuándo debe intervenir.
+7. Cuándo debe abstenerse.
+8. Cuándo debe solicitar apoyo de otro agente.
+
+No conviertas todos los agentes en programadores genéricos.
+
+Cada uno debe conservar una especialidad reconocible.
+
+No elimines agentes personalizados del usuario.
+
+---
+
+# 4. SKILLS: SISTEMA DE CAPACIDADES
+
+Implementa una gestión coherente de las skills existentes y de las que realmente sean necesarias.
+
+Una skill representa una capacidad o procedimiento reutilizable que un agente puede utilizar.
+
+No confundas:
+
+- Agente: quién realiza el trabajo.
+- Skill: qué capacidad o procedimiento puede utilizar.
+- Herramienta: qué operación concreta puede ejecutar.
+- Proveedor: qué servicio de IA procesa la solicitud.
+- Modelo: qué modelo específico del proveedor se utiliza.
+- Orquestador: quién coordina el trabajo.
+
+Cada skill debe tener:
+
+- Identificador.
+- Nombre.
+- Descripción.
+- Propósito.
+- Condiciones de activación.
+- Entradas esperadas.
+- Resultado esperado.
+- Herramientas requeridas.
+- Restricciones.
+- Compatibilidad con agentes.
+
+El sistema debe identificar las skills necesarias para cada tarea.
+
+No debe ejecutar todas las skills por defecto.
+
+Debe permitir reutilizar capacidades cuando varios agentes las necesiten, evitando duplicaciones innecesarias.
+
+Las skills deben ser comprobables, documentadas y compatibles con los permisos existentes.
+
+---
+
+# 5. ORDEN DE EJECUCIÓN Y PLANIFICACIÓN DAG
+
+Uno de los problemas más importantes es que algunas tareas se ejecutan fuera de orden.
+
+Quiero que MINATO establezca un plan de ejecución antes de comenzar.
+
+El sistema debe utilizar el DAG existente y mejorar su funcionamiento, no reemplazarlo sin justificación.
+
+## 5.1. Fases de ejecución
+
+Adapta las fases al tipo de tarea, pero conserva una estructura general:
+
+1. Análisis de la solicitud.
+2. Identificación de requisitos.
+3. Selección de agentes y skills.
+4. Planificación de tareas.
+5. Definición de dependencias.
+6. Ejecución por olas.
+7. Integración de resultados.
+8. Validación.
+9. Reparación cuando sea necesaria.
+10. Entrega final.
+
+No todas las solicitudes necesitan todas las fases.
+
+Una pregunta sencilla no necesita un proceso completo de ingeniería.
+
+## 5.2. Dependencias inteligentes
+
+Cada tarea debe declarar:
+
+- Identificador.
+- Agente responsable.
+- Objetivo.
+- Entradas.
+- Dependencias obligatorias.
+- Dependencias opcionales.
+- Archivos involucrados.
+- Resultado esperado.
+- Criterios de aceptación.
+- Estado.
+
+Distingue entre dependencias críticas y dependencias informativas.
+
+Un agente no debe quedarse bloqueado esperando a otro que no sea indispensable para su trabajo.
+
+Ejemplo:
+
+Si Performance Analyst falla, no debe impedir automáticamente que Documenter, Code Reviewer o un desarrollador realicen tareas independientes.
+
+Las dependencias deben bloquear únicamente las operaciones que realmente necesitan el resultado previo.
+
+## 5.3. Ejecución paralela
+
+Permite que los agentes independientes trabajen simultáneamente.
+
+Evita:
+
+- Esperas innecesarias.
+- Dependencias artificiales.
+- Repetición de análisis.
+- Ejecuciones duplicadas.
+- Agentes esperando indefinidamente.
+- Reprocesamiento de resultados ya obtenidos.
+
+Cuando existan conflictos sobre los mismos archivos, utiliza coordinación y control de concurrencia.
+
+No permitas que dos agentes sobrescriban simultáneamente cambios incompatibles.
+
+## 5.4. Orden verificable
+
+El sistema debe respetar el orden real de las dependencias.
+
+No debe ejecutar una implementación antes de disponer de los requisitos necesarios.
+
+No debe documentar como terminado algo que todavía no existe.
+
+No debe declarar una prueba superada antes de ejecutarla.
+
+La interfaz debe mostrar el plan real y el orden de ejecución.
+
+---
+
+# 6. RECUPERACIÓN AUTÓNOMA Y CONTINUIDAD
+
+Un agente que falla no debe destruir todo el proceso.
+
+Implementa una recuperación inteligente utilizando los mecanismos existentes de checkpoints, supervisor y reparación.
+
+Diferencia claramente:
+
+- Agente completado.
+- Agente en ejecución.
+- Agente esperando dependencias.
+- Agente fallido.
+- Agente cancelado por el usuario.
+- Agente omitido por no ser necesario.
+- Agente sustituido.
+- Agente recuperado.
+- Agente parcialmente completado.
+
+## 6.1. Política de recuperación por error
+
+No todos los errores se solucionan de la misma manera.
+
+Clasifica correctamente:
+
+| Error | Acción |
+|---|---|
+| HTTP 401 | Revisar credencial y rotar clave si corresponde. |
+| HTTP 403 | Revisar permisos; no clasificar automáticamente como clave inválida. |
+| HTTP 410 | Retirar el modelo o endpoint obsoleto del intento y seleccionar otro activo. |
+| HTTP 429 | Aplicar backoff y evaluar otra clave, modelo o proveedor. |
+| HTTP 413 | Reducir el contexto o el tamaño del payload. |
+| HTTP 503 | Aplicar circuit breaker, espera y fallback. |
+| Timeout | Recuperar desde checkpoint cuando sea seguro. |
+| Error de sintaxis | Activar reparación técnica. |
+| Import inexistente | Verificar exportaciones, rutas y módulos. |
+| Error de herramienta | Comprobar permisos, entradas y disponibilidad. |
+| Cancelación del usuario | Detener la ejecución; no reiniciar automáticamente. |
+
+No conviertas todos los errores en rate_limit.
+
+No cambies de clave indefinidamente cuando el problema sea un modelo retirado o un contexto demasiado grande.
+
+## 6.2. Presupuestos y límites
+
+Cada ejecución debe tener:
+
+- Presupuesto de tokens.
+- Presupuesto temporal.
+- Número máximo de reintentos.
+- Número máximo de llamadas a herramientas.
+- Límite de concurrencia.
+- Presupuesto global de la tarea.
+
+Evita ciclos infinitos.
+
+Cuando no sea posible continuar, guarda el estado, explica la causa y permite reanudar.
+
+## 6.3. Resultados parciales
+
+Si un agente falla, conserva sus resultados anteriores cuando sean válidos.
+
+No descartes automáticamente el trabajo de otros agentes.
+
+El orquestador debe evaluar qué tareas pueden continuar, cuáles deben repetirse y cuáles necesitan un sustituto.
+
+Nunca declares una tarea completamente exitosa si faltan validaciones críticas.
+
+---
+
+# 7. CONTEXTO INTELIGENTE Y GESTIÓN DE TOKENS
+
+Los agentes no deben recibir indiscriminadamente todo el historial de la conversación ni todos los resultados de los demás agentes.
+
+Implementa una distribución de contexto específica por responsabilidad.
+
+Cada agente debe recibir:
+
+- Objetivo general resumido.
+- Su tarea concreta.
+- Información necesaria.
+- Archivos relevantes.
+- Dependencias satisfechas.
+- Resultados de agentes relacionados.
+- Restricciones y criterios de aceptación.
+
+Utiliza:
+
+- Resúmenes incrementales.
+- Referencias a archivos.
+- Fragmentos relevantes.
+- Presupuestos por agente.
+- Compactación de contexto.
+- Memoria compartida controlada.
+- Resultados estructurados.
+
+Evita reenviar el mismo contenido repetidamente.
+
+Conserva información importante para la continuidad.
+
+Un error de contexto demasiado grande debe solucionarse reduciendo o reorganizando el contexto antes de volver a intentar la solicitud.
+
+No sacrifiques información crítica de seguridad o requisitos para reducir tokens.
+
+---
+
+# 8. PROVEEDORES Y MODELOS
+
+Audita el sistema de enrutamiento existente.
+
+Recuerda que proveedor y modelo son entidades diferentes.
+
+MINATO debe:
+
+- Consultar el catálogo real de modelos disponibles.
+- Detectar modelos obsoletos.
+- Evitar endpoints retirados.
+- Evaluar compatibilidad de contexto.
+- Evaluar capacidades de streaming y herramientas.
+- Seleccionar modelos apropiados para cada agente.
+- Respetar las restricciones de proveedores gratuitos.
+- Aplicar fallback cuando sea necesario.
+- Evitar proveedores temporalmente saturados.
+- Aprovechar la rotación de claves existente.
+
+### Restricción económica
+
+Mantén el funcionamiento sin costos obligatorios.
+
+No habilites facturación.
+
+No agregues servicios de pago.
+
+Respeta la opción de restringir el enrutamiento a proveedores y modelos gratuitos.
+
+Firebase ya contiene credenciales de proveedores configurados. No solicites nuevas claves ni modifiques la bóveda para implementar estas mejoras.
+
+No expongas secretos en logs, interfaz, informes o prompts.
+
+---
+
+# 9. LIVE STUDIO: CALIDAD REAL DEL PROYECTO GENERADO
+
+Este apartado es fundamental.
+
+El problema no es únicamente que los agentes terminen sus tareas. El resultado debe ser una aplicación funcional, coherente y visualmente satisfactoria.
+
+No aceptes que un proyecto aparezca como completado cuando su interfaz es un fondo negro, un elemento aislado o una implementación que no corresponde con la solicitud.
+
+## 9.1. Contratos entre archivos
+
+Comprueba:
+
+- Imports.
+- Exports.
+- Rutas.
+- Nombres de módulos.
+- Extensiones.
+- Dependencias.
+- Componentes utilizados.
+- Tipos.
+- Interfaces.
+- Integraciones.
+
+Si un archivo importa una función que no existe, debe detectarse antes de declarar completado el proyecto.
+
+Si se utiliza un componente que no existe, debe crearse correctamente o corregirse su referencia.
+
+Respeta las rutas y mayúsculas/minúsculas del sistema de archivos.
+
+## 9.2. Calidad visual y funcional
+
+Interpreta la intención del usuario.
+
+Una solicitud sencilla no significa que el resultado deba ser mediocre.
+
+Si el usuario solicita una página web, entrega una página visualmente cuidada, con:
+
+- Jerarquía visual.
+- Diseño coherente.
+- Espaciado.
+- Tipografía adecuada.
+- Colores equilibrados.
+- Componentes bien organizados.
+- Responsive design.
+- Estados interactivos.
+- Navegación funcional.
+- Detalles visuales apropiados.
+
+No inventes funcionalidades complejas que el usuario no solicitó, pero tampoco entregues una representación mínima y pobre cuando el objetivo requiere una interfaz completa.
+
+## 9.3. Validación real
+
+Antes de marcar el proyecto como terminado, ejecuta las comprobaciones disponibles:
+
+1. Integridad de archivos.
+2. Análisis de imports y exports.
+3. TypeScript.
+4. Linter.
+5. Tests.
+6. Build.
+7. Validación de Live Studio.
+8. Preview funcional cuando sea posible.
+
+Si existe un error, entrega su diagnóstico al agente correspondiente y permite una reparación controlada.
+
+Realiza un máximo de ciclos de reparación configurado.
+
+Si no se resuelve, informa el problema y conserva el proyecto en un estado recuperable.
+
+Un agente completado no significa que la aplicación esté terminada.
+
+---
+
+# 10. NUEVO APARTADO EN HISTORIAL: MINATO ERROR INTELLIGENCE VAULT
+
+Necesito una sección específica dentro de Historial para almacenar y consultar los errores técnicos reales de MINATO.
+
+No quiero perder los errores que ocurren durante las ejecuciones, incluso si posteriormente se solucionan.
+
+Quiero un registro histórico permanente, organizado y fácil de compartir.
+
+## 10.1. Qué debe registrarse
+
+Registrar exclusivamente errores y fallos reales:
+
+- Errores de agentes.
+- Errores de proveedores.
+- Errores de modelos.
+- Errores de herramientas.
+- Errores de orquestación.
+- Errores de dependencias.
+- Errores de contexto.
+- Errores de API.
+- Errores de red.
+- Errores de ejecución.
+- Errores de compilación.
+- Errores de TypeScript.
+- Errores de Live Studio.
+- Errores de interfaz.
+- Errores de persistencia.
+- Errores de base de datos.
+- Errores de permisos.
+- Errores de integración.
+
+No guardar mensajes normales de progreso como si fueran errores.
+
+No llenar esta sección con eventos exitosos, información irrelevante o telemetría ordinaria.
+
+Los eventos informativos y las ejecuciones exitosas pueden permanecer en sus sistemas actuales.
+
+No elimines ni alteres el historial histórico existente.
+
+## 10.2. Organización visual
+
+Dentro de Historial incorpora una sección llamada:
+
+**MINATO ERROR INTELLIGENCE VAULT**
+
+Debe incluir dos apartados principales:
+
+### A. Archivo de errores
+
+Conserva todos los errores detectados, incluso los que ya fueron solucionados.
+
+Cada registro debe mostrar:
+
+- Identificador.
+- Fecha y hora.
+- Proyecto.
+- Run ID.
+- Agente responsable.
+- Proveedor.
+- Modelo.
+- Tipo de error.
+- Severidad.
+- Archivo o componente afectado.
+- Mensaje técnico.
+- Causa probable.
+- Diagnóstico.
+- Solución aplicada o propuesta.
+- Número de reintentos.
+- Resultado de las pruebas.
+- Estado final.
+
+Estados:
+
+- Pendiente.
+- En diagnóstico.
+- En reparación.
+- En verificación.
+- Resuelto.
+- Escalado.
+
+Los errores resueltos deben conservarse como evidencia histórica.
+
+### B. Errores pendientes de solución
+
+Un apartado independiente para los problemas que no se resolvieron completamente.
+
+Debe permitir identificar inmediatamente:
+
+- Qué falló.
+- Por qué falló.
+- Qué se intentó.
+- Qué agentes participaron.
+- Qué proveedor y modelo intervinieron.
+- Qué pruebas fallaron.
+- Qué falta por resolver.
+- Qué archivos están afectados.
+
+Diferencia un error pendiente de un error definitivamente no reproducible.
+
+No marques como resuelto un error únicamente porque dejó de aparecer temporalmente.
+
+## 10.3. Sistema de copia y exportación
+
+Este requisito es obligatorio.
+
+Quiero poder copiar los errores y enviarlos a otra IA para recibir ayuda técnica.
+
+Implementa:
+
+- Copiar error individual.
+- Copiar todos los errores pendientes.
+- Copiar todos los errores de una ejecución.
+- Copiar un informe técnico completo.
+- Exportar JSON.
+- Exportar Markdown.
+- Exportar TXT.
+- Descargar informe.
+- Copiar diagnóstico con un solo botón.
+
+El contenido copiado debe estar perfectamente estructurado.
+
+Ejemplo de formato:
+
+MINATO AI STUDIO — ERROR REPORT
+
+[GENERAL]
+Fecha:
+Proyecto:
+Run ID:
+Versión:
+Estado:
+
+[ERROR]
+ID:
+Severidad:
+Tipo:
+Origen:
+Agente:
+Proveedor:
+Modelo:
+Archivo afectado:
+
+[TECHNICAL MESSAGE]
+Mensaje original sanitizado:
+
+[DIAGNOSIS]
+Causa probable:
+Diagnóstico:
+Dependencias relacionadas:
+
+[RECOVERY]
+Intentos realizados:
+Agentes consultados:
+Cambios ejecutados:
+Resultado:
+
+[VALIDATION]
+Typecheck:
+Lint:
+Tests:
+Build:
+Live Studio:
+
+[UNRESOLVED]
+Qué sigue fallando:
+Qué falta investigar:
+Archivos relacionados:
+
+[CONTEXT]
+Resumen de la ejecución:
+Información adicional relevante:
+
+El formato debe contener información real del sistema, no datos inventados.
+
+No debe incluir API Keys, contraseñas, tokens, cookies, secretos, passphrases ni información privada.
+
+## 10.4. Interfaz del historial
+
+El usuario no debe tener que recorrer cientos de líneas con el mouse para copiar información.
+
+Implementa:
+
+- Panel de errores compacto y organizado.
+- Filtros por severidad.
+- Filtros por agente.
+- Filtros por proveedor.
+- Filtros por modelo.
+- Filtros por proyecto.
+- Filtros por fecha.
+- Filtros por estado.
+- Búsqueda.
+- Paginación o carga incremental.
+- Vista detallada de un error.
+- Copiado directo.
+- Exportación.
+
+La vista detallada debe permitir consultar el diagnóstico completo sin obligar a navegar por toda la página.
+
+No elimines errores históricos automáticamente.
+
+Establece límites de almacenamiento controlados, con rotación segura y exportación previa si fuese necesaria. No sacrifiques los registros pendientes de solución.
+
+---
+
+# 11. REDISEÑO VISUAL COMPLETO DE MINATO AI STUDIO BETA
+
+Este es el único apartado donde solicito un cambio visual amplio.
+
+Quiero que MINATO tenga una identidad visual mucho más futurista, elegante, profesional y atractiva.
+
+Actualmente algunas partes de la interfaz se sienten demasiado simples en comparación con la arquitectura y las funcionalidades que tiene el sistema.
+
+Quiero que la aplicación se sienta como un verdadero centro de inteligencia artificial y desarrollo de software.
+
+**Puedes remodelar los componentes visuales, layouts, estilos, iconografía, colores, tipografía, tarjetas, paneles, navegación y animaciones. Sin embargo, no debes modificar la lógica funcional de los módulos para conseguirlo.**
+
+## 11.1. Identidad visual
+
+Dirección artística:
+
+**MINATO FUTURE INTELLIGENCE — DARK NEON GLASS**
+
+Características:
+
+- Interfaz oscura.
+- Futurismo tecnológico.
+- Elegancia profesional.
+- Glassmorphism moderado.
+- Paneles con profundidad.
+- Bordes sutiles.
+- Iluminación ambiental.
+- Gradientes controlados.
+- Acentos morados, violetas y cian.
+- Tipografía moderna.
+- Iconografía consistente.
+- Jerarquía visual clara.
+
+Paleta de referencia:
+
+- Fondo principal: negro azulado profundo.
+- Superficies: azul oscuro y grafito.
+- Morado: `#8B5CF6`.
+- Violeta: `#A78BFA`.
+- Cian: `#00BFFF`.
+- Texto principal: blanco suave.
+- Texto secundario: gris azulado.
+- Éxito: verde moderado.
+- Advertencia: ámbar.
+- Error: rojo/rosa controlado.
+
+No conviertas toda la aplicación en una sucesión de luces de neón.
+
+El diseño debe ser elegante y legible, no excesivamente brillante.
+
+## 11.2. Diseño general
+
+Rediseña coherentemente:
+
+- Sidebar.
+- Navegación.
+- Header.
+- Dashboard principal.
+- Tarjetas.
+- Paneles.
+- Botones.
+- Inputs.
+- Selectores.
+- Modales.
+- Menús.
+- Tabs.
+- Indicadores.
+- Barras de progreso.
+- Estados vacíos.
+- Loading states.
+- Tooltips.
+- Scrollbars.
+- Tablas.
+- Paneles de información.
+
+Todos deben compartir el mismo sistema visual.
+
+## 11.3. Chat Global
+
+Debe sentirse como el centro principal de MINATO.
+
+Rediseña:
+
+- Área de conversación.
+- Compositor de mensajes.
+- Plan de ejecución.
+- Lista de agentes.
+- Tarjetas de agentes.
+- Estado de ejecución.
+- Dependencias.
+- Olas de trabajo.
+- Panel de rendimiento.
+- Panel de contexto.
+- Resultados.
+- Errores.
+- Herramientas.
+- Archivos generados.
+
+Quiero visualizar claramente qué está haciendo MINATO y por qué.
+
+La interfaz debe diferenciar visualmente planificación, ejecución, espera, recuperación y finalización.
+
+No modifiques el funcionamiento del streaming ni del protocolo de comunicación.
+
+## 11.4. Dashboard de agentes
+
+Rediseña la presentación de los agentes para que sea moderna y clara.
+
+Cada agente debe tener:
+
+- Icono.
+- Nombre.
+- Especialidad.
+- Descripción breve.
+- Estado.
+- Proveedor/modelo cuando corresponda.
+- Skills relevantes.
+- Rendimiento disponible.
+- Indicadores de actividad.
+
+No muestres métricas inventadas.
+
+## 11.5. Historial y Error Intelligence Vault
+
+Diseña una experiencia de observabilidad profesional.
+
+Debe ser fácil identificar:
+
+- Errores críticos.
+- Errores pendientes.
+- Errores resueltos.
+- Errores recurrentes.
+- Problemas por proveedor.
+- Problemas por agente.
+
+Usa tarjetas, tablas y paneles de detalle con una jerarquía visual clara.
+
+Los botones de copiar y exportar deben estar siempre accesibles cuando correspondan.
+
+## 11.6. Responsive y accesibilidad
+
+La interfaz debe funcionar correctamente en:
+
+- Escritorio.
+- Portátiles.
+- Tablets.
+- Móviles.
+
+Evita desbordamientos, textos cortados, botones inaccesibles y paneles que obliguen a desplazamientos innecesarios.
+
+Respeta:
+
+- Contraste.
+- Tamaños legibles.
+- Navegación por teclado.
+- Estados de foco.
+- Reducción de movimiento.
+- Accesibilidad básica.
+
+## 11.7. Restricción visual
+
+No cambies el comportamiento de los módulos para obtener un resultado estético.
+
+No elimines botones ni funcionalidades existentes.
+
+No sustituyas componentes funcionales por tarjetas estáticas.
+
+No inventes estadísticas.
+
+No introduzcas animaciones que consuman demasiados recursos.
+
+La remodelación debe mejorar la presentación sin perjudicar el rendimiento.
+
+---
+
+# 12. ARQUITECTURA DE IMPLEMENTACIÓN Y CONTROL DE CAMBIOS
+
+Antes de escribir código, genera un mapa de los archivos que necesitan modificarse.
+
+Clasifica cada modificación:
+
+1. Orquestación.
+2. Catálogo de agentes.
+3. Skills.
+4. DAG y dependencias.
+5. Gestión de contexto.
+6. Recuperación.
+7. Enrutamiento.
+8. Live Studio.
+9. Historial.
+10. Error Intelligence Vault.
+11. Sistema visual.
+
+Reutiliza los módulos existentes cuando sea posible.
+
+Evita crear sistemas paralelos que hagan lo mismo.
+
+No dupliques:
+
+- Catálogos.
+- Supervisores.
+- Sistemas de logs.
+- Administradores de agentes.
+- Sistemas de checkpoints.
+- Sistemas de persistencia.
+- Enrutadores.
+- Gestores de proveedores.
+
+Si un módulo existente necesita ampliarse, amplíalo manteniendo su compatibilidad.
+
+Mantén separados:
+
+- Lógica de negocio.
+- Orquestación.
+- Persistencia.
+- Servicios.
+- Componentes visuales.
+- Estilos.
+
+La remodelación visual debe concentrarse en los componentes y estilos de presentación.
+
+No cambies contratos API, estructuras persistidas ni protocolos SSE por motivos estéticos.
+
+Si una mejora funcional exige cambiar un contrato, documenta el impacto y conserva compatibilidad con los consumidores existentes.
+
+---
+
+# 13. PRUEBAS OBLIGATORIAS
+
+No declares que una funcionalidad está terminada solamente porque hayas escrito el código.
+
+Comprueba los resultados.
+
+## 13.1. Agentes
+
+- Selección dinámica de agentes.
+- Selección de equipo pequeño.
+- Selección de equipo complejo.
+- Exclusión de agentes innecesarios.
+- Incorporación dinámica de agentes.
+- Skills compatibles.
+- Permisos correctos.
+- Ausencia de duplicados.
+
+## 13.2. Orquestación
+
+- DAG sin ciclos.
+- Orden correcto de dependencias.
+- Ejecución paralela segura.
+- Dependencias opcionales.
+- Fallos aislados.
+- Reanudación.
+- Checkpoints.
+- Cancelación del usuario.
+- Límites de tiempo y tokens.
+
+## 13.3. Proveedores
+
+- Clasificación correcta de HTTP 401, 403, 410, 413, 429 y 503.
+- Fallback.
+- Modelos obsoletos.
+- Rotación de claves.
+- Contexto excesivo.
+- Streaming.
+- Restricción de modelos gratuitos.
+
+Utiliza claves ficticias en pruebas. Nunca expongas ni modifiques las credenciales reales.
+
+## 13.4. Live Studio
+
+- Imports.
+- Exports.
+- Rutas.
+- Archivos.
+- Dependencias.
+- TypeScript.
+- Build.
+- Preview.
+- Pruebas disponibles.
+
+## 13.5. Error Intelligence Vault
+
+- Registro de errores.
+- Persistencia.
+- Conservación de errores resueltos.
+- Separación de pendientes.
+- Búsqueda.
+- Filtros.
+- Copia individual.
+- Copia masiva.
+- Exportación.
+- Sanitización de secretos.
+- Paginación.
+- Recuperación tras reinicio.
+
+## 13.6. Diseño visual
+
+- Navegación.
+- Responsive.
+- Modales.
+- Botones.
+- Paneles.
+- Chat Global.
+- Historial.
+- Agentes.
+- Live Studio.
+- Formularios.
+- Estados de carga.
+- Estados de error.
+
+## 13.7. Regresión general
+
+Ejecuta:
+
+- Typecheck.
+- ESLint.
+- Tests.
+- Build.
+- Pruebas de integración disponibles.
+
+Compara los resultados con la referencia inicial.
+
+No ocultes fallos preexistentes ni atribuyas falsamente al proyecto errores que no fueron introducidos por tus cambios.
+
+Si una modificación introduce una regresión, corrígela o revierte únicamente esa modificación.
+
+---
+
+# 14. CRITERIOS DE ACEPTACIÓN
+
+El trabajo solo puede considerarse terminado si:
+
+1. MINATO conserva sus funcionalidades existentes.
+2. Los agentes se seleccionan según las necesidades reales.
+3. Las skills se asignan correctamente.
+4. El DAG respeta dependencias reales.
+5. Las tareas independientes pueden continuar ante fallos no críticos.
+6. La recuperación no genera ciclos infinitos.
+7. Los contextos se distribuyen eficientemente.
+8. Los modelos obsoletos no provocan reintentos inútiles.
+9. Live Studio valida los proyectos realmente generados.
+10. El nuevo Error Intelligence Vault conserva los fallos.
+11. Los errores pendientes se pueden identificar y copiar fácilmente.
+12. Los errores resueltos permanecen en el archivo histórico.
+13. Los informes no exponen secretos.
+14. La interfaz tiene una identidad visual futurista coherente.
+15. La experiencia responsive funciona.
+16. Las pruebas disponibles pasan o sus fallos están documentados.
+17. No se han modificado ni destruido datos reales de Firebase o la bóveda.
+
+---
+
+# 15. INFORME FINAL OBLIGATORIO
+
+Al finalizar, presenta un informe verificable con:
+
+## A. Diagnóstico inicial
+- Problemas encontrados.
+- Causas raíz.
+- Archivos afectados.
+- Errores preexistentes.
+
+## B. Orquestación
+- Agentes auditados.
+- Agentes modificados.
+- Mejoras en selección.
+- Mejoras en DAG.
+- Gestión de skills.
+- Recuperación.
+- Presupuestos.
+
+## C. Live Studio
+- Problemas corregidos.
+- Validaciones añadidas.
+- Mejoras de generación y reparación.
+
+## D. Error Intelligence Vault
+- Archivos creados/modificados.
+- Campos registrados.
+- Estados.
+- Persistencia.
+- Exportaciones.
+- Copiado.
+- Sanitización.
+
+## E. Diseño visual
+- Componentes remodelados.
+- Sistema de estilos.
+- Paleta.
+- Tipografía.
+- Responsive.
+- Mejoras de UX.
+
+## F. Seguridad y preservación
+Confirma explícitamente:
+- Firebase intacto.
+- Firestore intacto.
+- Bóveda intacta.
+- Credenciales intactas.
+- Reglas de seguridad intactas.
+- Datos históricos conservados.
+- Sin servicios de pago nuevos.
+
+## G. Pruebas
+Incluye resultados reales, comandos ejecutados, pruebas superadas, pruebas fallidas y limitaciones.
+
+## H. Pendientes
+Enumera cualquier problema que no haya podido resolverse.
+
+No declares resultados que no hayas comprobado.
+
+---
+
+# INSTRUCCIÓN FINAL
+
+Quiero que MINATO AI STUDIO BETA evolucione hacia una plataforma de inteligencia artificial multiagente seria, organizada, profesional y extensible.
+
+Este proyecto tendrá varios meses de desarrollo y quiero construir algo que pueda compartir con la comunidad y utilizar como un proyecto importante de aprendizaje e ingeniería de software.
+
+No busco una modificación superficial ni una demostración.
+
+Busco mejoras reales, verificables y mantenibles.
+
+**PRESERVA LO CONSTRUIDO. MEJORA LO NECESARIO. NO DESTRUYAS LO QUE YA FUNCIONA.**
+
+Primero audita. Después planifica. Luego implementa por etapas. Finalmente valida.
+
+No omitas requisitos silenciosamente. No sustituyas funcionalidades por simulaciones. No marques como completado aquello que no hayas comprobado.
+
+Si una parte no puede completarse de forma segura, conserva el estado anterior y explica exactamente qué falta.
+
+El resultado debe ser un MINATO más inteligente, más estable, más rápido, más bonito y preparado para seguir creciendo.

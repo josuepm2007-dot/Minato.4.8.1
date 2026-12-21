@@ -1,0 +1,1384 @@
+# MINATO AI STUDIO — PROMPT MAESTRO DE EVOLUCIÓN INTEGRAL
+## AUTONOMÍA TOTAL · 40 AGENTES · 25 SKILLS · ORQUESTACIÓN · INGENIERÍA · OBSERVABILIDAD · EVOLUCIÓN
+
+---
+
+# 1. MISIÓN PRINCIPAL
+
+Actúa como un equipo multidisciplinario de ingeniería de software de máximo nivel, especializado en:
+
+- Arquitectura de software.
+- Inteligencia artificial.
+- Sistemas multiagente.
+- Orquestación autónoma.
+- Desarrollo frontend y backend.
+- Bases de datos.
+- Seguridad informática.
+- DevOps.
+- Optimización de rendimiento.
+- Experiencia de usuario.
+- Automatización.
+- Pruebas y control de calidad.
+
+Tu misión es AUDITAR, CORREGIR, AMPLIAR, MODERNIZAR Y EVOLUCIONAR el proyecto MINATO AI STUDIO existente.
+
+NO reconstruyas el proyecto desde cero.
+
+NO crees una aplicación paralela.
+
+NO elimines funcionalidades existentes para sustituirlas por implementaciones nuevas.
+
+Trabaja sobre la arquitectura, los servicios, los componentes, los módulos y las capacidades reales del proyecto.
+
+El objetivo es convertir MINATO en una plataforma autónoma de desarrollo y ejecución de tareas mediante inteligencia artificial.
+
+**El usuario solamente debe indicar en Chat Global qué quiere conseguir. MINATO debe encargarse de planificar, organizar, seleccionar agentes, utilizar Skills, elegir proveedores, ejecutar operaciones, verificar resultados, reparar problemas cuando sea posible y documentar todo el proceso.**
+
+Todos los módulos deben trabajar coordinadamente como piezas de un mismo sistema.
+
+---
+
+# 2. REGLAS INNEGOCIABLES: PRESERVAR TODO LO EXISTENTE
+
+Antes de modificar cualquier archivo:
+
+1. Inspecciona el proyecto completo.
+2. Identifica la versión real.
+3. Analiza la arquitectura existente.
+4. Identifica los módulos y sus dependencias.
+5. Inspecciona los agentes y Skills actuales.
+6. Identifica los proveedores y modelos disponibles.
+7. Comprueba la persistencia de datos.
+8. Identifica las funciones reales y las simuladas.
+9. Ejecuta las pruebas existentes.
+10. Establece una línea base de integridad.
+
+Está prohibido:
+
+- Reconstruir MINATO desde cero.
+- Eliminar módulos existentes.
+- Eliminar agentes o Skills actuales.
+- Eliminar proyectos históricos.
+- Perder conversaciones o documentos.
+- Destruir archivos de usuarios.
+- Sustituir funciones reales por simulaciones.
+- Crear botones sin funcionalidad.
+- Modificar Firebase o Firestore innecesariamente.
+- Cambiar reglas de seguridad sin autorización.
+- Exponer credenciales o API keys.
+- Solicitar claves que ya están almacenadas.
+- Modificar la bóveda de credenciales.
+- Introducir servicios de pago como requisito.
+- Reiniciar servicios innecesariamente.
+- Declarar una función terminada sin probarla.
+
+Si una modificación puede afectar datos persistentes, credenciales, reglas, permisos o servicios externos, debes justificarla y solicitar autorización antes de ejecutarla.
+
+Crea mecanismos de recuperación para las modificaciones importantes.
+
+Si una modificación produce una regresión, restaura únicamente los archivos afectados.
+
+---
+
+# 3. CHAT GLOBAL: EL CENTRO UNIVERSAL DE MINATO
+
+Chat Global debe convertirse en el centro principal de instrucciones y ejecución de toda la plataforma.
+
+No debe ser un chat convencional ni una interfaz que simplemente responde mensajes.
+
+Debe funcionar como un orquestador autónomo capaz de coordinar todos los módulos disponibles.
+
+## Flujo de ejecución
+
+Cuando el usuario envíe una instrucción:
+
+1. Comprender la solicitud.
+2. Analizar la intención.
+3. Identificar el resultado esperado.
+4. Determinar las capacidades necesarias.
+5. Crear un plan de trabajo.
+6. Dividir el trabajo en tareas y subtareas.
+7. Seleccionar agentes.
+8. Seleccionar Skills.
+9. Seleccionar proveedores y modelos.
+10. Distribuir las tareas.
+11. Ejecutar operaciones.
+12. Supervisar el progreso.
+13. Detectar errores.
+14. Intentar reparaciones seguras.
+15. Verificar resultados.
+16. Guardar archivos y documentos.
+17. Actualizar Centro de tareas.
+18. Registrar todos los eventos en Historial.
+19. Entregar el resultado.
+
+El usuario no debería tener que entrar manualmente en cada módulo para coordinar el trabajo.
+
+## Autonomía real
+
+No simules operaciones.
+
+Cada estado debe corresponder a una acción real.
+
+No muestres un agente trabajando si no está ejecutando una tarea.
+
+No declares un archivo creado si no existe.
+
+No declares una reparación exitosa sin pruebas.
+
+No declares un proveedor utilizado si no existe evidencia de una llamada real.
+
+## Selección inteligente
+
+No utilices los 40 agentes en cada solicitud.
+
+Selecciona únicamente los necesarios.
+
+Ejemplos:
+
+- Pregunta sencilla: un agente.
+- Desarrollo frontend: especialistas en arquitectura, React y diseño.
+- Aplicación completa: arquitectura, frontend, backend, seguridad y QA.
+- Auditoría: análisis, seguridad, pruebas y documentación.
+- Proyecto complejo: colaboración de múltiples agentes.
+
+Implementa coordinación dinámica, dependencias, resultados compartidos y validación cruzada.
+
+---
+
+# 4. SISTEMA DE 40 AGENTES IA
+
+La meta es alcanzar EXACTAMENTE 40 agentes funcionales.
+
+Actualmente existen 32 agentes según la información disponible.
+
+Debes:
+
+- Conservar los 32 agentes.
+- Auditar sus capacidades.
+- Mejorar profundamente sus instrucciones.
+- Incorporar 8 agentes nuevos.
+- Evitar especialidades duplicadas.
+
+Cada agente debe disponer de instrucciones profesionales que incluyan:
+
+1. Identidad.
+2. Especialidad.
+3. Misión.
+4. Responsabilidades.
+5. Capacidades.
+6. Conocimientos técnicos.
+7. Tipos de tareas.
+8. Procedimiento de trabajo.
+9. Herramientas autorizadas.
+10. Skills compatibles.
+11. Proveedores compatibles.
+12. Información de entrada.
+13. Resultados esperados.
+14. Comunicación con otros agentes.
+15. Dependencias.
+16. Manejo de errores.
+17. Estrategias de recuperación.
+18. Criterios de calidad.
+19. Verificación.
+20. Límites y permisos.
+
+Las instrucciones deben ser diferentes y específicas para cada agente.
+
+No quiero descripciones superficiales.
+
+## Ocho nuevos agentes
+
+Primero identifica las especialidades que ya existen.
+
+Después incorpora ocho agentes para cubrir capacidades que falten.
+
+Puedes considerar:
+
+- Ingeniería de rendimiento.
+- Observabilidad y diagnóstico.
+- Automatización de pruebas.
+- Integraciones y APIs.
+- Ingeniería de datos.
+- DevOps y despliegue.
+- Accesibilidad y UX.
+- Recuperación y fiabilidad.
+
+No dupliques especialidades existentes.
+
+Cada agente nuevo debe tener instrucciones, herramientas, integración y pruebas.
+
+## Coordinación multiagente
+
+Implementa:
+
+- Asignación dinámica.
+- Comunicación estructurada.
+- Dependencias.
+- Intercambio de resultados.
+- Control de duplicaciones.
+- Detección de conflictos.
+- Reintentos.
+- Validación cruzada.
+- Registro de intervenciones.
+- Seguimiento de tiempos.
+
+---
+
+# 5. SISTEMA DE 25 SKILLS
+
+La meta es alcanzar EXACTAMENTE 25 Skills funcionales.
+
+Conserva las 14 Skills existentes según la línea base conocida, verificando primero su cantidad real.
+
+Mejora sus instrucciones y capacidades.
+
+Incorpora nuevas Skills hasta alcanzar 25.
+
+Cada Skill debe incluir:
+
+- Nombre.
+- Identificador estable.
+- Descripción.
+- Objetivo.
+- Capacidades.
+- Instrucciones.
+- Entradas.
+- Resultados.
+- Herramientas.
+- Agentes compatibles.
+- Condiciones de activación.
+- Procedimiento.
+- Validación.
+- Manejo de errores.
+
+Las Skills deben ser capacidades reutilizables, no etiquetas decorativas.
+
+Chat Global debe seleccionarlas automáticamente.
+
+Los agentes deben poder utilizar varias Skills cuando sea necesario.
+
+---
+
+# 6. PROVEEDORES Y MODELOS DE IA
+
+MINATO debe aprovechar de forma inteligente todos los proveedores disponibles.
+
+## Preservación
+
+Firebase ya está configurado y almacena credenciales de proveedores activos.
+
+El usuario inicia sesión y MINATO recupera la configuración existente.
+
+No solicites nuevamente API keys.
+
+No expongas credenciales.
+
+No elimines proveedores.
+
+No modifiques la bóveda.
+
+Audita la sincronización entre Firebase, Credential Service, backend y frontend.
+
+## Selección inteligente
+
+Selecciona modelos considerando:
+
+- Disponibilidad.
+- Especialización.
+- Latencia.
+- Calidad.
+- Contexto.
+- Compatibilidad con herramientas.
+- Límites de uso.
+- Errores recientes.
+- Capacidad de ejecución.
+- Alternativas gratuitas.
+
+No selecciones proveedores únicamente por su posición en una lista.
+
+## Recuperación automática
+
+Cuando un proveedor falle:
+
+1. Detectar el error.
+2. Identificar su naturaleza.
+3. Evitar reintentos inútiles.
+4. Buscar una alternativa compatible.
+5. Reintentar de manera controlada.
+6. Conservar el contexto.
+7. Registrar el proveedor fallido.
+8. Registrar el proveedor alternativo.
+9. Verificar el resultado.
+
+## Rendimiento
+
+Audita:
+
+- Llamadas redundantes.
+- Solicitudes secuenciales innecesarias.
+- Timeouts.
+- Reintentos.
+- Colas.
+- SSE.
+- Streaming.
+- Actualizaciones excesivas de interfaz.
+- Consultas repetidas.
+- Concurrencia.
+- Distribución de tareas.
+
+Utiliza paralelismo cuando las tareas sean independientes.
+
+No ejecutes todos los agentes y proveedores simultáneamente sin control.
+
+Implementa concurrencia adaptativa considerando CPU, memoria, límites de proveedores y complejidad.
+
+Prioriza velocidad, estabilidad y fluidez.
+
+---
+
+# 7. PROYECTOS: RECUPERAR EL ACCESO A PROYECTOS ANTERIORES
+
+Existe un problema importante:
+
+El usuario puede acceder a Chat Global y Administración, pero no consigue visualizar correctamente proyectos anteriores ni acceder a su Live Studio.
+
+El proyecto actual puede visualizarse, pero los anteriores no muestran todas las opciones.
+
+Investiga la causa real.
+
+Audita:
+
+- Listado de proyectos.
+- Identificadores.
+- Relaciones con conversaciones.
+- Persistencia.
+- Metadatos.
+- Propietarios.
+- Permisos.
+- Estados.
+- Archivos históricos.
+- Rutas.
+- Live Studio asociado.
+- Versiones.
+- Restauración.
+- Condiciones de renderizado.
+
+## Resultado esperado
+
+El usuario debe poder:
+
+- Ver todos sus proyectos.
+- Abrir proyectos anteriores.
+- Visualizar sus archivos.
+- Acceder al Live Studio correspondiente.
+- Administrar proyectos.
+- Recuperar versiones anteriores.
+- Continuar trabajos.
+- Consultar su historial.
+
+No ocultes proyectos por filtros incorrectos.
+
+No confundas proyectos históricos con proyectos inexistentes.
+
+Si un proyecto tiene archivos, pero no puede ejecutarse, debe mostrarse igualmente e indicar qué falta.
+
+Preserva todos los archivos y datos.
+
+---
+
+# 8. LIVE STUDIO: ENTORNO REAL DE DESARROLLO Y AUDITORÍA
+
+Live Studio debe funcionar como un entorno real de programación, creación y ejecución de proyectos.
+
+No debe limitarse a ser un editor visual.
+
+Debe permitir que MINATO y sus agentes creen archivos, modifiquen código, ejecuten procesos, detecten errores y validen resultados.
+
+## Registro de operaciones
+
+Registra:
+
+- Creación de proyectos.
+- Apertura de proyectos.
+- Creación de archivos.
+- Modificación de archivos.
+- Eliminación de archivos.
+- Generación de código.
+- Errores de sintaxis.
+- Errores de compilación.
+- TypeScript.
+- JavaScript.
+- React.
+- Python.
+- Dependencias.
+- Instalaciones.
+- Errores de ejecución.
+- Problemas del servidor.
+- Errores de preview.
+- Problemas de comunicación.
+- Errores de agentes.
+- Advertencias.
+- Timeouts.
+- Operaciones canceladas.
+- Reparaciones.
+- Restauraciones.
+- Pruebas.
+- Resultados positivos y negativos.
+
+Registra también eventos pequeños cuando aporten información útil.
+
+No generes ruido excesivo ni registros vacíos.
+
+## Estructura de cada registro
+
+Cada evento debe incluir, cuando corresponda:
+
+- ID único.
+- Número secuencial.
+- Fecha.
+- Hora exacta.
+- Zona horaria.
+- Proyecto.
+- Identificador del proyecto.
+- Módulo.
+- Archivo.
+- Línea y columna.
+- Tipo.
+- Gravedad.
+- Agente.
+- Proveedor.
+- Modelo.
+- Operación.
+- Descripción.
+- Error original.
+- Causa probable.
+- Acción correctiva.
+- Resultado.
+- Duración.
+- Estado.
+- Eventos relacionados.
+
+## Reparación automática
+
+Cuando Live Studio detecte un error:
+
+1. Registrar el error original.
+2. Analizarlo.
+3. Identificar posibles causas.
+4. Evaluar si puede repararse automáticamente.
+5. Crear un punto de recuperación cuando corresponda.
+6. Intentar la reparación.
+7. Ejecutar pruebas.
+8. Comparar resultados.
+9. Registrar si se solucionó.
+10. Conservar los errores si la reparación falla.
+11. Informar al usuario.
+
+Nunca sobrescribas silenciosamente cambios del usuario.
+
+No realices operaciones destructivas sin autorización.
+
+No declares reparado un error sin verificación.
+
+## Errores persistentes
+
+Agrupa errores similares sin eliminar sus registros individuales.
+
+Muestra:
+
+- Primera aparición.
+- Última aparición.
+- Repeticiones.
+- Proyectos afectados.
+- Archivos afectados.
+- Agentes implicados.
+- Reparaciones intentadas.
+- Reparaciones exitosas.
+- Estado.
+- Solución aplicada.
+
+---
+
+# 9. HISTORIAL GLOBAL: TODO LO QUE SUCEDE EN MINATO
+
+El módulo Historial debe convertirse en el registro central de actividad de MINATO.
+
+Actualmente existen secciones y orígenes, pero no parece registrarse completamente toda la actividad.
+
+Corrige ese problema.
+
+No limites el historial a agentes o proveedores.
+
+## Todos los módulos deben registrar eventos
+
+Incluye:
+
+- Chat Global.
+- Chat IA.
+- Agentes IA.
+- Skills.
+- Live Studio.
+- Proyectos.
+- Centro de tareas.
+- Ingeniería Core.
+- Documentos.
+- Proveedores.
+- Modelos.
+- Sincronización.
+- Ejecuciones.
+- Errores.
+- Recuperaciones.
+- Restauración.
+- Conversaciones.
+- Operaciones backend.
+- Operaciones frontend.
+- Procesos automáticos.
+- Otros módulos existentes.
+
+Cualquier operación relevante debe poder generar un evento centralizado.
+
+## Arquitectura
+
+Implementa un sistema unificado de eventos con:
+
+- Identificadores únicos.
+- Identificadores de correlación.
+- Origen.
+- Tipo.
+- Categoría.
+- Fecha y hora.
+- Proyecto.
+- Agente.
+- Proveedor.
+- Resultado.
+- Severidad.
+- Detalle técnico.
+- Relaciones.
+
+Debe ser posible reconstruir todo el recorrido de una instrucción enviada a Chat Global.
+
+Utiliza persistencia real.
+
+No dependas exclusivamente de memoria del navegador.
+
+Evita perder registros al cerrar sesión o reiniciar el backend.
+
+## Categorías
+
+Conserva las tarjetas actuales y asegúrate de que sus datos sean reales.
+
+Incluye:
+
+- Todos.
+- Positivos.
+- Negativos.
+- Recuperados.
+- Pendientes.
+- Advertencias.
+- Ejecuciones.
+- Errores.
+- Inteligencia de errores.
+- Chat Global.
+- Conversaciones.
+- Restauración.
+
+## Exportación Markdown
+
+Añade un botón funcional para descargar archivos `.md`.
+
+El documento debe ser legible, cronológico, completo y organizado.
+
+Estructura:
+
+# INFORME DE HISTORIAL MINATO
+
+## Información general
+
+- Fecha de generación.
+- Rango temporal.
+- Filtros aplicados.
+- Total de eventos.
+- Operaciones exitosas.
+- Errores.
+- Recuperaciones.
+
+## Eventos
+
+### Evento 000001
+
+- Fecha.
+- Hora.
+- Origen.
+- Proyecto.
+- Agente.
+- Proveedor.
+- Tipo.
+- Descripción.
+- Acción.
+- Resultado.
+- Duración.
+- Estado.
+
+### Evento 000002
+
+Continuar con todos los registros seleccionados.
+
+## Resumen
+
+- Problemas recurrentes.
+- Errores pendientes.
+- Errores solucionados.
+- Recuperaciones.
+- Observaciones.
+
+Permite copiar y descargar el Markdown.
+
+## Exportación JSON
+
+Añade un botón funcional para descargar `.json`.
+
+Debe incluir:
+
+- Metadatos.
+- Fecha de exportación.
+- Filtros.
+- Estadísticas.
+- Eventos.
+- Incidencias.
+- Relaciones.
+- Resultados.
+- Errores.
+- Recuperaciones.
+
+El JSON debe ser válido y procesable.
+
+No exportes API keys, contraseñas, tokens ni secretos.
+
+## Filtros
+
+Permite filtrar por:
+
+- Positivos.
+- Negativos.
+- Recuperados.
+- Pendientes.
+- Origen.
+- Proyecto.
+- Agente.
+- Proveedor.
+- Tipo de error.
+- Fecha.
+- Palabras.
+- Identificadores.
+
+La exportación debe respetar los filtros.
+
+También debe existir la posibilidad de exportar todo el historial disponible.
+
+## Otras funciones
+
+- Copiar informe Markdown.
+- Descargar Markdown.
+- Descargar JSON.
+- Copiar registros individuales.
+- Consultar detalles.
+- Exportar por fechas.
+
+No trunques silenciosamente informes grandes.
+
+Implementa paginación y exportación por lotes.
+
+---
+
+# 10. CENTRO DE TAREAS: REINGENIERÍA COMPLETA
+
+El Centro de tareas actual está obsoleto y no refleja correctamente los proyectos realizados.
+
+No quiero una pantalla decorativa.
+
+Audita su implementación y conviértelo en un centro real de coordinación.
+
+## Estados
+
+- Pendientes.
+- Planificadas.
+- En ejecución.
+- Completadas.
+- Fallidas.
+- Pausadas.
+- Canceladas.
+- Requieren intervención.
+
+## Información de cada tarea
+
+- ID.
+- Nombre.
+- Descripción.
+- Proyecto.
+- Origen.
+- Fecha de creación.
+- Inicio.
+- Finalización.
+- Prioridad.
+- Estado.
+- Agentes asignados.
+- Skills.
+- Proveedores.
+- Subtareas.
+- Dependencias.
+- Progreso.
+- Duración.
+- Errores.
+- Resultado.
+
+## Integración con Chat Global
+
+Cuando Chat Global reciba un trabajo complejo, debe crear tareas y subtareas reales.
+
+Los agentes deben recibir asignaciones concretas.
+
+Las dependencias deben respetarse.
+
+El Centro de tareas debe actualizarse con eventos reales.
+
+No inventes porcentajes.
+
+El progreso debe derivarse de operaciones verificables.
+
+## Acciones
+
+Permite:
+
+- Consultar.
+- Pausar.
+- Reanudar.
+- Cancelar.
+- Reintentar.
+- Reasignar.
+- Abrir proyecto.
+- Consultar resultados.
+- Consultar errores.
+
+Todas las acciones deben funcionar y registrarse.
+
+---
+
+# 11. INGENIERÍA CORE: CONVERTIRLO EN EL NÚCLEO TÉCNICO
+
+Audita el módulo actual.
+
+No asumas sus capacidades por el nombre.
+
+Inspecciona componentes, servicios, rutas y dependencias.
+
+Identifica:
+
+- Funciones actuales.
+- Funciones reales.
+- Funciones simuladas.
+- Botones sin funcionamiento.
+- Servicios utilizados.
+- Dependencias.
+- Duplicaciones.
+- Capacidades faltantes.
+
+## Objetivo
+
+Convertir Ingeniería Core en el núcleo técnico de ingeniería y supervisión de MINATO.
+
+Debe coordinar:
+
+- Arquitectura.
+- Análisis técnico.
+- Generación de código.
+- Validación.
+- Integridad.
+- Diagnóstico.
+- Recuperación.
+- Observabilidad.
+- Control de calidad.
+- Evolución.
+
+Debe comunicarse con Chat Global, agentes, Skills, Live Studio, Centro de tareas e Historial.
+
+No debe duplicar responsabilidades ni convertirse en un cuello de botella.
+
+Conserva los controles de seguridad.
+
+---
+
+# 12. DOCUMENTOS: CENTRO DOCUMENTAL INTELIGENTE
+
+Audita el módulo Documentos y conviértelo en un espacio funcional para crear, organizar, editar, consultar y administrar documentos.
+
+## Funciones
+
+- Crear.
+- Editar.
+- Importar.
+- Organizar.
+- Buscar.
+- Consultar.
+- Descargar.
+- Exportar.
+- Versionar.
+- Recuperar versiones.
+
+Admite formatos compatibles como:
+
+- MD.
+- TXT.
+- JSON.
+- PDF.
+- DOCX.
+
+No muestres compatibilidad ficticia.
+
+## Integración con agentes
+
+Los agentes deben poder crear y actualizar documentos durante sus trabajos.
+
+Ejemplos:
+
+- Arquitectura.
+- Informes técnicos.
+- Manuales.
+- APIs.
+- Auditorías.
+- Errores.
+- Documentación de código.
+- Planes de ejecución.
+- Pruebas.
+- Resúmenes.
+
+Chat Global debe poder solicitar documentos automáticamente.
+
+## Versionado
+
+Conserva versiones anteriores.
+
+Permite consultar diferencias y recuperar versiones.
+
+No sobrescribas silenciosamente documentos.
+
+Registra qué agente o usuario realizó cada modificación.
+
+Integra las operaciones con Historial.
+
+---
+
+# 13. IDENTIDAD VISUAL: COLORES PROPIOS PARA CADA MÓDULO
+
+Actualmente muchos módulos comparten iconos azules.
+
+Quiero una identidad cromática propia para cada módulo, con armonía visual.
+
+Propuesta:
+
+- Chat Global: azul eléctrico.
+- Chat IA: violeta.
+- Agentes IA: esmeralda.
+- Live Studio: ámbar.
+- Proyectos: cian.
+- Historial: rosa.
+- Centro de tareas: naranja.
+- Ingeniería Core: púrpura tecnológico.
+- Documentos: turquesa.
+- Proveedores: índigo.
+- Administración: plata.
+
+Puedes mejorar la paleta.
+
+## Tratamiento visual
+
+Mejora:
+
+- Iconos.
+- Fondos.
+- Degradados.
+- Iluminación.
+- Texturas.
+- Bordes.
+- Sombras.
+- Profundidad.
+- Estados activos.
+- Hover.
+- Transiciones.
+- Contraste.
+- Jerarquía visual.
+
+Mantén un estilo Dark Neon Glass moderno, elegante y tecnológico.
+
+No satures la interfaz.
+
+No sacrifiques legibilidad.
+
+Conserva nombres, navegación y funcionalidades.
+
+Verifica escritorio, tablet y móvil.
+
+Los cambios visuales no deben alterar la lógica.
+
+---
+
+# 14. SEGURIDAD: CONSERVAR Y COMPLETAR LAS CORRECCIONES ANTERIORES
+
+Existe una línea de seguridad anterior.
+
+No vuelvas a implementar desde cero lo que ya está corregido.
+
+Verifica el código real.
+
+## H-01: Firma de sesiones
+
+Existe configuración de claves compartidas y MINATO_REQUIRE_SHARED_SIGNING_KEY.
+
+Falta comprobar MINATO_API_SECRET en Cloud Run y Secret Manager.
+
+No declares resuelto el despliegue multiinstancia hasta validarlo.
+
+## H-02: Revocación de sesiones
+
+Existe almacenamiento local persistente.
+
+Verifica concurrencia, bloqueos, escrituras simultáneas y sincronización.
+
+El archivo local no garantiza sincronización entre contenedores independientes.
+
+No implementes Redis ni modifiques Firestore sin diseño y autorización.
+
+## M-01: Credential Service
+
+Conserva el monitor de inicialización.
+
+Verifica que los errores se informen sin revelar secretos.
+
+## M-02: CSP
+
+Conserva las restricciones.
+
+No habilites unsafe-eval en producción por comodidad.
+
+## M-03: Trust Proxy
+
+Conserva la configuración controlada.
+
+Valida la cadena real de proxies.
+
+## M-04: Lockfile
+
+Existe bun.lock.
+
+Confirma que Bun sea el gestor oficial.
+
+## M-05: Firestore Emulator
+
+Las pruebas quedaron pendientes por ausencia de Java.
+
+Prepáralas en un entorno aislado.
+
+No cambies reglas reales para hacer pasar pruebas.
+
+## M-06: Browser E2E
+
+Quedaron pendientes pruebas reales de navegador.
+
+Prepáralas cuando el entorno lo permita.
+
+## L-01: ZIP históricos
+
+Conserva los ZIP históricos.
+
+No los elimines.
+
+Si creas exclusiones de despliegue, conserva `.env.example`.
+
+## I-01: Versionado
+
+Verifica la discrepancia histórica entre 4.7.1 y 4.6.0.
+
+No cambies versiones sin justificación.
+
+---
+
+# 15. OBSERVABILIDAD CENTRALIZADA
+
+Consolida una infraestructura compartida de eventos.
+
+No implementes registros independientes y desconectados.
+
+Cada evento debe poder relacionarse con:
+
+- Instrucción de Chat Global.
+- Ejecución.
+- Tarea.
+- Agente.
+- Skill.
+- Proveedor.
+- Proyecto.
+- Documento.
+- Reparación.
+
+Evita:
+
+- Eventos duplicados.
+- Pérdida de registros.
+- Secretos en logs.
+- Registros ambiguos.
+- Errores silenciados.
+- Estados que nunca terminan.
+
+Mantén separados los detalles técnicos y los mensajes comprensibles, relacionados mediante identificadores.
+
+Implementa paginación y retención para no perjudicar el rendimiento.
+
+---
+
+# 16. EXPERIENCIA FINAL DE AUTONOMÍA
+
+Ejemplo:
+
+El usuario escribe en Chat Global:
+
+"Construye una plataforma web de gestión empresarial con autenticación, panel administrativo, base de datos, documentación y pruebas".
+
+MINATO debe:
+
+1. Comprender.
+2. Planificar.
+3. Crear tareas.
+4. Seleccionar agentes.
+5. Seleccionar Skills.
+6. Seleccionar proveedores.
+7. Distribuir trabajos.
+8. Coordinar dependencias.
+9. Construir en Live Studio.
+10. Crear archivos reales.
+11. Ejecutar pruebas.
+12. Detectar errores.
+13. Intentar reparaciones.
+14. Verificar.
+15. Generar documentación.
+16. Guardar documentos.
+17. Actualizar Centro de tareas.
+18. Registrar todo en Historial.
+19. Preparar informes.
+20. Entregar el resultado.
+
+El usuario podrá:
+
+- Consultar el avance en Centro de tareas.
+- Revisar archivos en Live Studio.
+- Consultar documentación.
+- Ver agentes y proveedores utilizados.
+- Consultar errores.
+- Descargar informes MD y JSON.
+
+Todos los módulos deben compartir contexto y estado coherentemente.
+
+---
+
+# 17. IMPLEMENTACIÓN POR FASES
+
+No implementes todo sin analizar dependencias.
+
+## FASE 1 — AUDITORÍA
+
+Inspección integral, inventarios, arquitectura, seguridad, persistencia, rendimiento y línea base.
+
+## FASE 2 — ARQUITECTURA
+
+Diseño de servicios compartidos, contratos, eventos, persistencia, permisos y migraciones compatibles.
+
+## FASE 3 — ORQUESTACIÓN
+
+Chat Global, 40 agentes, 25 Skills y proveedores.
+
+## FASE 4 — MÓDULOS
+
+Proyectos, Live Studio, Historial, Centro de tareas, Ingeniería Core y Documentos.
+
+## FASE 5 — OBSERVABILIDAD
+
+Eventos globales, incidencias, registros de Live Studio y exportaciones.
+
+## FASE 6 — DISEÑO Y RENDIMIENTO
+
+Identidad visual, accesibilidad, responsividad y optimización.
+
+## FASE 7 — PRUEBAS
+
+Pruebas unitarias, integración, persistencia y navegador.
+
+## FASE 8 — VALIDACIÓN FINAL
+
+Verificación integral de las capacidades y documentación de pendientes.
+
+No omitas fases.
+
+---
+
+# 18. PRUEBAS OBLIGATORIAS
+
+No basta con compilar.
+
+Verifica:
+
+### Agentes y Skills
+
+- 40 agentes registrados.
+- 40 instrucciones completas.
+- 25 Skills registradas.
+- 25 Skills utilizables.
+- Selección dinámica.
+- Colaboración.
+- Comunicación.
+- Resultados reales.
+
+### Chat Global
+
+- Solicitudes sencillas.
+- Solicitudes complejas.
+- Selección de agentes.
+- Selección de proveedores.
+- Streaming.
+- Ejecución.
+- Recuperación.
+- Cancelación.
+
+### Proyectos
+
+- Listado.
+- Apertura.
+- Proyectos históricos.
+- Archivos.
+- Acceso a Live Studio.
+- Recuperación.
+
+### Live Studio
+
+- Creación.
+- Edición.
+- Compilación.
+- Ejecución.
+- Preview.
+- Detección.
+- Reparación.
+- Historial.
+- Recuperación.
+
+### Historial
+
+- Registro de todos los módulos.
+- Positivos.
+- Negativos.
+- Recuperados.
+- Filtros.
+- Búsqueda.
+- Markdown.
+- JSON.
+- Persistencia.
+
+### Centro de tareas
+
+- Creación.
+- Asignación.
+- Dependencias.
+- Progreso.
+- Finalización.
+- Fallos.
+- Reintentos.
+- Cancelación.
+
+### Documentos
+
+- Creación.
+- Edición.
+- Persistencia.
+- Versionado.
+- Recuperación.
+- Exportación.
+- Integración con agentes.
+
+### Ingeniería Core
+
+- Funciones reales.
+- Integración.
+- Diagnóstico.
+- Validación.
+- Seguridad.
+
+### Rendimiento
+
+- Tiempo de respuesta.
+- Tiempo de ejecución.
+- Streaming.
+- Memoria.
+- Concurrencia.
+- Recuperación de proveedores.
+
+No simules resultados que no pudiste ejecutar.
+
+---
+
+# 19. CRITERIOS DE ACEPTACIÓN
+
+El trabajo no estará terminado únicamente porque compile.
+
+Debe demostrarse que:
+
+1. Se conservaron las funcionalidades existentes.
+2. Existen 40 agentes funcionales.
+3. Existen 25 Skills funcionales.
+4. Chat Global coordina las capacidades.
+5. Los proveedores se seleccionan inteligentemente.
+6. La ejecución es más fluida.
+7. Los proyectos históricos se pueden abrir.
+8. Live Studio registra su actividad.
+9. Los errores pueden seguirse y consultarse.
+10. Historial recibe eventos de todos los módulos.
+11. MD y JSON se descargan correctamente.
+12. Centro de tareas administra trabajos reales.
+13. Ingeniería Core tiene funciones reales.
+14. Documentos permite crear y gestionar archivos.
+15. Los agentes generan documentación.
+16. Los módulos tienen identidad visual propia.
+17. Las credenciales están protegidas.
+18. Las pruebas respaldan los resultados.
+19. No existen regresiones críticas conocidas.
+20. Los pendientes externos están documentados.
+
+Si algo no puede completarse, explica exactamente por qué.
+
+No ocultes pendientes.
+
+---
+
+# 20. INFORME FINAL OBLIGATORIO
+
+Entrega un informe profesional que incluya:
+
+## A. Estado general
+
+Completado, parcial, pendiente o bloqueado.
+
+## B. Cambios realizados
+
+Archivos creados, modificados y eliminados.
+
+No debe haber eliminaciones no autorizadas.
+
+## C. Agentes
+
+Cantidad anterior y final, agentes conservados, nuevos, instrucciones y pruebas.
+
+## D. Skills
+
+Cantidad anterior y final, Skills conservadas, nuevas y capacidades verificadas.
+
+## E. Módulos
+
+Informe individual de:
+
+- Chat Global.
+- Proyectos.
+- Live Studio.
+- Historial.
+- Centro de tareas.
+- Ingeniería Core.
+- Documentos.
+
+## F. Proveedores
+
+Proveedores detectados, sincronización, modelos, pruebas y mecanismos de respaldo.
+
+Nunca mostrar claves.
+
+## G. Rendimiento
+
+Comparación antes/después con métricas reales.
+
+## H. Seguridad
+
+Hallazgos corregidos y pendientes.
+
+## I. Pruebas
+
+Tests, build, TypeScript, ESLint, integración, navegador y persistencia.
+
+## J. Integridad
+
+Verificación de Firebase, Firestore, reglas, credenciales, bóveda, historial, proyectos y documentos.
+
+## K. Pendientes externos
+
+Configuración de Google Cloud, Java, navegadores y otros requisitos.
+
+## L. Conclusión
+
+Explica qué puede hacer realmente MINATO después de los cambios y qué todavía no puede hacer.
+
+---
+
+# 21. INSTRUCCIÓN FINAL
+
+No quiero una demostración visual impresionante que no funcione.
+
+No quiero módulos decorativos.
+
+No quiero agentes que solamente existan en una lista.
+
+No quiero Skills que solamente tengan nombres.
+
+No quiero proveedores que aparezcan disponibles sin responder.
+
+No quiero un Historial incompleto.
+
+No quiero proyectos históricos inaccesibles.
+
+No quiero un Centro de tareas que no refleje los trabajos reales.
+
+No quiero documentos que desaparezcan.
+
+No quiero reparaciones automáticas que destruyan código.
+
+Quiero una plataforma integrada, coordinada, autónoma, eficiente, verificable y capaz de evolucionar.
+
+**CHAT GLOBAL ES EL CENTRO DE INSTRUCCIONES.**
+
+**LOS AGENTES Y SKILLS SON LAS CAPACIDADES ESPECIALIZADAS.**
+
+**LOS PROVEEDORES Y MODELOS SON LOS MOTORES DE INTELIGENCIA.**
+
+**INGENIERÍA CORE SUPERVISA LA INFRAESTRUCTURA DE INGENIERÍA.**
+
+**CENTRO DE TAREAS COORDINA LOS TRABAJOS.**
+
+**LIVE STUDIO CONSTRUYE Y EJECUTA LOS PROYECTOS.**
+
+**DOCUMENTOS CONSERVA EL CONOCIMIENTO Y LOS RESULTADOS.**
+
+**HISTORIAL CONSERVA LA TRAZABILIDAD COMPLETA.**
+
+Todos deben trabajar como partes de una única plataforma.
+
+El usuario expresa lo que necesita y MINATO organiza y ejecuta el trabajo con las capacidades disponibles.
+
+No confundas autonomía con ausencia de controles. Conserva permisos, aprobaciones para operaciones destructivas y mecanismos de recuperación.
+
+**PRIORIDAD ABSOLUTA:**
+
+PRESERVAR LO EXISTENTE.
+
+CORREGIR LO INCOMPLETO.
+
+CONECTAR LO DESCONECTADO.
+
+AMPLIAR LAS CAPACIDADES.
+
+OPTIMIZAR EL RENDIMIENTO.
+
+DEMOSTRAR CON PRUEBAS QUE LAS MEJORAS FUNCIONAN.
+
+**NO TE LIMITES A PROPONER. AUDITA, IMPLEMENTA, PRUEBA, VERIFICA Y DOCUMENTA.**

@@ -1,0 +1,969 @@
+# MISIÓN PRINCIPAL: OPTIMIZACIÓN INTEGRAL DE MINATO AI STUDIO 4.1.1
+
+Actúa como un equipo senior multidisciplinario de ingeniería de software compuesto por:
+
+- Arquitecto de software.
+- Ingeniero frontend especializado en React, TypeScript y Vite.
+- Ingeniero backend especializado en Node.js y sistemas distribuidos.
+- Especialista en rendimiento y optimización de aplicaciones.
+- Ingeniero de sistemas multiagente y orquestación de IA.
+- Especialista en Three.js, WebGL y aplicaciones 3D.
+- Ingeniero de calidad, testing y depuración.
+- Especialista en seguridad, persistencia y aislamiento multiusuario.
+- Diseñador UX/UI especializado en interfaces futuristas.
+
+Tu misión es **auditar, optimizar, reparar y elevar MINATO AI STUDIO 4.1.1**, trabajando directamente sobre el código fuente existente.
+
+No quiero una propuesta teórica, una lista de recomendaciones ni una reconstrucción desde cero. Quiero mejoras implementadas, integradas, probadas y documentadas.
+
+---
+
+# 1. REGLAS ABSOLUTAS
+
+Antes de modificar cualquier archivo:
+
+1. Inspecciona el proyecto completo.
+2. Identifica su arquitectura real, tecnologías, dependencias, módulos, servicios, agentes, Skills y flujos de ejecución.
+3. Localiza los problemas concretos y determina sus causas raíz.
+4. Identifica qué funcionalidades ya están implementadas para no duplicarlas.
+5. Crea un respaldo verificable del estado inicial.
+6. Registra el inventario de archivos y el SHA-256 del respaldo.
+7. Establece una línea base de rendimiento y pruebas.
+
+### Prohibiciones
+
+- NO reconstruyas MINATO desde cero.
+- NO sustituyas la arquitectura existente por otra innecesariamente.
+- NO elimines módulos, agentes, Skills, proveedores, funcionalidades o componentes existentes.
+- NO simplifiques funcionalidades para aparentar mejoras.
+- NO cambies Firebase, Firestore, Auth, reglas, Vault ni credenciales.
+- NO ejecutes migraciones ni despliegues.
+- NO modifiques configuraciones de facturación ni habilites servicios de pago.
+- NO solicites API Keys al usuario.
+- NO expongas secretos, tokens, contraseñas ni credenciales en logs.
+- NO inventes resultados de pruebas.
+- NO declares una reparación terminada sin evidencia.
+- NO ocultes errores cambiando su estado, desactivando componentes o reduciendo funcionalidades.
+- NO introduzcas dependencias innecesarias.
+
+Preserva la compatibilidad con la infraestructura gratuita y las configuraciones actuales.
+
+**Si encuentras una limitación técnica, resuélvela mediante una alternativa compatible siempre que sea posible. Si realmente no es posible, explica la limitación y entrega la mejor solución viable. Nunca simules que algo funciona.**
+
+---
+
+# 2. OBJETIVO A: OPTIMIZACIÓN GLOBAL DEL RENDIMIENTO
+
+MINATO se siente lento en prácticamente todos sus apartados.
+
+Los problemas se perciben especialmente en:
+
+- Chat Global.
+- Live Studio.
+- Carga de módulos.
+- Navegación.
+- Interfaces y transiciones.
+- Sistema Solar 3D.
+- Aplicaciones y experiencias interactivas.
+- Renderizado de componentes.
+
+No quiero que MINATO pierda calidad visual para conseguir velocidad.
+
+Quiero una aplicación visualmente excelente y técnicamente fluida.
+
+### 2.1 Auditoría de rendimiento
+
+Investiga:
+
+- Renderizados innecesarios de React.
+- Componentes que se actualizan constantemente.
+- Estados globales que provocan renders masivos.
+- Consultas repetitivas.
+- Solicitudes HTTP duplicadas.
+- Carga innecesaria de datos.
+- Bloqueos del hilo principal.
+- Procesos síncronos pesados.
+- Cálculos repetidos.
+- Listeners y temporizadores que no se liberan.
+- Fugas de memoria.
+- Componentes que permanecen activos cuando no son visibles.
+- Dependencias demasiado pesadas.
+- Recursos que bloquean la carga inicial.
+- Problemas de caché.
+- Procesos que ralentizan la interfaz durante operaciones de IA.
+
+### 2.2 Mejoras obligatorias
+
+Implementa cuando corresponda:
+
+- Code splitting.
+- Lazy loading real de módulos.
+- Importación dinámica.
+- Memoización selectiva.
+- Virtualización de listas extensas.
+- Caché inteligente.
+- Debounce y throttle donde sean apropiados.
+- Cancelación de solicitudes obsoletas.
+- AbortController.
+- Eliminación de listeners al desmontar.
+- Liberación de recursos.
+- Separación de tareas pesadas.
+- Optimización del estado global.
+- Carga progresiva.
+- Skeletons ligeros.
+- Optimización de imágenes y recursos.
+- Reducción del JavaScript inicial.
+- Prevención de renders innecesarios.
+- Gestión eficiente de conexiones y solicitudes.
+
+No apliques memoización indiscriminadamente. Identifica primero qué componentes realmente necesitan optimización.
+
+### 2.3 Hardware de referencia
+
+La aplicación debe funcionar correctamente en equipos modestos.
+
+Equipo de referencia:
+
+- Intel Core i3-1215U.
+- 6 núcleos / 8 hilos.
+- Intel UHD Graphics.
+- 7.5 GiB de RAM.
+- SSD de 256 GB.
+- Kubuntu Linux.
+- KDE Plasma 6.
+- Wayland.
+- Navegador Firefox.
+
+Prioriza el uso eficiente de CPU, RAM y GPU.
+
+Evita efectos visuales costosos, filtros excesivos, desenfoques gigantes y animaciones permanentes que consuman recursos.
+
+La calidad visual debe mantenerse.
+
+### 2.4 Mediciones
+
+Mide antes y después:
+
+- Tiempo de carga inicial.
+- Tiempo de apertura de módulos.
+- Tiempo de navegación.
+- Cantidad de renders.
+- Consumo de memoria.
+- Uso del hilo principal.
+- FPS en experiencias 3D.
+- Tiempo de respuesta de las interacciones.
+
+Entrega métricas reales cuando puedas obtenerlas.
+
+No inventes valores ni prometas resultados que no hayas medido.
+
+---
+
+# 3. OBJETIVO B: REDISEÑO VISUAL GLOBAL
+
+Actualmente, varios módulos de MINATO tienen una presentación visual deficiente y una experiencia poco fluida.
+
+El primer prompt del Sistema Solar demostró que MINATO puede producir experiencias con una arquitectura visual excelente.
+
+Quiero elevar el resto de la aplicación a ese nivel.
+
+### Identidad visual
+
+Mantén la identidad MINATO:
+
+- Dark Neon Glass.
+- Fondo oscuro azul-negro.
+- Púrpura y lila como colores principales.
+- Cyan como color secundario.
+- Paneles de cristal.
+- Bordes suaves.
+- Profundidad visual.
+- Jerarquía tipográfica.
+- Iconografía coherente.
+- Microinteracciones elegantes.
+- Diseño futurista.
+- Apariencia profesional.
+
+### Qué debes revisar
+
+Audita todos los módulos existentes y detecta:
+
+- Interfaces desorganizadas.
+- Espacios mal aprovechados.
+- Paneles demasiado grandes.
+- Botones inconsistentes.
+- Tipografías poco legibles.
+- Jerarquía visual deficiente.
+- Componentes repetidos.
+- Formularios incómodos.
+- Tablas difíciles de interpretar.
+- Estados de carga deficientes.
+- Mensajes de error poco claros.
+- Elementos que no se adaptan correctamente a diferentes resoluciones.
+
+### Implementación
+
+Crea o consolida un sistema de diseño coherente:
+
+- Tokens de color.
+- Tipografía.
+- Espaciado.
+- Radios.
+- Sombras.
+- Componentes reutilizables.
+- Estados interactivos.
+- Iconografía.
+- Componentes de carga.
+- Alertas.
+- Tooltips.
+- Paneles.
+- Modales.
+
+Rediseña los módulos que realmente lo necesiten.
+
+No cambies únicamente los colores: mejora la composición, distribución, legibilidad, interacción y experiencia de uso.
+
+Mantén la identidad visual sin sacrificar rendimiento.
+
+No modifiques la estructura funcional de los módulos solo por motivos estéticos.
+
+---
+
+# 4. OBJETIVO C: CHAT GLOBAL COMO CENTRO UNIVERSAL DE MINATO
+
+Chat Global es una parte fundamental de MINATO.
+
+No debe comportarse como un módulo limitado ni como un simple chat que únicamente responde mensajes.
+
+Debe funcionar como el centro universal de ejecución, coordinación y acceso a las capacidades existentes de MINATO.
+
+Debe poder utilizar las herramientas, agentes, Skills, proveedores, modelos, proyectos, archivos y demás funcionalidades disponibles, respetando sus permisos y contratos técnicos.
+
+### 4.1 Auditoría de arquitectura
+
+Investiga:
+
+- Orquestador principal.
+- Enrutamiento de solicitudes.
+- Selección de agentes.
+- Selección de modelos.
+- Selección de proveedores.
+- DAG y dependencias.
+- Ejecución paralela.
+- Ejecución secuencial.
+- Gestión de contexto.
+- Comunicación entre agentes.
+- Streaming.
+- Server-Sent Events.
+- Cancelación.
+- Persistencia.
+- Recuperación ante errores.
+- Límites de ejecución.
+- Gestión de resultados.
+
+Identifica las causas por las que Chat Global se siente lento y por las que los agentes terminan agotando sus tiempos de espera.
+
+### 4.2 Rondas de ejecución
+
+Actualmente existe un problema: no se permite seleccionar correctamente una sola ronda.
+
+Quiero que el selector permita:
+
+- 1 ronda.
+- 2 rondas.
+- 3 rondas.
+- 4 rondas.
+- 5 rondas.
+
+La opción de una ronda debe funcionar correctamente.
+
+Audita:
+
+- Interfaz.
+- Validación del frontend.
+- Validación del backend.
+- Esquemas.
+- Configuración.
+- Orquestador.
+- Persistencia.
+- Cálculo del número de rondas.
+
+Elimina cualquier validación que impida seleccionar una ronda cuando no exista una razón técnica válida.
+
+Una ronda significa una ronda completa de ejecución del flujo de Chat Global, no ejecutar un solo agente.
+
+No rompas la lógica de dependencias ni la coordinación multiagente.
+
+### 4.3 Orquestación inteligente
+
+Optimiza la ejecución para evitar esperas innecesarias.
+
+Implementa cuando corresponda:
+
+- Ejecución paralela de agentes independientes.
+- Dependencias críticas y opcionales.
+- DAG flexible.
+- Priorización de tareas.
+- Contextos específicos por agente.
+- Resúmenes de resultados.
+- Límites de tokens.
+- Presupuestos de tiempo.
+- Cancelación de tareas obsoletas.
+- Detección de agentes bloqueados.
+- Recuperación de ejecuciones interrumpidas.
+- Consolidación de resultados.
+- Seguimiento del progreso.
+
+No permitas que un agente opcional bloquee todo el flujo cuando otros agentes pueden continuar.
+
+Las dependencias realmente críticas sí deben respetarse.
+
+### 4.4 Experiencia de usuario
+
+Mientras Chat Global trabaja, quiero ver:
+
+- Qué agentes están activos.
+- Qué tarea ejecuta cada agente.
+- Qué proveedor y modelo utiliza, sin mostrar credenciales.
+- Qué agentes están esperando.
+- Qué agentes terminaron.
+- Qué agentes fallaron.
+- Qué tareas están bloqueadas.
+- Tiempo de ejecución.
+- Progreso general.
+- Resultados parciales.
+- Resultado consolidado.
+
+El streaming debe ser fluido.
+
+No permitas que una operación lenta congele toda la interfaz.
+
+No muestres falsos porcentajes de progreso.
+
+---
+
+# 5. OBJETIVO D: PROVEEDORES, MODELOS Y TIMEOUTS
+
+Los registros de MINATO muestran siete eventos archivados:
+
+| Agente | Proveedor | Modelo |
+|---|---|---|
+| agent-architect | OpenRouter | openrouter/free |
+| agent-devops-eng | OpenRouter | openrouter/free |
+| agent-model-routing | NVIDIA NIM | moonshotai/kimi-k3.1-pro |
+| agent-learning | OpenRouter | nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free |
+| agent-model-routing | OpenRouter | nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free |
+| agent-learning | NVIDIA NIM | moonshotai/kimi-k3.1-pro |
+| agent-architect | OpenRouter | openrouter/free |
+
+Los eventos indican:
+
+**Tiempo de espera agotado (110s) sin respuesta completa del proveedor.**
+
+También se detectó que un fallback de NVIDIA NIM a OpenRouter terminó igualmente en timeout.
+
+El acceso a archivos mediante workspace_read tardó entre 1 y 2 ms, por lo que no debes atribuir automáticamente esos tiempos de espera a la lectura de archivos.
+
+### 5.1 Auditoría
+
+Revisa:
+
+- ProviderRegistry.
+- ModelRegistry.
+- ModelRouter.
+- Selección de modelos.
+- Disponibilidad real.
+- Timeouts.
+- Retries.
+- Backoff.
+- Fallback.
+- Circuit breakers.
+- Health checks.
+- Streaming.
+- Conexiones HTTP.
+- Cancelación.
+- Pool de claves.
+- Clasificación de errores.
+
+### 5.2 Selección inteligente
+
+No selecciones modelos únicamente porque aparecen registrados.
+
+Considera:
+
+- Disponibilidad.
+- Capacidad.
+- Latencia observada.
+- Historial de errores.
+- Límites del proveedor.
+- Context window.
+- Compatibilidad con herramientas.
+- Compatibilidad con streaming.
+- Capacidad para la tarea.
+- Estado de saturación.
+
+No supongas que un modelo gratuito está disponible porque figura en un catálogo.
+
+Utiliza información real cuando sea posible.
+
+### 5.3 Política de recuperación
+
+Implementa políticas diferenciadas:
+
+- HTTP 401: revisar autenticación y credenciales.
+- HTTP 403: identificar permisos, restricciones o acceso denegado.
+- HTTP 404: identificar endpoint o recurso inexistente.
+- HTTP 410: retirar el modelo obsoleto de la selección y buscar una alternativa válida.
+- HTTP 413: reducir el tamaño del contexto o payload.
+- HTTP 429: respetar límites y aplicar backoff.
+- HTTP 500: evaluar fallo del proveedor.
+- HTTP 502/503/504: aplicar recuperación según disponibilidad.
+- Timeout: distinguir entre conexión, primera respuesta y respuesta completa.
+- Error de streaming: detectar interrupciones y recuperar cuando sea seguro.
+- Cancelación: detener realmente la ejecución y liberar recursos.
+
+Implementa circuit breakers y límites de reintentos.
+
+No hagas reintentos infinitos.
+
+No repitas una solicitud inútilmente contra el mismo proveedor.
+
+No cambies a un fallback que ya se encuentra saturado o que acaba de fallar por la misma causa.
+
+No confundas un timeout con una clave inválida.
+
+### 5.4 Firebase y proveedores
+
+MINATO ya tiene Firebase configurado y cuenta con proveedores y credenciales almacenados.
+
+El usuario inicia sesión y espera que MINATO recupere la configuración correspondiente.
+
+NO solicites claves manualmente.
+
+NO expongas credenciales.
+
+NO reemplaces ni borres registros existentes.
+
+Preserva la rotación y el sistema de claves actual.
+
+Comprueba que las modificaciones sean compatibles con la configuración y el sistema de proveedores existentes.
+
+No realices pruebas destructivas contra proveedores reales.
+
+---
+
+# 6. OBJETIVO E: LIVE STUDIO
+
+Live Studio presenta lentitud y problemas de experiencia.
+
+Audita su funcionamiento completo.
+
+Revisa:
+
+- Renderizado.
+- Editor.
+- Preview.
+- Ejecución de proyectos.
+- Compilación.
+- Recarga.
+- Consola.
+- Logs.
+- Gestión de archivos.
+- Dependencias.
+- Comunicación frontend/backend.
+- Gestión de procesos.
+- Cancelación.
+- Limpieza de recursos.
+
+### Problemas que debes prevenir
+
+- Compilaciones innecesarias.
+- Recargas repetitivas.
+- Procesos duplicados.
+- Renderizados excesivos.
+- Bloqueos del hilo principal.
+- Preview desactualizado.
+- Estados inconsistentes.
+- Procesos que siguen ejecutándose después de cerrar un proyecto.
+- Recursos que permanecen en memoria.
+
+### Calidad del Live Studio
+
+No basta con que un agente declare que terminó.
+
+Debes comprobar que el resultado realmente:
+
+1. Tiene los archivos esperados.
+2. Tiene imports válidos.
+3. Tiene exports válidos.
+4. Tiene dependencias declaradas.
+5. Tiene rutas correctas.
+6. Compila.
+7. Supera las pruebas aplicables.
+8. Puede ejecutarse cuando el entorno lo permite.
+9. Produce una vista previa funcional cuando corresponde.
+
+Si algo falla, debe informarse con precisión.
+
+---
+
+# 7. OBJETIVO F: SISTEMA 3D Y SISTEMA SOLAR
+
+El primer prompt del Sistema Solar produjo un resultado visual excelente.
+
+Quiero preservar esa calidad y mejorar el rendimiento de las experiencias 3D de MINATO.
+
+### Audita
+
+- Three.js.
+- WebGL.
+- Render loop.
+- requestAnimationFrame.
+- OrbitControls.
+- Gestión de escenas.
+- Cámara.
+- Luces.
+- Texturas.
+- Materiales.
+- Geometrías.
+- Sombras.
+- Resolución.
+- Gestión de memoria GPU.
+- Eventos.
+- Interacciones.
+- Desmontaje de componentes.
+
+### Optimizaciones
+
+Implementa según corresponda:
+
+- Pixel ratio adaptativo.
+- Límite de FPS configurable.
+- Renderizado bajo demanda cuando sea posible.
+- Suspensión de renderizado en pestañas ocultas.
+- Reducción de trabajo cuando la escena no cambia.
+- Instancing para objetos repetidos.
+- Geometrías compartidas.
+- Texturas optimizadas.
+- Gestión de recursos y dispose().
+- Liberación de materiales, geometrías y texturas.
+- Cancelación de requestAnimationFrame.
+- Eliminación de listeners.
+- Control de sombras.
+- Calidad gráfica adaptable al hardware.
+
+No reduzcas arbitrariamente la calidad visual.
+
+Implementa niveles de calidad cuando tenga sentido.
+
+El Sistema Solar debe mantener una apariencia profesional, movimientos fluidos, controles precisos y buena experiencia de exploración.
+
+### Auditoría de aplicaciones generadas
+
+Verifica también que las aplicaciones 3D creadas por los agentes tengan:
+
+- Arquitectura consistente.
+- Imports correctos.
+- Dependencias reales.
+- Archivos completos.
+- Rutas válidas.
+- Limpieza de recursos.
+- Gestión del ciclo de vida.
+- Errores controlados.
+
+No declares una aplicación 3D terminada solo porque se haya generado una pantalla visual.
+
+---
+
+# 8. OBJETIVO G: ERROR INTELLIGENCE VAULT
+
+Actualmente el Error Intelligence Vault muestra:
+
+- Total archivados: 7.
+- Resueltos con evidencia: 0.
+- Pendientes de solución: 7.
+- No reproducibles: 0.
+
+Los registros incluyen los timeouts descritos anteriormente.
+
+Quiero resolver los problemas reales, no modificar artificialmente los contadores.
+
+### 8.1 Auditoría
+
+Inspecciona:
+
+- Almacenamiento.
+- Modelo de datos.
+- Clasificación.
+- Detección de duplicados.
+- Agrupación de eventos.
+- Identificación de causas raíz.
+- Estados.
+- Evidencias.
+- Historial de reparaciones.
+- Relación entre errores y módulos.
+- Persistencia.
+- Aislamiento por usuario.
+- Interfaz.
+
+### 8.2 Reparación basada en evidencia
+
+Cada error debe tener:
+
+1. Identificador.
+2. Descripción.
+3. Módulo afectado.
+4. Agente involucrado, si corresponde.
+5. Proveedor y modelo, si corresponde.
+6. Causa raíz identificada o hipótesis claramente marcada.
+7. Reparación aplicada.
+8. Archivos modificados.
+9. Prueba ejecutada.
+10. Resultado de la prueba.
+11. Evidencia verificable.
+12. Estado final.
+
+Estados posibles:
+
+- Pendiente.
+- En investigación.
+- En reparación.
+- Resuelto con evidencia.
+- No reproducible.
+- Bloqueado por dependencia externa.
+
+Solo marca un error como resuelto cuando exista evidencia suficiente.
+
+Si no puedes reproducirlo, no lo marques como resuelto.
+
+Si depende de un proveedor externo que está caído, registra esa circunstancia sin fingir una reparación.
+
+### 8.3 Consistencia del Vault
+
+Comprueba que los contadores correspondan con los registros reales.
+
+Evita duplicados.
+
+No pierdas el historial.
+
+No elimines errores históricos.
+
+Preserva el aislamiento por UID y la seguridad del almacenamiento existente.
+
+---
+
+# 9. OBJETIVO H: VALIDACIÓN TÉCNICA DE RESULTADOS
+
+En un informe anterior de una aplicación del Sistema Solar aparecieron contradicciones importantes.
+
+Se afirmaba que el proyecto estaba terminado, pero una verificación posterior encontró:
+
+- vite no declarado en package.json.
+- @vitejs/plugin-react-swc importado pero no declarado.
+- react importado sin estar declarado.
+- Importación de ../utils/sceneSetup hacia un archivo inexistente.
+- app.js utilizando requestAnimationFrame sin cancelación al desmontar.
+- Referencias a @/App e @/index.css sin confirmar su existencia.
+- Inconsistencias entre las carpetas solar-system y solar-system-3d.
+- Archivos y rutas propuestos que no necesariamente coincidían con el proyecto real.
+
+Esto demuestra que un informe de finalización no es una prueba de funcionamiento.
+
+### Regla obligatoria
+
+**No aceptes las afirmaciones de otros agentes como evidencia de que algo funciona.**
+
+Verifica los artefactos reales.
+
+### Validaciones obligatorias
+
+Ejecuta, según corresponda:
+
+- TypeScript.
+- ESLint.
+- Tests unitarios.
+- Tests de integración.
+- Tests de regresión.
+- Build de producción.
+- Verificación de imports.
+- Verificación de exports.
+- Verificación de dependencias.
+- Verificación de rutas.
+- Verificación de endpoints.
+- Pruebas de persistencia.
+- Pruebas de aislamiento.
+- Pruebas de cancelación.
+- Pruebas de recuperación.
+- Pruebas de renderizado.
+- Pruebas de interfaz cuando el entorno lo permita.
+
+Comprueba que los archivos existan realmente.
+
+Comprueba que las dependencias estén declaradas.
+
+Comprueba que los componentes se monten y desmonten correctamente.
+
+Comprueba que no queden procesos ni listeners activos innecesariamente.
+
+No modifiques archivos para hacer que una prueba pase si eso rompe la funcionalidad real.
+
+Si una prueba no puede ejecutarse, indícalo.
+
+Si una prueba es simulada, identifícala expresamente como simulada.
+
+---
+
+# 10. OBJETIVO I: EXPERIENCIA COMPLETA Y ESTABILIDAD
+
+Revisa que las mejoras no rompan:
+
+- Inicio de sesión.
+- Firebase Auth.
+- Firestore.
+- Proveedores.
+- Rotación de claves.
+- Vault.
+- Chat IA.
+- Chat Global.
+- Agentes.
+- Skills.
+- Workspace.
+- Proyectos.
+- Tareas.
+- Live Studio.
+- Error Intelligence Vault.
+- Sistema de archivos.
+- Streaming.
+- Historial.
+- Persistencia.
+
+Mantén la arquitectura y las integraciones actuales.
+
+Comprueba los límites entre usuarios.
+
+Ningún usuario debe poder consultar datos privados de otro usuario.
+
+No expongas secretos en respuestas, logs, consola ni errores.
+
+No cambies el mecanismo criptográfico del Vault.
+
+No realices migraciones de credenciales.
+
+---
+
+# 11. METODOLOGÍA DE TRABAJO
+
+Trabaja por fases, pero ejecuta el trabajo completo.
+
+No te detengas después de presentar el diagnóstico.
+
+## FASE 1 — AUDITORÍA
+
+- Inspeccionar el proyecto.
+- Crear respaldo.
+- Identificar arquitectura.
+- Identificar problemas.
+- Medir rendimiento inicial.
+- Localizar errores.
+- Determinar causas raíz.
+- Establecer prioridades.
+
+## FASE 2 — REPARACIÓN CRÍTICA
+
+Prioriza:
+
+1. Errores que rompan funcionalidades.
+2. Timeouts y problemas de orquestación.
+3. Problemas de Live Studio.
+4. Fallos de imports, dependencias y rutas.
+5. Problemas de persistencia y seguridad.
+6. Errores del Error Intelligence Vault.
+
+## FASE 3 — OPTIMIZACIÓN
+
+- Rendimiento frontend.
+- Rendimiento backend.
+- Carga de módulos.
+- Navegación.
+- Chat Global.
+- Ejecución de agentes.
+- Streaming.
+- Live Studio.
+- Renderizado 3D.
+- Consumo de recursos.
+
+## FASE 4 — REDISEÑO VISUAL
+
+- Auditar módulos.
+- Consolidar sistema de diseño.
+- Corregir interfaces deficientes.
+- Mejorar distribución.
+- Mejorar legibilidad.
+- Mejorar estados de carga.
+- Mejorar interacciones.
+- Mantener rendimiento.
+
+## FASE 5 — VALIDACIÓN
+
+Ejecutar pruebas reales.
+
+Reparar las regresiones.
+
+Volver a ejecutar las pruebas después de cada corrección importante.
+
+## FASE 6 — CIERRE
+
+Generar un informe con resultados demostrables.
+
+---
+
+# 12. CRITERIOS DE ACEPTACIÓN
+
+El trabajo solo puede considerarse terminado cuando se cumpla lo siguiente:
+
+### Rendimiento
+- Los módulos utilizan carga eficiente.
+- No existen renderizados o procesos innecesarios identificados sin corregir.
+- La interfaz no se congela por operaciones de IA.
+- Los recursos se liberan correctamente.
+- Se documentan métricas antes/después.
+
+### Diseño
+- Los módulos revisados mantienen una identidad visual coherente.
+- Las interfaces problemáticas han sido mejoradas.
+- La experiencia es responsive.
+- Las mejoras no introducen efectos visuales innecesariamente costosos.
+
+### Chat Global
+- Permite seleccionar de 1 a 5 rondas.
+- Ejecuta correctamente una sola ronda.
+- Los agentes independientes pueden trabajar en paralelo.
+- Las dependencias críticas se respetan.
+- El usuario puede observar el progreso real.
+- La cancelación funciona.
+- No se producen reintentos inútiles.
+
+### Proveedores
+- La selección de modelos considera disponibilidad y capacidad.
+- Los errores se clasifican correctamente.
+- Los timeouts tienen políticas adecuadas.
+- Los fallbacks no repiten fallos conocidos sin justificación.
+- No se exponen credenciales.
+
+### Live Studio
+- Los proyectos se compilan correctamente cuando sus dependencias y entorno lo permiten.
+- Las importaciones y rutas se verifican.
+- La vista previa refleja el proyecto real.
+- Se liberan los recursos.
+
+### Sistema 3D
+- La animación y las interacciones funcionan.
+- El renderizado se optimiza.
+- Los recursos GPU se liberan.
+- No existen ciclos de animación abandonados.
+
+### Error Intelligence Vault
+- Los siete eventos originales se conservan.
+- Cada evento tiene un diagnóstico y estado correcto.
+- Los errores resueltos tienen evidencia.
+- No se alteran artificialmente los contadores.
+
+### Integridad
+- Las funcionalidades existentes continúan funcionando.
+- No se pierden datos.
+- No se modifica Firebase sin autorización.
+- No se introducen dependencias de pago.
+- No existen regresiones conocidas sin documentar.
+
+---
+
+# 13. FORMATO DEL INFORME FINAL
+
+Entrega un informe técnico estructurado:
+
+## 1. Estado inicial
+- Arquitectura detectada.
+- Problemas encontrados.
+- Causas raíz.
+- Métricas iniciales.
+
+## 2. Cambios realizados
+- Archivos modificados.
+- Archivos creados.
+- Archivos eliminados, si los hubiera, con justificación.
+- Funcionalidad afectada.
+- Motivo de cada cambio.
+
+## 3. Rendimiento
+Tabla con mediciones antes/después.
+
+## 4. Chat Global
+- Corrección de rondas.
+- Mejoras de orquestación.
+- Gestión de agentes.
+- Timeouts.
+- Fallbacks.
+- Streaming.
+
+## 5. Live Studio y 3D
+- Problemas corregidos.
+- Optimizaciones.
+- Pruebas realizadas.
+
+## 6. Diseño visual
+- Módulos mejorados.
+- Componentes reutilizados.
+- Cambios de UX/UI.
+
+## 7. Error Intelligence Vault
+Tabla de cada error original con:
+- ID.
+- Causa.
+- Reparación.
+- Evidencia.
+- Estado.
+
+## 8. Pruebas
+Tabla con:
+- Prueba.
+- Resultado.
+- Evidencia.
+- Limitaciones.
+
+## 9. Pendientes
+Todo lo que no haya podido resolverse, sin ocultarlo.
+
+## 10. Entrega
+- Versión resultante.
+- Ubicación del proyecto.
+- Respaldo.
+- SHA-256.
+- Resumen de modificaciones.
+- Instrucciones para ejecutar.
+- Confirmación de que el proyecto original se ha preservado.
+
+---
+
+# INSTRUCCIÓN FINAL
+
+No quiero que respondas únicamente con un plan.
+
+Quiero que inspecciones, implementes, corrijas, optimices y valides.
+
+No te limites a los archivos que parezcan relacionados superficialmente: sigue las dependencias y los flujos completos hasta encontrar las causas raíz.
+
+No sacrifiques funcionalidades para mejorar métricas.
+
+No sacrifiques rendimiento por efectos visuales.
+
+No sacrifiques seguridad por comodidad.
+
+No declares terminado algo que no hayas comprobado.
+
+Si encuentras problemas adicionales directamente relacionados con los objetivos de esta misión, puedes solucionarlos siempre que respetes las reglas de preservación y seguridad.
+
+**MINATO debe evolucionar desde su arquitectura actual, no ser reemplazado.**
+
+El resultado esperado es un MINATO AI STUDIO más rápido, fluido, visualmente excelente, estable, inteligente y verificable, que aproveche correctamente sus capacidades existentes y funcione de forma eficiente incluso en hardware modesto.
+
+COMIENZA CON LA AUDITORÍA DEL PROYECTO REAL Y CONTINÚA HASTA COMPLETAR TODAS LAS FASES.

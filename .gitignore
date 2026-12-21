@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+data/*
+!data/file-formats/
+!data/file-formats/*
+backups/
+logs/
+.minato-backups/
+/*.zip

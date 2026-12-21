@@ -1,0 +1,12 @@
+[package]
+name = "minato-security"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Secret redaction, path confinement, and non-destructive JSON sanitization for MINATO 4.8.0"
+
+[dependencies]
+minato-core = { path = "../minato-core" }
+
+[lints]
+workspace = true

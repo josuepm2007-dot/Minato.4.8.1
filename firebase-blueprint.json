@@ -1,0 +1,616 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Personal workspace profile, preferences, and last active project state for an authenticated MINATO Beta user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the user.",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from Google Auth.",
+          "maxLength": 120
+        },
+        "selectedProvider": {
+          "type": "string",
+          "description": "Currently preferred AI provider name.",
+          "maxLength": 80
+        },
+        "lastActiveProjectId": {
+          "type": "string",
+          "description": "Identifier of the last active project opened by the user.",
+          "maxLength": 128
+        },
+        "lastActiveProjectPath": {
+          "type": "string",
+          "description": "Workspace path of the last active project.",
+          "maxLength": 500
+        },
+        "settings": {
+          "type": "object",
+          "description": "Persisted user workspace preferences (freeModeOnly, researchModeDefault, autoSaveEnabled, autoSaveDelayMs)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["ownerId", "email", "createdAt", "updatedAt"]
+    },
+    "ConversationDoc": {
+      "title": "ConversationDoc",
+      "description": "Persistent AI conversation thread owned by a single user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customInstructions": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "deletedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "messageCount", "createdAt", "updatedAt"]
+    },
+    "MessageDoc": {
+      "title": "MessageDoc",
+      "description": "Individual chat message inside a conversation, including optional attachments and Universal Information citations.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "provider": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "attachments": {
+          "type": "array",
+          "description": "Compact metadata summaries of analyzed uploaded files (no binary/base64 payloads)."
+        },
+        "citations": {
+          "type": "array",
+          "description": "Verified Universal Information source citations associated with this message."
+        },
+        "researchPlan": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "researchMode": {
+          "type": "string",
+          "enum": ["auto", "off", "web", "deep", "repos"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "conversationId", "role", "content", "provider", "model", "createdAt"]
+    },
+    "ProjectDoc": {
+      "title": "ProjectDoc",
+      "description": "Persistent user project metadata, instructions, status, and versioning counter.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "goal": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "projectType": {
+          "type": "string",
+          "enum": ["web", "api", "backend", "fullstack", "script", "agent", "library", "other"]
+        },
+        "techStack": {
+          "type": "array",
+          "maxItems": 20
+        },
+        "customInstructions": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Nuevo", "En desarrollo", "En ejecución", "Pendiente", "Completado", "Con errores", "Archivado"]
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "deletedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "versionCount": {
+          "type": "integer"
+        },
+        "errorCount": {
+          "type": "integer"
+        },
+        "lastAgentAction": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "lastError": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "name", "projectType", "status", "archived", "versionCount", "createdAt", "updatedAt"]
+    },
+    "ProjectVersionDoc": {
+      "title": "ProjectVersionDoc",
+      "description": "Immutable snapshot metadata for a user's project version.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "versionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "versionNumber": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "actorName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "trigger": {
+          "type": "string",
+          "enum": ["initial", "manual", "file_edit", "pre_rollback", "agent"]
+        },
+        "fileCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "versionId", "versionNumber", "label", "trigger", "fileCount", "createdAt"]
+    },
+    "ProjectResearchDoc": {
+      "title": "ProjectResearchDoc",
+      "description": "Universal Information findings saved inside a user's project.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "plan": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "enginesUsed": {
+          "type": "array",
+          "maxItems": 15
+        },
+        "findingsMarkdown": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "citations": {
+          "type": "array",
+          "maxItems": 30
+        },
+        "staleWarnings": {
+          "type": "array",
+          "maxItems": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "query", "plan", "findingsMarkdown", "createdAt", "updatedAt"]
+    },
+    "TaskDoc": {
+      "title": "TaskDoc",
+      "description": "Persistent user task record linked to workspace or project.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["queued", "running", "completed", "failed", "cancelled"]
+        },
+        "progress": {
+          "type": "integer"
+        },
+        "resultSummary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "status", "progress", "createdAt", "updatedAt"]
+    },
+    "ProviderDoc": {
+      "title": "ProviderDoc",
+      "description": "Saved AI provider configuration owned by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "enum": ["auto", "openai_compatible", "gemini", "anthropic", "ollama"]
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "key": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "backupKeys": {
+          "type": "array",
+          "maxItems": 100,
+          "description": "Optional list of saved backup/rotation API keys (up to 100 backup keys with optional id, enabled, priority, and weight metadata) for this provider."
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "type", "url", "model", "key", "enabled", "priority", "createdAt", "updatedAt"]
+    },
+    "AgentProfileDoc": {
+      "title": "AgentProfileDoc",
+      "description": "Custom multi-agent profile configured by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "maxLength": 40 },
+        "specialty": { "type": "string", "maxLength": 240 },
+        "providerName": { "type": "string", "maxLength": 80 },
+        "modelId": { "type": "string", "maxLength": 160 },
+        "systemInstructions": { "type": "string", "maxLength": 8000 },
+        "canWriteFiles": { "type": "boolean" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "role", "enabled", "createdAt", "updatedAt"]
+    },
+    "MemoryItemDoc": {
+      "title": "MemoryItemDoc",
+      "description": "Scoped shared memory item owned by the user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "scope": {
+          "type": "string",
+          "enum": ["global", "project", "conversation", "agent", "task_history", "short_term", "long_term"]
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["short_term", "project", "long_term"]
+        },
+        "scopeId": { "type": "string", "maxLength": 300 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "scope", "scopeId", "title", "content", "pinned", "createdAt", "updatedAt"]
+    },
+    "GlobalSessionDoc": {
+      "title": "GlobalSessionDoc",
+      "description": "Metadata and compact summary of a multi-agent Global Chat session.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["parallel", "rounds", "review"] },
+        "maxRounds": { "type": "integer" },
+        "freeModeOnly": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "mode", "maxRounds", "freeModeOnly", "createdAt", "updatedAt"]
+    },
+    "ZkVaultEnvelopeDoc": {
+      "title": "ZkVaultEnvelopeDoc",
+      "description": "Zero-Knowledge Vault envelope storing exclusively scrypt + AES-256-GCM wrapped UMK envelopes (never passphrase, UMK, KEK, or plaintext recovery code).",
+      "type": "object",
+      "properties": {
+        "version": { "type": "integer", "enum": [1] },
+        "keyId": { "type": "string", "pattern": "^zk[0-9a-f]{6}$" },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kdf": { "type": "string", "enum": ["scrypt"] },
+        "kdfParams": {
+          "type": "object",
+          "description": "Bounded scrypt KDF parameters (N, r, p, keyLen=32)."
+        },
+        "salt": { "type": "string", "minLength": 16, "maxLength": 128 },
+        "wrappedMasterKey": { "type": "string", "minLength": 32, "maxLength": 256 },
+        "iv": { "type": "string", "minLength": 12, "maxLength": 64 },
+        "authTag": { "type": "string", "minLength": 16, "maxLength": 64 },
+        "recoveryEnvelope": {
+          "type": "object",
+          "description": "Independent AES-256-GCM + scrypt wrap of the same UMK using the 256-bit Recovery Code."
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "version",
+        "keyId",
+        "uid",
+        "kdf",
+        "kdfParams",
+        "salt",
+        "wrappedMasterKey",
+        "iv",
+        "authTag",
+        "recoveryEnvelope",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, settings, and last active project state."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationDoc" },
+      "description": "User-owned AI chat conversations."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/MessageDoc" },
+      "description": "Messages belonging to a user's conversation."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectDoc" },
+      "description": "User-owned intelligent projects and metadata."
+    },
+    "/users/{userId}/projects/{projectId}/versions/{versionId}": {
+      "schema": { "$ref": "#/entities/ProjectVersionDoc" },
+      "description": "Immutable version history snapshots per project."
+    },
+    "/users/{userId}/projects/{projectId}/research/{researchId}": {
+      "schema": { "$ref": "#/entities/ProjectResearchDoc" },
+      "description": "Universal Information research items saved to a project."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskDoc" },
+      "description": "User-owned persistent background and engineering tasks."
+    },
+    "/users/{userId}/providers/{providerId}": {
+      "schema": { "$ref": "#/entities/ProviderDoc" },
+      "description": "User-owned AI provider configurations."
+    },
+    "/users/{userId}/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/AgentProfileDoc" },
+      "description": "User-owned specialized agent profiles."
+    },
+    "/users/{userId}/memory/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItemDoc" },
+      "description": "User-owned scoped memory items."
+    },
+    "/users/{userId}/globalSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/GlobalSessionDoc" },
+      "description": "User-owned Global Chat orchestration sessions."
+    },
+    "/users/{userId}/vault/{vaultId}": {
+      "schema": { "$ref": "#/entities/ZkVaultEnvelopeDoc" },
+      "description": "User-owned Zero-Knowledge Vault encrypted UMK envelope (document ID 'default')."
+    }
+  }
+}

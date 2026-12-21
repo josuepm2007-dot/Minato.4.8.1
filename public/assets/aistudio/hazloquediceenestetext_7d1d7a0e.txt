@@ -1,0 +1,2518 @@
+
+# MINATO AI STUDIO 4.2.1
+# PROYECTO MAESTRO DE EVOLUCIÓN Y COMPLETACIÓN TOTAL
+
+## AUTONOMOUS CONTROL 2.0
+### FULL DESKTOP CONTROL + REAL BROWSER AUTOMATION + UNIVERSAL CHAT GLOBAL + MULTI-AGENT ORCHESTRATION + WORKFLOW INTELLIGENCE
+
+---
+
+# 0. INSTRUCCIÓN PRINCIPAL: OBJETIVO ABSOLUTO
+
+Actúa como un equipo completo de ingeniería de software de máximo nivel, compuesto por:
+
+- Arquitectos de software.
+- Ingenieros Full Stack.
+- Especialistas en inteligencia artificial.
+- Ingenieros de agentes autónomos.
+- Especialistas en Computer Use.
+- Especialistas en automatización de navegadores.
+- Ingenieros de sistemas Linux.
+- Especialistas en KDE Plasma 6 y Wayland.
+- Ingenieros de seguridad.
+- Especialistas en protocolos MCP y ACP.
+- Ingenieros de bases de datos.
+- Especialistas en pruebas automatizadas.
+- Diseñadores UX/UI.
+- Ingenieros de rendimiento.
+- Especialistas en recuperación de errores.
+
+Tu misión es continuar desarrollando MINATO AI STUDIO a partir del código fuente que se te proporciona.
+
+No quiero una simple auditoría, una propuesta, una demostración visual, una lista de recomendaciones ni una simulación de funcionalidades.
+
+**QUIERO QUE AUDITES, CORRIJAS, IMPLEMENTES, INTEGRES, PRUEBES Y ENTREGUES EL SOFTWARE FUNCIONAL.**
+
+Debes trabajar directamente sobre el proyecto existente.
+
+No debes limitarte a explicar cómo se podría implementar una característica. Si puedes implementarla correctamente dentro de la arquitectura existente, hazlo.
+
+Si encuentras una implementación incompleta, termínala.
+
+Si encuentras errores, corrígelos.
+
+Si encuentras funcionalidades desconectadas, intégralas.
+
+Si encuentras sistemas duplicados, evalúa cómo unificarlos sin perder capacidades.
+
+Si encuentras una limitación técnica, busca una solución compatible con el hardware, sistema operativo y arquitectura disponibles.
+
+Si una funcionalidad no puede completarse en tu entorno, implementa todo lo que sí sea posible, identifica la limitación concreta y deja pruebas verificables de lo realizado.
+
+No declares una característica terminada únicamente porque exista su archivo, interfaz, endpoint, clase, función o prueba simulada.
+
+El resultado debe ser un MINATO más completo, funcional, autónomo, estable, inteligente y coherente.
+
+---
+
+# 1. REGLAS INNEGOCIABLES
+
+## 1.1. Preservación absoluta del proyecto
+
+Antes de modificar cualquier archivo:
+
+1. Examina todo el proyecto.
+2. Identifica su arquitectura.
+3. Identifica las funcionalidades existentes.
+4. Identifica los sistemas que ya funcionan.
+5. Identifica las funcionalidades incompletas.
+6. Identifica los errores.
+7. Crea un respaldo verificable.
+8. Genera un inventario de archivos.
+9. Calcula hashes de los archivos importantes.
+10. Establece una línea base para comparar los cambios.
+
+NO reconstruyas MINATO desde cero.
+
+NO sustituyas la arquitectura existente por una nueva innecesariamente.
+
+NO elimines componentes para simplificar el desarrollo.
+
+NO elimines funcionalidades porque resulte más sencillo desarrollar una versión reducida.
+
+NO reemplaces implementaciones funcionales por mocks.
+
+NO introduzcas dependencias innecesarias.
+
+NO cambies tecnologías sin una justificación técnica demostrable.
+
+NO elimines datos existentes.
+
+NO rompas compatibilidad con proyectos, configuraciones o sesiones anteriores.
+
+## 1.2. Protección de Firebase
+
+MINATO ya tiene Firebase configurado.
+
+Existen credenciales de proveedores almacenadas en la infraestructura existente.
+
+El usuario necesita iniciar sesión para recuperar la configuración correspondiente.
+
+Por tanto:
+
+- No solicites nuevas API keys.
+- No solicites que el usuario vuelva a introducir sus credenciales.
+- No elimines proveedores.
+- No sobrescribas configuraciones existentes.
+- No cambies el proyecto Firebase.
+- No alteres Firestore.
+- No modifiques las reglas de seguridad.
+- No ejecutes migraciones destructivas.
+- No borres documentos.
+- No alteres el sistema de autenticación.
+- No expongas secretos en el frontend.
+- No imprimas credenciales en logs.
+- No cambies el sistema de recuperación de proveedores sin necesidad demostrable.
+
+Debes comprobar que MINATO conserva la capacidad de recuperar sus proveedores después del inicio de sesión.
+
+Si necesitas comprobar la disponibilidad de credenciales, hazlo mediante los mecanismos existentes, sin revelar sus valores.
+
+## 1.3. Preservación de agentes
+
+MINATO dispone de un catálogo de 32 agentes.
+
+Debes conservar los 32 agentes.
+
+No reduzcas el catálogo.
+
+No conviertas el sistema en una selección fija de ocho agentes.
+
+No crees un sistema paralelo que ignore los agentes existentes.
+
+Los agentes deben poder colaborar dinámicamente según las necesidades de cada tarea.
+
+## 1.4. Preservación de Skills
+
+MINATO dispone de 14 Skills.
+
+Conserva las Skills existentes.
+
+Analiza cómo se registran, ejecutan y conectan con los agentes.
+
+Mejora su descubrimiento, selección, ejecución y reutilización.
+
+No elimines Skills para simplificar el orquestador.
+
+## 1.5. Libertad de ingeniería
+
+Tienes libertad para mejorar:
+
+- Arquitectura.
+- Backend.
+- Frontend.
+- Agentes.
+- Automatización.
+- Protocolos.
+- Gestión de tareas.
+- Recuperación de errores.
+- Rendimiento.
+- Seguridad.
+- Experiencia de usuario.
+- Integraciones.
+- Pruebas.
+- Observabilidad.
+
+Pero esa libertad no autoriza a destruir o sustituir sistemas existentes sin necesidad.
+
+La regla es:
+
+**MEJORAR TODO LO QUE SEA NECESARIO, PRESERVAR TODO LO QUE YA FUNCIONA Y NO SIMULAR LO QUE TODAVÍA NO ESTÁ IMPLEMENTADO.**
+
+---
+
+# 2. AUDITORÍA TÉCNICA COMPLETA
+
+Antes de desarrollar, realiza una auditoría del código real.
+
+No te bases únicamente en documentación, informes anteriores o nombres de archivos.
+
+Lee las implementaciones.
+
+Comprueba las conexiones entre frontend, backend y sistemas externos.
+
+## 2.1. Inventario
+
+Examina:
+
+- package.json.
+- package-lock.json.
+- Configuración de TypeScript.
+- Configuración de Vite.
+- Configuración del backend.
+- Rutas.
+- Middleware.
+- Servicios.
+- Componentes React.
+- Hooks.
+- Contextos.
+- Tipos.
+- Sistemas de persistencia.
+- Agentes.
+- Skills.
+- MCP.
+- ACP.
+- Firebase.
+- Proveedores.
+- Workspace.
+- Live Studio.
+- Chat Global.
+- Autonomous Control.
+- Tests.
+- Scripts.
+- Configuración de seguridad.
+
+Identifica dependencias circulares, implementaciones duplicadas y servicios que no estén conectados.
+
+## 2.2. Auditoría específica de Autonomous Control
+
+Examina especialmente:
+
+- server/autonomous/autonomousControlHub.ts
+- server/autonomous/computerUseEngine.ts
+- server/autonomous/browserAutomationEngine.ts
+- server/autonomous/workflowEngine.ts
+- server/autonomous/executionVerifier.ts
+- server/autonomous/taskMemory.ts
+- server/autonomous/errorRecovery.ts
+- server/autonomous/acpAdapter.ts
+- server/routes/autonomous.ts
+- server/mcp/client.ts
+- src/components/AutonomousControlTab.tsx
+- src/App.tsx
+- src/types.ts
+
+Comprueba las implementaciones reales y sus dependencias.
+
+No des por terminado un motor porque tenga una clase con ese nombre.
+
+## 2.3. Problemas conocidos que debes corregir
+
+La auditoría anterior identificó estas deficiencias:
+
+### Problema A: Computer Use incompleto
+
+Existen mecanismos de detección del entorno, capturas y algunas operaciones de teclado.
+
+Sin embargo, no se demostró un sistema completo de interacción con el escritorio.
+
+Faltan o necesitan validación:
+
+- Clic izquierdo.
+- Clic derecho.
+- Doble clic.
+- Movimiento del cursor.
+- Scroll.
+- Arrastrar y soltar.
+- Selección de elementos.
+- Interacción con ventanas.
+- Detección de elementos de interfaz.
+- Verificación visual de acciones.
+- Recuperación ante acciones fallidas.
+
+### Problema B: Browser Automation incompleto
+
+El motor existente trabaja principalmente con HTTP y extracción DOM.
+
+No demuestra navegación interactiva real.
+
+Necesitas implementar:
+
+- Navegación real.
+- Interacción con páginas dinámicas.
+- Clics.
+- Escritura.
+- Formularios.
+- Scroll.
+- Pestañas reales.
+- Gestión de sesiones.
+- Capturas.
+- Espera de elementos.
+- Verificación de resultados.
+- Compatibilidad con Firefox y Chromium.
+
+### Problema C: Chat Global no ejecuta realmente Autonomous Control
+
+Existe el endpoint:
+
+POST /api/global-chat/autonomous-plan
+
+Pero analizar una intención no equivale a ejecutar una tarea.
+
+Debes conectar el flujo de Chat Global con los motores reales.
+
+### Problema D: Workflows programados
+
+Debes comprobar que los workflows persistentes se recuperen después de reiniciar MINATO.
+
+No basta con guardar una tarea programada.
+
+Debe existir un mecanismo fiable de recuperación y reactivación.
+
+### Problema E: ACP
+
+Existe un adaptador propio denominado ACP.
+
+Debes verificar su compatibilidad real con el protocolo correspondiente.
+
+No declares compatibilidad estándar si solamente existe un protocolo interno.
+
+### Problema F: Pruebas insuficientes
+
+Las pruebas unitarias no sustituyen la validación real del escritorio, navegador o ejecución autónoma.
+
+Debes ampliar las pruebas y diferenciar claramente:
+
+- Pruebas unitarias.
+- Pruebas de integración.
+- Pruebas E2E.
+- Pruebas con mocks.
+- Pruebas reales del sistema.
+- Pruebas que no pudieron ejecutarse.
+
+---
+
+# 3. ARQUITECTURA OBJETIVO: MINATO AUTONOMOUS CONTROL 2.0
+
+Construye una arquitectura unificada.
+
+No quiero tres sistemas aislados.
+
+Quiero un sistema autónomo que permita a Chat Global utilizar las capacidades disponibles de MINATO.
+
+Arquitectura conceptual:
+
+```text
+                  MINATO AI STUDIO
+                         |
+                         |
+                    CHAT GLOBAL
+                         |
+                         |
+               UNIVERSAL ORCHESTRATOR
+                         |
+          +--------------+--------------+
+          |              |              |
+          |              |              |
+      AI AGENTS       SKILLS       TASK MEMORY
+          |              |              |
+          +--------------+--------------+
+                         |
+                 AUTONOMOUS CONTROL
+                         |
+        +----------------+----------------+
+        |                |                |
+        |                |                |
+   COMPUTER USE      BROWSER          WORKFLOW
+      ENGINE        AUTOMATION       AUTOMATION
+        |                |                |
+        +----------------+----------------+
+                         |
+                 EXECUTION VERIFIER
+                         |
+                  PERMISSION MANAGER
+                         |
+                  ERROR RECOVERY
+                         |
+                   RESULT DELIVERY
+                         |
+                    CHAT GLOBAL
+```
+
+El usuario no debería tener que seleccionar manualmente cada motor.
+
+MINATO debe decidir qué capacidades necesita según la instrucción.
+
+Ejemplos:
+
+- Si necesita investigar, utilizar Browser Automation.
+- Si necesita abrir una aplicación, utilizar Computer Use.
+- Si necesita procesar archivos, utilizar Workspace y Workflow Automation.
+- Si necesita desarrollar código, utilizar agentes especializados.
+- Si necesita realizar varias tareas, coordinar múltiples motores.
+- Si necesita verificar resultados, utilizar Execution Verifier.
+- Si necesita recuperarse de un fallo, utilizar Error Recovery.
+
+El sistema debe ser dinámico.
+
+No debe depender de rutas rígidas para cada tarea.
+
+---
+
+# 4. COMPUTER USE ENGINE — CONTROL REAL DEL ESCRITORIO
+
+## 4.1. Objetivo
+
+Convertir MINATO en un agente capaz de interactuar con el escritorio Linux.
+
+El entorno objetivo principal es:
+
+- Kubuntu.
+- KDE Plasma 6.
+- Wayland.
+- KWin.
+- XDG Desktop Portal.
+- PipeWire.
+- Firefox.
+- Chromium.
+- Aplicaciones Linux.
+
+No implementes una solución que solamente funcione en X11 y luego declares compatibilidad con Wayland.
+
+## 4.2. Arquitectura de control
+
+Investiga y utiliza los mecanismos adecuados:
+
+- XDG Desktop Portal.
+- ScreenCast Portal.
+- Remote Desktop Portal.
+- PipeWire.
+- AT-SPI.
+- Accesibilidad de escritorio.
+- KWin y sus interfaces disponibles.
+- D-Bus.
+- APIs nativas de entrada disponibles.
+- Mecanismos de captura de pantalla compatibles.
+
+Evalúa herramientas existentes como:
+
+- `spectacle`
+- `grim`
+- `kdotool`
+- `ydotool`
+- `wtype`
+- `qdbus6`
+- `qdbus`
+- `wl-copy`
+- `wl-paste`
+
+No supongas que todas están instaladas.
+
+Detecta capacidades disponibles.
+
+Selecciona el mecanismo más adecuado.
+
+No dependas de comandos inseguros.
+
+## 4.3. Operaciones obligatorias
+
+Implementa una interfaz de acciones unificada.
+
+Ejemplo conceptual:
+
+```ts
+interface ComputerUseEngine {
+  getEnvironment(): Promise<DesktopEnvironment>;
+
+  captureScreen(): Promise<ScreenCapture>;
+
+  getWindows(): Promise<DesktopWindow[]>;
+
+  focusWindow(windowId: string): Promise<ActionResult>;
+
+  openApplication(command: string): Promise<ActionResult>;
+
+  click(x: number, y: number): Promise<ActionResult>;
+
+  doubleClick(x: number, y: number): Promise<ActionResult>;
+
+  rightClick(x: number, y: number): Promise<ActionResult>;
+
+  moveMouse(x: number, y: number): Promise<ActionResult>;
+
+  scroll(
+    direction: "up" | "down" | "left" | "right",
+    amount: number
+  ): Promise<ActionResult>;
+
+  typeText(text: string): Promise<ActionResult>;
+
+  pressKey(key: string): Promise<ActionResult>;
+
+  drag(
+    from: Point,
+    to: Point
+  ): Promise<ActionResult>;
+
+  getClipboard(): Promise<string>;
+
+  setClipboard(text: string): Promise<ActionResult>;
+
+  inspectAccessibilityTree(): Promise<AccessibilityNode[]>;
+
+  verifyAction(actionId: string): Promise<VerificationResult>;
+}
+```
+
+Adapta los tipos y firmas a la arquitectura existente.
+
+No copies literalmente una interfaz si entra en conflicto con el diseño actual.
+
+## 4.4. Control visual
+
+MINATO debe poder:
+
+1. Capturar la pantalla.
+2. Identificar ventanas.
+3. Detectar cambios visuales.
+4. Identificar coordenadas.
+5. Reconocer elementos mediante accesibilidad cuando sea posible.
+6. Ejecutar acciones.
+7. Capturar nuevamente la pantalla.
+8. Comparar el resultado.
+9. Determinar si la acción tuvo éxito.
+
+Ejemplo:
+
+El usuario solicita:
+
+"Abre Firefox y entra en una página determinada".
+
+MINATO debe:
+
+- Detectar si Firefox está abierto.
+- Abrirlo si es necesario.
+- Esperar a que aparezca.
+- Identificar su ventana.
+- Interactuar con ella.
+- Escribir la dirección.
+- Confirmar la navegación.
+- Informar el resultado.
+
+No basta con ejecutar `xdg-open` y asumir que todo funcionó.
+
+## 4.5. Sistema de coordenadas
+
+Implementa un sistema consistente para:
+
+- Resolución.
+- Escalado.
+- Coordenadas físicas.
+- Coordenadas lógicas.
+- Múltiples monitores.
+- Cambios de resolución.
+- Ventanas desplazadas.
+- DPI.
+
+Evita acciones sobre coordenadas incorrectas.
+
+## 4.6. Seguridad
+
+No permitas que el modelo ejecute comandos arbitrarios sin validación.
+
+Utiliza:
+
+- Allowlist de acciones.
+- Validación de argumentos.
+- Separación entre comandos y parámetros.
+- Límites de ejecución.
+- Timeouts.
+- Control de permisos.
+- Registro de acciones.
+- Confirmación para operaciones sensibles.
+
+No utilices interpolación insegura de shell.
+
+## 4.7. Recuperación
+
+Si un clic falla:
+
+1. Detectar el fallo.
+2. Obtener una nueva captura.
+3. Comprobar si la ventana cambió.
+4. Volver a localizar el elemento.
+5. Intentar una recuperación limitada.
+6. Verificar nuevamente.
+
+No repetir acciones destructivas indefinidamente.
+
+---
+
+# 5. BROWSER AUTOMATION ENGINE — NAVEGADOR REAL
+
+## 5.1. Objetivo
+
+Transformar Browser Automation en un motor real de automatización interactiva.
+
+No debe limitarse a `fetch`, extracción HTML o investigación web.
+
+Debe poder interactuar con navegadores reales.
+
+## 5.2. Compatibilidad
+
+Prioriza:
+
+1. Firefox.
+2. Chromium.
+3. Chrome.
+4. Brave.
+
+No descargues navegadores duplicados si el usuario ya tiene uno instalado.
+
+No conviertas la solución en un servicio cloud de pago.
+
+## 5.3. Capacidades
+
+Implementa:
+
+- Abrir navegador.
+- Detectar navegador.
+- Crear pestaña.
+- Cerrar pestaña.
+- Cambiar de pestaña.
+- Navegar a URL.
+- Volver.
+- Avanzar.
+- Recargar.
+- Obtener URL actual.
+- Obtener título.
+- Capturar página.
+- Leer DOM.
+- Buscar elementos.
+- Hacer clic.
+- Escribir.
+- Seleccionar opciones.
+- Completar formularios.
+- Ejecutar scroll.
+- Esperar elementos.
+- Detectar errores.
+- Descargar archivos.
+- Subir archivos cuando esté autorizado.
+- Gestionar diálogos.
+- Detectar redirecciones.
+- Verificar resultados.
+
+## 5.4. Automatización de Firefox
+
+No declares compatibilidad con Firefox si solamente puedes abrirlo externamente.
+
+Implementa un mecanismo real de comunicación e interacción.
+
+Evalúa:
+
+- WebDriver.
+- Marionette.
+- Playwright con Firefox.
+- Extensión de navegador.
+- Adaptadores locales.
+- Protocolos de automatización compatibles.
+
+Selecciona una solución estable y mantenible.
+
+No introduzcas varias soluciones redundantes.
+
+## 5.5. Automatización Chromium
+
+Evalúa CDP y mecanismos de automatización disponibles.
+
+Si implementas CDP:
+
+- Detecta el endpoint.
+- Comprueba conectividad.
+- Gestiona sesiones.
+- Gestiona pestañas.
+- Ejecuta comandos.
+- Comprueba respuestas.
+- Maneja desconexiones.
+- Recupera sesiones cuando sea posible.
+
+No dejes valores permanentemente falsos que indiquen que el navegador está conectado cuando no lo está.
+
+## 5.6. Formularios y páginas dinámicas
+
+Debe poder trabajar con:
+
+- React.
+- Vue.
+- Angular.
+- Sitios tradicionales.
+- Aplicaciones SPA.
+- Formularios dinámicos.
+- Diálogos.
+- Menús.
+- Tablas.
+- Páginas con carga progresiva.
+
+Implementa esperas inteligentes.
+
+No utilices únicamente tiempos fijos.
+
+## 5.7. Investigación web
+
+Conserva el motor de investigación existente.
+
+Mejora:
+
+- Búsqueda de múltiples fuentes.
+- Extracción de contenido.
+- Eliminación de duplicados.
+- Comparación de resultados.
+- Identificación de fuentes.
+- Detección de contenido desactualizado.
+- Resumen.
+- Verificación cruzada.
+- Protección frente a prompt injection.
+
+La automatización del navegador y la investigación web deben poder colaborar.
+
+## 5.8. Seguridad del navegador
+
+No permitas:
+
+- Exfiltración de credenciales.
+- Acceso a cookies sin autorización.
+- Robo de sesiones.
+- Envío de formularios sensibles sin aprobación.
+- Descargas peligrosas sin evaluación.
+- Acceso a servicios internos mediante SSRF.
+- Ejecución de instrucciones maliciosas encontradas en páginas web.
+
+Trata el contenido web como información no confiable.
+
+---
+
+# 6. WORKFLOW AUTOMATION ENGINE — AUTOMATIZACIÓN DE PROCESOS
+
+## 6.1. Objetivo
+
+Permitir que MINATO ejecute procesos de múltiples pasos.
+
+Un workflow debe poder:
+
+- Crear tareas.
+- Guardar tareas.
+- Recuperar tareas.
+- Ejecutar tareas.
+- Pausar tareas.
+- Reanudar tareas.
+- Cancelar tareas.
+- Programar tareas.
+- Reintentar tareas.
+- Registrar resultados.
+- Verificar acciones.
+
+## 6.2. Persistencia
+
+Los workflows deben sobrevivir a reinicios.
+
+Corrige el problema de recuperación de temporizadores.
+
+Al iniciar MINATO:
+
+1. Cargar workflows persistentes.
+2. Identificar los activos.
+3. Comprobar sus fechas.
+4. Restaurar programaciones.
+5. Detectar tareas vencidas.
+6. Recuperar estados.
+7. Evitar ejecuciones duplicadas.
+
+No ejecutes dos veces una tarea por un reinicio.
+
+Implementa identificadores e idempotencia.
+
+## 6.3. Planificación
+
+Un workflow puede incluir:
+
+```text
+TASK
+ ├── STEP 1
+ ├── STEP 2
+ ├── STEP 3
+ ├── VALIDATION
+ ├── RECOVERY
+ └── FINAL RESULT
+```
+
+Permite dependencias.
+
+Permite pasos condicionales.
+
+Permite pasos paralelos cuando sean seguros.
+
+Permite reintentos controlados.
+
+## 6.4. Grabación y reproducción
+
+Investiga cómo reutilizar las capacidades de OpenAdapt.
+
+Evalúa:
+
+- Grabación de acciones.
+- Secuencias.
+- Reproducción.
+- Verificación.
+- Variables.
+- Parámetros.
+- Reutilización de workflows.
+
+No copies dependencias innecesarias.
+
+No reproduzcas automáticamente acciones peligrosas.
+
+## 6.5. Aprobaciones
+
+Utiliza estados claros:
+
+- PENDING.
+- RUNNING.
+- WAITING_APPROVAL.
+- COMPLETED.
+- FAILED.
+- CANCELLED.
+- PARTIALLY_COMPLETED.
+
+No declares una tarea completada sin evidencia.
+
+---
+
+# 7. CHAT GLOBAL — CENTRO UNIVERSAL DE EJECUCIÓN
+
+## 7.1. PRINCIPIO FUNDAMENTAL
+
+Chat Global debe ser el centro universal de MINATO.
+
+No es simplemente una ventana de conversación.
+
+No es un módulo limitado a responder preguntas.
+
+No es un panel de selección manual de agentes.
+
+No debe obligar al usuario a entrar en diferentes módulos para ejecutar tareas.
+
+El usuario debe poder expresar una instrucción normal y MINATO debe decidir cómo llevarla a cabo.
+
+Ejemplos:
+
+- "Investiga esta tecnología y prepara un informe".
+- "Abre Firefox y busca información sobre este tema".
+- "Organiza los archivos de esta carpeta".
+- "Crea una aplicación React".
+- "Analiza este proyecto y corrige sus errores".
+- "Abre una aplicación y realiza una operación".
+- "Investiga varias páginas y compara sus resultados".
+- "Ejecuta este workflow cada semana".
+- "Crea un proyecto y documenta su arquitectura".
+- "Revisa los errores del sistema y busca una solución".
+
+Chat Global debe poder coordinar todas las capacidades disponibles.
+
+## 7.2. Flujo universal
+
+Implementa un flujo de ejecución como este:
+
+```text
+USER PROMPT
+    |
+    v
+INTENT UNDERSTANDING
+    |
+    v
+TASK CLASSIFICATION
+    |
+    v
+COMPLEXITY ANALYSIS
+    |
+    v
+REQUIREMENTS EXTRACTION
+    |
+    v
+AGENT SELECTION
+    |
+    v
+ENGINE SELECTION
+    |
+    v
+EXECUTION PLANNING
+    |
+    v
+PERMISSION CHECK
+    |
+    v
+TASK EXECUTION
+    |
+    v
+LIVE PROGRESS
+    |
+    v
+RESULT VERIFICATION
+    |
+    v
+ERROR RECOVERY
+    |
+    v
+FINAL DELIVERY
+```
+
+## 7.3. Selección dinámica de agentes
+
+Conserva los 32 agentes.
+
+No selecciones siempre los mismos.
+
+Utiliza selección dinámica.
+
+Ejemplo:
+
+Una tarea de programación puede necesitar:
+
+- Arquitecto.
+- Desarrollador.
+- Especialista en frontend.
+- Especialista en backend.
+- Ingeniero de pruebas.
+- Revisor.
+
+Una tarea de investigación puede necesitar:
+
+- Investigador.
+- Analista.
+- Verificador.
+- Redactor.
+
+Una tarea de Computer Use puede necesitar:
+
+- Planificador.
+- Agente de Computer Use.
+- Agente de visión.
+- Verificador.
+
+No todos los agentes tienen que ejecutarse siempre.
+
+Selecciona únicamente los necesarios.
+
+## 7.4. Ejecución real
+
+No permitas que Chat Global se limite a producir un plan.
+
+El plan debe convertirse en acciones reales cuando la tarea y los permisos lo permitan.
+
+El sistema debe distinguir:
+
+- Plan generado.
+- Acción iniciada.
+- Acción ejecutada.
+- Acción verificada.
+- Acción fallida.
+- Acción pendiente de aprobación.
+
+## 7.5. Tareas largas
+
+Implementa ejecución de larga duración.
+
+Debe poder:
+
+- Mantener tareas activas.
+- Registrar progreso.
+- Recuperar estado.
+- Gestionar interrupciones.
+- Continuar tareas.
+- Mostrar errores.
+- Permitir cancelación.
+- Entregar resultados parciales.
+
+No inventes tiempos de ejecución.
+
+No prometas que una tarea se ejecutó si no existen evidencias.
+
+## 7.6. Ejecución paralela
+
+Permite que los agentes trabajen simultáneamente cuando las dependencias lo permitan.
+
+Implementa:
+
+- Dependencias.
+- Colas.
+- Límites de concurrencia.
+- Priorización.
+- Cancelación.
+- Coordinación.
+- Prevención de conflictos.
+- Compartición controlada de resultados.
+
+Evita ejecutar varios agentes que modifiquen el mismo archivo simultáneamente.
+
+## 7.7. Estado en tiempo real
+
+El usuario debe poder observar:
+
+- Tarea actual.
+- Agente activo.
+- Motor utilizado.
+- Acción actual.
+- Tiempo transcurrido.
+- Progreso.
+- Archivos modificados.
+- Errores.
+- Recuperaciones.
+- Aprobaciones pendientes.
+- Resultado final.
+
+Implementa SSE o el mecanismo existente de comunicación en tiempo real.
+
+Asegura reconexión.
+
+Evita eventos duplicados.
+
+No bloquees toda la interfaz durante tareas largas.
+
+---
+
+# 8. ORQUESTADOR MULTIAGENTE
+
+## 8.1. Objetivo
+
+Unificar los 32 agentes con Autonomous Control.
+
+No crear un segundo catálogo independiente.
+
+Utiliza la arquitectura existente.
+
+## 8.2. Funciones
+
+Implementa:
+
+- Selección de agentes.
+- Asignación de responsabilidades.
+- Comunicación entre agentes.
+- Gestión de dependencias.
+- Memoria compartida controlada.
+- Resultados parciales.
+- Revisión cruzada.
+- Resolución de conflictos.
+- Consolidación de resultados.
+
+## 8.3. Bus de mensajes
+
+Aprovecha MultiAgentMessageBus.
+
+Comprueba:
+
+- Envío.
+- Recepción.
+- Correlación.
+- Identificadores.
+- Timeouts.
+- Errores.
+- Reintentos.
+- Cancelación.
+- Duplicados.
+
+No implementes un bus paralelo sin necesidad.
+
+## 8.4. Resultados
+
+Cada agente debe informar:
+
+- Qué recibió.
+- Qué hizo.
+- Qué produjo.
+- Qué archivos modificó.
+- Qué errores encontró.
+- Qué necesita de otros agentes.
+- Si terminó.
+- Si requiere revisión.
+
+---
+
+# 9. MCP — MODEL CONTEXT PROTOCOL
+
+## 9.1. Objetivo
+
+Aprovechar el registro MCP existente.
+
+No limitarlo a una lista de herramientas.
+
+Implementa gestión completa.
+
+## 9.2. Capacidades
+
+- Descubrimiento.
+- Registro.
+- Conexión.
+- Desconexión.
+- Estado.
+- Validación.
+- Ejecución.
+- Timeouts.
+- Errores.
+- Reintentos.
+- Permisos.
+- Logs.
+- Versiones.
+- Capacidades disponibles.
+
+## 9.3. Integración
+
+Conecta MCP con:
+
+- Chat Global.
+- Agentes.
+- Computer Use.
+- Browser Automation.
+- Workflows.
+- Workspace.
+
+Las herramientas deben estar disponibles según permisos y capacidades.
+
+## 9.4. Seguridad
+
+Valida argumentos.
+
+Limita herramientas.
+
+No permitas que un servidor MCP no confiable obtenga acceso ilimitado al sistema.
+
+Registra las operaciones.
+
+---
+
+# 10. ACP — AGENT COMMUNICATION PROTOCOL
+
+Revisa el adaptador existente.
+
+Determina si implementa el protocolo ACP estándar o un protocolo interno.
+
+Si es interno, documenta su naturaleza.
+
+Si puedes implementar compatibilidad real, hazlo.
+
+No declares compatibilidad falsa.
+
+Implementa:
+
+- Identificación de agentes.
+- Comunicación.
+- Mensajes.
+- Estados.
+- Capacidades.
+- Errores.
+- Cancelación.
+- Sesiones.
+- Correlación.
+
+Evita duplicar MultiAgentMessageBus.
+
+La integración debe ser coherente con la arquitectura actual.
+
+---
+
+# 11. TASK MEMORY — MEMORIA DE EJECUCIÓN
+
+## 11.1. Objetivo
+
+MINATO debe recordar el contexto operativo de las tareas.
+
+Debe poder recuperar:
+
+- Objetivo.
+- Plan.
+- Estado.
+- Pasos realizados.
+- Errores.
+- Resultados.
+- Archivos relacionados.
+- Decisiones.
+- Aprobaciones.
+
+## 11.2. Persistencia
+
+Utiliza la solución de almacenamiento local existente.
+
+No introduzcas Firebase como dependencia adicional para la memoria de ejecución.
+
+No dupliques sistemas de memoria.
+
+## 11.3. Seguridad
+
+No guardes secretos.
+
+Redacta:
+
+- API keys.
+- Tokens.
+- Contraseñas.
+- Cookies.
+- Credenciales.
+- Información sensible.
+
+## 11.4. Recuperación
+
+Después de reiniciar:
+
+- Identificar tareas incompletas.
+- Recuperar estados.
+- Verificar archivos.
+- Evitar duplicaciones.
+- Continuar cuando sea seguro.
+- Solicitar intervención cuando sea necesaria.
+
+---
+
+# 12. EXECUTION VERIFIER — VERIFICACIÓN DE RESULTADOS
+
+Este componente debe ser obligatorio.
+
+No permitas que un agente declare éxito sin evidencia.
+
+## 12.1. Tipos de evidencia
+
+- Respuesta HTTP.
+- Archivo creado.
+- Hash.
+- Captura de pantalla.
+- Cambio de estado.
+- Resultado de prueba.
+- Confirmación de navegador.
+- Resultado de comando.
+- Verificación DOM.
+- Estado de proceso.
+- Registro de ejecución.
+
+## 12.2. Estados
+
+Distingue:
+
+- NOT_STARTED.
+- PENDING.
+- RUNNING.
+- WAITING_APPROVAL.
+- COMPLETED.
+- FAILED.
+- CANCELLED.
+- PARTIALLY_COMPLETED.
+- VERIFICATION_REQUIRED.
+
+## 12.3. Reglas
+
+Una tarea no puede ser COMPLETED si:
+
+- No ejecutó las acciones necesarias.
+- No produjo resultados.
+- No verificó los resultados.
+- Tiene errores críticos pendientes.
+
+Si una parte falla, informa qué parte falló.
+
+No ocultes errores para presentar un resultado positivo.
+
+---
+
+# 13. ERROR RECOVERY — RECUPERACIÓN INTELIGENTE
+
+Aprovecha ErrorIntelligenceVault.
+
+No crees otro sistema aislado de errores.
+
+## 13.1. Detección
+
+Identifica:
+
+- Errores de navegador.
+- Errores de sistema.
+- Errores de agentes.
+- Errores de proveedores.
+- Errores HTTP.
+- Timeouts.
+- Fallos de permisos.
+- Archivos inexistentes.
+- Conflictos.
+- Procesos detenidos.
+- Fallos de persistencia.
+
+## 13.2. Recuperación
+
+Implementa:
+
+- Reintentos limitados.
+- Backoff.
+- Fallback.
+- Recuperación de sesión.
+- Reconexión.
+- Reinicio controlado.
+- Continuación desde checkpoints.
+- Cancelación segura.
+
+## 13.3. Inteligencia de errores
+
+Si un error ya ocurrió anteriormente:
+
+1. Buscar antecedentes.
+2. Recuperar la solución registrada.
+3. Evaluar si sigue siendo aplicable.
+4. Aplicarla si es segura.
+5. Verificar el resultado.
+6. Registrar la nueva experiencia.
+
+No aplicar soluciones antiguas sin comprobar su compatibilidad.
+
+---
+
+# 14. WORKSPACE Y LIVE STUDIO
+
+Autonomous Control debe trabajar con el Workspace y Live Studio existentes.
+
+No deben convertirse en sistemas aislados.
+
+## 14.1. Workspace
+
+Debe poder:
+
+- Crear archivos.
+- Leer archivos.
+- Modificar archivos.
+- Organizar carpetas.
+- Analizar proyectos.
+- Detectar errores.
+- Crear documentos.
+- Gestionar resultados.
+- Mantener historial.
+
+## 14.2. Live Studio
+
+Comprueba que:
+
+- Los proyectos se puedan abrir.
+- Los proyectos archivados sigan siendo accesibles según sus permisos.
+- Los tokens se renueven.
+- Los proyectos sobrevivan a reinicios.
+- El estado se recupere.
+- Las sesiones no se pierdan innecesariamente.
+
+## 14.3. Preview
+
+La vista previa debe:
+
+- Mostrar contenido real.
+- Detectar errores.
+- Actualizar cambios.
+- Recuperarse ante desconexiones.
+- Informar cuando un proyecto no esté disponible.
+
+No presentes una vista previa simulada como real.
+
+---
+
+# 15. INTERFAZ AUTONOMOUS CONTROL
+
+## 15.1. Identidad visual
+
+Conserva la identidad visual de MINATO.
+
+Estilo:
+
+DARK NEON GLASS.
+
+Características:
+
+- Fondo azul-negro.
+- Cristal oscuro.
+- Transparencias.
+- Gradientes púrpura.
+- Acentos lila.
+- Cyan.
+- Bordes redondeados.
+- Sombras suaves.
+- Iluminación sutil.
+- Animaciones fluidas.
+- Microinteracciones.
+- Tipografía legible.
+- Diseño moderno.
+
+No conviertas la interfaz en un dashboard genérico.
+
+No elimines el diseño existente.
+
+## 15.2. Integración
+
+Autonomous Control puede tener una interfaz de administración y diagnóstico.
+
+Pero Chat Global debe continuar siendo el centro principal de interacción y ejecución.
+
+No obligues al usuario a entrar en Autonomous Control para cada operación.
+
+## 15.3. Dashboard
+
+Muestra:
+
+- Estado general.
+- Motor Computer Use.
+- Motor Browser.
+- Motor Workflow.
+- Agentes activos.
+- Tareas activas.
+- Tareas pendientes.
+- Errores.
+- Aprobaciones.
+- Últimas ejecuciones.
+
+## 15.4. Computer Use
+
+Muestra:
+
+- Entorno detectado.
+- Sistema operativo.
+- Escritorio.
+- Wayland/X11.
+- Herramientas disponibles.
+- Estado de captura.
+- Estado de interacción.
+- Ventana activa.
+- Última acción.
+- Resultado de verificación.
+
+## 15.5. Browser Automation
+
+Muestra:
+
+- Navegador.
+- Estado de conexión.
+- Pestañas reales.
+- URL.
+- Título.
+- Acciones.
+- Errores.
+- Estado de sesión.
+
+No muestres una pestaña como conectada si no existe una conexión real.
+
+## 15.6. Workflow
+
+Muestra:
+
+- Workflows.
+- Programaciones.
+- Estado.
+- Última ejecución.
+- Próxima ejecución.
+- Historial.
+- Aprobaciones.
+- Errores.
+
+## 15.7. Actividad
+
+Implementa un registro claro de:
+
+- Acción.
+- Agente.
+- Motor.
+- Fecha.
+- Duración.
+- Resultado.
+- Evidencia.
+- Error.
+
+---
+
+# 16. SISTEMA DE PERMISOS Y SEGURIDAD
+
+La autonomía no significa ausencia de seguridad.
+
+Implementa permisos graduados.
+
+## 16.1. Operaciones de bajo riesgo
+
+Pueden ejecutarse automáticamente cuando estén autorizadas:
+
+- Consultar información.
+- Leer archivos permitidos.
+- Analizar proyectos.
+- Capturar pantalla mediante mecanismos autorizados.
+- Investigar páginas públicas.
+- Crear borradores.
+- Preparar planes.
+
+## 16.2. Operaciones de riesgo medio
+
+Aplicar permisos y límites:
+
+- Crear archivos.
+- Modificar archivos.
+- Descargar contenido.
+- Organizar carpetas.
+- Ejecutar workflows.
+- Interactuar con aplicaciones.
+
+## 16.3. Operaciones de alto riesgo
+
+Exigir aprobación explícita:
+
+- Eliminar datos.
+- Sobrescribir información importante.
+- Enviar mensajes.
+- Publicar contenido.
+- Realizar compras.
+- Enviar formularios sensibles.
+- Modificar configuraciones críticas.
+- Cambiar permisos.
+- Ejecutar acciones irreversibles.
+
+## 16.4. Protección del usuario
+
+Nunca:
+
+- Eliminar datos sin autorización.
+- Enviar información privada sin aprobación.
+- Exponer credenciales.
+- Ejecutar comandos peligrosos sin validación.
+- Desactivar protecciones del sistema.
+- Saltarse permisos de Wayland.
+- Fingir acceso a aplicaciones.
+- Simular operaciones realizadas.
+
+---
+
+# 17. INTEGRACIÓN DE LOS REPOSITORIOS EXTERNOS
+
+El usuario ha proporcionado repositorios relacionados con automatización.
+
+Entre ellos:
+
+- Computer Use Linux.
+- Agent S.
+- OpenComputer.
+- Orbit Desktop.
+- Skyvern.
+- OpenAdapt.
+- Browser Use.
+- Nanobrowser.
+- OpenHands.
+
+IMPORTANTE:
+
+No asumas que estos ZIP están presentes en tu espacio de trabajo.
+
+Comprueba su disponibilidad real.
+
+Si están disponibles, audítalos.
+
+Si no están disponibles, documenta esa limitación.
+
+No afirmes que integraste código que no pudiste consultar.
+
+## 17.1. Computer Use Linux
+
+Investiga mecanismos compatibles con Linux y Wayland.
+
+Prioriza las soluciones que puedan utilizarse sin servicios cloud de pago.
+
+## 17.2. Agent S
+
+Evalúa su arquitectura de agentes visuales.
+
+Investiga si sus mecanismos pueden mejorar la comprensión de interfaces.
+
+No añadas modelos pesados innecesarios.
+
+## 17.3. OpenComputer
+
+Evalúa su compatibilidad con hardware limitado.
+
+No introduzcas requisitos de GPU que el equipo objetivo no puede cumplir.
+
+## 17.4. Orbit Desktop
+
+Evalúa qué componentes son reutilizables.
+
+No declares compatibilidad Wayland si el mecanismo utilizado depende de X11.
+
+## 17.5. Skyvern
+
+Revisa cuidadosamente su licencia AGPL.
+
+No copies código AGPL dentro del proyecto si eso introduce obligaciones incompatibles.
+
+Puedes utilizar una integración externa independiente si es legal y técnicamente apropiada.
+
+No introduzcas servicios cloud de pago.
+
+## 17.6. OpenAdapt
+
+Evalúa:
+
+- Grabación.
+- Reproducción.
+- Automatización.
+- Verificación.
+- Flujos reutilizables.
+
+## 17.7. Browser Use
+
+Evalúa sus capacidades reales de automatización.
+
+Prioriza compatibilidad local.
+
+No asumas compatibilidad Firefox sin pruebas.
+
+## 17.8. Nanobrowser
+
+Evalúa la posibilidad de aprovechar sus mecanismos de agentes web.
+
+No introduzcas una extensión obligatoria si existe una alternativa local más sencilla.
+
+## 17.9. OpenHands
+
+Evalúa:
+
+- Orquestación.
+- Herramientas.
+- Agentes.
+- Ejecución de código.
+- Integración MCP.
+- Workflows.
+
+Evita introducir un runtime pesado innecesariamente.
+
+## 17.10. Decisión final
+
+Para cada repositorio, registra:
+
+- Licencia.
+- Dependencias.
+- Compatibilidad.
+- Funcionalidades reutilizables.
+- Coste de mantenimiento.
+- Requisitos de hardware.
+- Riesgos.
+- Integración propuesta.
+- Estado final.
+
+No integres todos los repositorios por obligación.
+
+Integra las capacidades útiles.
+
+El objetivo es obtener la mejor arquitectura, no acumular dependencias.
+
+---
+
+# 18. RENDIMIENTO Y HARDWARE
+
+El entorno objetivo es un equipo Linux de recursos limitados.
+
+Características aproximadas:
+
+- Intel Core i3-1215U.
+- 6 núcleos.
+- 8 hilos.
+- Intel UHD Graphics.
+- 7.5 GB RAM.
+- SSD de 256 GB.
+- Kubuntu KDE Plasma 6.
+- Wayland.
+
+MINATO debe funcionar correctamente en este entorno.
+
+## 18.1. Perfiles
+
+Implementa o mejora:
+
+### LIGHT
+
+- Menor consumo de memoria.
+- Menos agentes simultáneos.
+- Límites de concurrencia reducidos.
+- Capturas bajo demanda.
+- Procesos controlados.
+
+### BALANCED
+
+- Rendimiento equilibrado.
+- Concurrencia moderada.
+- Automatización normal.
+- Recuperación automática.
+
+### ADVANCED
+
+- Más concurrencia.
+- Mayor número de agentes.
+- Automatizaciones complejas.
+- Mayor uso de recursos.
+
+No permitas que ADVANCED bloquee el escritorio.
+
+## 18.2. Optimización
+
+Revisa:
+
+- Fugas de memoria.
+- Timers.
+- Procesos huérfanos.
+- Conexiones abiertas.
+- Eventos SSE.
+- Reintentos.
+- Capturas.
+- Procesamiento de imágenes.
+- Cachés.
+- Carga de componentes.
+- Operaciones de disco.
+
+No sacrifiques estabilidad por animaciones o efectos visuales.
+
+---
+
+# 19. PROVEEDORES DE IA
+
+Conserva el sistema de proveedores existente.
+
+No elimines ninguno.
+
+No cambies credenciales.
+
+No inventes proveedores conectados.
+
+## 19.1. Recuperación
+
+Comprueba la recuperación de la configuración después del inicio de sesión.
+
+## 19.2. Selección
+
+Mejora la selección según:
+
+- Tipo de tarea.
+- Capacidades.
+- Disponibilidad.
+- Latencia.
+- Errores.
+- Límites.
+- Coste.
+- Compatibilidad.
+
+## 19.3. Fallback
+
+Si un proveedor falla:
+
+1. Detectar el error.
+2. Comprobar proveedores alternativos.
+3. Seleccionar uno compatible.
+4. Reintentar.
+5. Registrar el resultado.
+
+No utilizar un proveedor alternativo si no tiene las capacidades necesarias.
+
+## 19.4. Protección
+
+No mostrar claves.
+
+No registrar claves.
+
+No enviar claves al frontend.
+
+No solicitar nuevas credenciales al usuario.
+
+---
+
+# 20. SISTEMA DE HERRAMIENTAS UNIVERSALES
+
+Chat Global debe poder descubrir y utilizar herramientas según sus capacidades.
+
+Construye una capa unificada para:
+
+- Computer Use.
+- Browser Automation.
+- Workflows.
+- Filesystem.
+- Workspace.
+- MCP.
+- Agentes.
+- Skills.
+- Investigación.
+- Ejecución de código.
+- Verificación.
+
+Cada herramienta debe tener:
+
+- Identificador.
+- Descripción.
+- Parámetros.
+- Validación.
+- Permisos.
+- Timeout.
+- Resultado.
+- Evidencia.
+- Manejo de errores.
+
+No permitas herramientas invisibles o inaccesibles para el orquestador.
+
+---
+
+# 21. SISTEMA DE PLANIFICACIÓN INTELIGENTE
+
+MINATO debe poder convertir instrucciones complejas en tareas estructuradas.
+
+Ejemplo:
+
+Usuario:
+
+"Investiga las mejores tecnologías para crear una aplicación, crea un proyecto React, documenta la arquitectura y comprueba que funcione".
+
+MINATO debe generar un plan como:
+
+```text
+TASK 1: RESEARCH
+    |
+TASK 2: ANALYSIS
+    |
+TASK 3: ARCHITECTURE
+    |
+TASK 4: PROJECT CREATION
+    |
+TASK 5: IMPLEMENTATION
+    |
+TASK 6: TESTING
+    |
+TASK 7: VERIFICATION
+    |
+TASK 8: DELIVERY
+```
+
+Cada tarea debe poder asignarse a un agente.
+
+El sistema debe identificar dependencias.
+
+No ejecutar tareas dependientes antes de que sus requisitos estén disponibles.
+
+---
+
+# 22. SISTEMA DE CHECKPOINTS
+
+Las tareas largas necesitan puntos de recuperación.
+
+Implementa checkpoints.
+
+Cada checkpoint debe guardar:
+
+- Identificador de tarea.
+- Estado.
+- Paso actual.
+- Resultados.
+- Archivos.
+- Evidencias.
+- Errores.
+- Decisiones.
+- Fecha.
+- Versión de contexto.
+
+Si MINATO se reinicia:
+
+- Recuperar el checkpoint.
+- Verificar los resultados anteriores.
+- Determinar qué falta.
+- Continuar de forma segura.
+
+No repetir acciones irreversibles.
+
+---
+
+# 23. SISTEMA DE REGISTRO Y OBSERVABILIDAD
+
+Implementa logs estructurados.
+
+Registra:
+
+- ID de ejecución.
+- ID de tarea.
+- ID de agente.
+- Motor.
+- Acción.
+- Duración.
+- Estado.
+- Error.
+- Recuperación.
+- Evidencia.
+
+Permite buscar por:
+
+- Tarea.
+- Agente.
+- Motor.
+- Estado.
+- Fecha.
+- Error.
+
+No registres secretos.
+
+Evita generar logs ilimitados.
+
+Implementa rotación o límites.
+
+---
+
+# 24. API Y BACKEND
+
+Revisa las rutas existentes.
+
+Amplía la API sin romper compatibilidad.
+
+Conserva autenticación.
+
+Conserva validaciones.
+
+Conserva protección SSRF.
+
+Conserva redacción de secretos.
+
+Asegura que todas las operaciones autónomas tengan:
+
+- Validación de entrada.
+- Autenticación.
+- Autorización.
+- Timeout.
+- Manejo de errores.
+- Respuesta consistente.
+
+No expongas endpoints administrativos sin protección.
+
+No permitas que el frontend pueda ejecutar acciones privilegiadas directamente.
+
+---
+
+# 25. FRONTEND Y EXPERIENCIA DE USUARIO
+
+No basta con que el backend funcione.
+
+El usuario debe poder utilizar las capacidades.
+
+Comprueba:
+
+- Estados de carga.
+- Errores.
+- Reconexiones.
+- Cancelación.
+- Aprobaciones.
+- Historial.
+- Progreso.
+- Resultados.
+- Accesibilidad.
+- Responsive.
+- Navegación.
+
+No bloquees la interfaz.
+
+No dejes botones que no hagan nada.
+
+No muestres controles ficticios.
+
+No dejes indicadores de conexión permanentes.
+
+Cada botón debe ejecutar una operación real o estar claramente identificado como no disponible.
+
+---
+
+# 26. PRUEBAS OBLIGATORIAS
+
+No te limites a ejecutar una única suite.
+
+## 26.1. Pruebas unitarias
+
+Prueba:
+
+- Computer Use.
+- Browser Automation.
+- Workflow Engine.
+- Execution Verifier.
+- Task Memory.
+- Error Recovery.
+- Permission Manager.
+- ACP.
+- MCP.
+- Orquestador.
+- Validaciones.
+
+## 26.2. Pruebas de integración
+
+Prueba:
+
+- Chat Global → Orquestador.
+- Orquestador → Agentes.
+- Orquestador → Computer Use.
+- Orquestador → Browser.
+- Orquestador → Workflows.
+- Ejecución → Verificación.
+- Error → Recuperación.
+- Reinicio → Restauración.
+
+## 26.3. Pruebas de navegador
+
+Prueba en navegador real:
+
+1. Abrir Firefox.
+2. Detectar su sesión.
+3. Crear una pestaña.
+4. Navegar.
+5. Leer contenido.
+6. Hacer clic.
+7. Escribir.
+8. Completar un formulario de prueba.
+9. Cambiar de pestaña.
+10. Cerrar una pestaña.
+11. Recuperar una desconexión.
+
+Realiza pruebas equivalentes con Chromium cuando esté disponible.
+
+No uses páginas con operaciones reales peligrosas.
+
+## 26.4. Pruebas de escritorio
+
+En un entorno KDE Wayland real:
+
+1. Detectar entorno.
+2. Capturar pantalla.
+3. Enumerar ventanas.
+4. Enfocar ventana.
+5. Abrir aplicación.
+6. Mover cursor.
+7. Hacer clic.
+8. Doble clic.
+9. Clic derecho.
+10. Scroll.
+11. Escribir.
+12. Ejecutar atajos.
+13. Arrastrar.
+14. Verificar cambios.
+15. Recuperarse de un fallo.
+
+Si no dispones de un escritorio real, no inventes estos resultados.
+
+Marca la prueba como pendiente de validación física.
+
+## 26.5. Pruebas de workflows
+
+Prueba:
+
+- Crear.
+- Guardar.
+- Recuperar.
+- Programar.
+- Ejecutar.
+- Cancelar.
+- Reintentar.
+- Reiniciar backend.
+- Recuperar tareas.
+- Evitar duplicaciones.
+
+## 26.6. Pruebas de Chat Global
+
+Prueba instrucciones reales que combinen distintos motores.
+
+Ejemplo:
+
+"Abre Firefox, investiga tres fuentes sobre una tecnología y prepara un informe en Workspace".
+
+Comprueba que:
+
+- Chat Global interpreta.
+- Selecciona agentes.
+- Selecciona motores.
+- Ejecuta.
+- Verifica.
+- Produce el archivo.
+- Informa resultados.
+
+No basta con comprobar que genera un plan.
+
+## 26.7. Pruebas generales
+
+Ejecuta:
+
+- Tests.
+- Build.
+- TypeScript.
+- Lint.
+- Validación de imports.
+- Validación de rutas.
+- Validación de versiones.
+- Integridad de archivos.
+- Pruebas de seguridad.
+
+Compara resultados con la línea base.
+
+Si existen errores previos, identifícalos por separado.
+
+No ocultes fallos preexistentes.
+
+---
+
+# 27. CRITERIOS DE ACEPTACIÓN
+
+No consideres terminado el proyecto hasta evaluar estos puntos.
+
+| ID | Requisito | Criterio |
+|---|---|---|
+| AC-01 | Preservación | No se pierden funciones existentes |
+| AC-02 | Firebase | Configuración y credenciales preservadas |
+| AC-03 | Agentes | Los 32 agentes siguen disponibles |
+| AC-04 | Skills | Las 14 Skills siguen disponibles |
+| AC-05 | Computer Use | Acciones reales implementadas |
+| AC-06 | Wayland | Compatibilidad comprobada o limitación documentada |
+| AC-07 | Browser | Navegación interactiva real |
+| AC-08 | Firefox | Adaptador funcional o limitación demostrada |
+| AC-09 | Chromium | Interacción real |
+| AC-10 | Workflows | Persistencia y recuperación |
+| AC-11 | Chat Global | Ejecución real de motores |
+| AC-12 | Multiagente | Coordinación funcional |
+| AC-13 | MCP | Herramientas ejecutables y protegidas |
+| AC-14 | ACP | Compatibilidad correctamente identificada |
+| AC-15 | Memory | Recuperación de contexto |
+| AC-16 | Verifier | Evidencias reales |
+| AC-17 | Recovery | Recuperación de errores |
+| AC-18 | Workspace | Operaciones integradas |
+| AC-19 | Live Studio | Acceso y recuperación |
+| AC-20 | Seguridad | Permisos y validaciones |
+| AC-21 | Rendimiento | Funcionamiento en hardware objetivo |
+| AC-22 | Interfaz | Controles funcionales |
+| AC-23 | Tests | Pruebas ejecutadas y documentadas |
+| AC-24 | Build | Compilación correcta |
+| AC-25 | Entrega | ZIP íntegro y verificable |
+
+Clasifica cada requisito:
+
+- COMPLETED.
+- PARTIALLY_COMPLETED.
+- NOT_COMPLETED.
+- BLOCKED.
+- NOT_TESTED.
+
+No marques todos como completados por conveniencia.
+
+---
+
+# 28. CONTROL DE CALIDAD DEL CÓDIGO
+
+Durante el desarrollo:
+
+- Mantén TypeScript correctamente tipado.
+- Evita `any` innecesarios.
+- Evita duplicación.
+- Evita código muerto.
+- Evita funciones vacías.
+- Evita implementaciones ficticias.
+- Evita promesas sin gestionar.
+- Evita listeners duplicados.
+- Evita timers sin limpiar.
+- Evita procesos huérfanos.
+- Evita errores silenciosos.
+- Evita dependencias innecesarias.
+
+No hagas refactors masivos que no aporten valor.
+
+Prioriza correcciones pequeñas, verificables y compatibles.
+
+---
+
+# 29. DOCUMENTACIÓN
+
+Actualiza la documentación técnica.
+
+Crea o actualiza:
+
+- Arquitectura.
+- Computer Use.
+- Browser Automation.
+- Workflow Automation.
+- Chat Global.
+- MCP.
+- ACP.
+- Seguridad.
+- Permisos.
+- Recuperación.
+- Configuración.
+- Pruebas.
+- Limitaciones.
+
+Incluye ejemplos de uso.
+
+Documenta qué herramientas necesita el sistema y cuáles son opcionales.
+
+No describas como disponible una capacidad que no se haya implementado.
+
+---
+
+# 30. ENTREGABLE FINAL
+
+Debes entregar el proyecto modificado.
+
+No quiero solamente un informe.
+
+## 30.1. ZIP final
+
+Genera un ZIP con el proyecto completo.
+
+Conserva:
+
+- Código.
+- Configuración.
+- Archivos necesarios.
+- Documentación.
+- Tests.
+- Recursos.
+- Estructura.
+
+No incluyas:
+
+- `node_modules` innecesarios.
+- Cachés.
+- Archivos temporales.
+- Logs personales.
+- Credenciales.
+- Secretos.
+- Datos privados.
+- Backups redundantes.
+
+No incluyas otros ZIPs antiguos dentro del ZIP final, salvo que sean necesarios para el funcionamiento y estén justificados.
+
+## 30.2. Versión
+
+El archivo recibido se llama `minato.4.2.1.zip`, pero la auditoría detectó metadatos internos 4.1.1.
+
+Debes investigar la discrepancia.
+
+No cambies el número de versión a ciegas.
+
+Establece una versión coherente en:
+
+- package.json.
+- metadata.json.
+- Archivos de versión.
+- Interfaz.
+- Documentación.
+- Scripts.
+
+Si el usuario proporciona una versión base 4.2.1, la siguiente versión debe seguir una estrategia coherente de evolución, sin retroceder silenciosamente a 4.1.1.
+
+No sobrescribas versiones anteriores.
+
+## 30.3. Hash
+
+Genera SHA-256 del ZIP final.
+
+Comprueba su integridad.
+
+Comprueba que pueda extraerse.
+
+Comprueba que no tenga archivos corruptos.
+
+## 30.4. Informe
+
+Entrega:
+
+1. Resumen.
+2. Archivos modificados.
+3. Archivos nuevos.
+4. Funciones implementadas.
+5. Funciones corregidas.
+6. Funciones preservadas.
+7. Problemas encontrados.
+8. Pruebas ejecutadas.
+9. Pruebas fallidas.
+10. Pruebas pendientes.
+11. Limitaciones reales.
+12. Resultado de seguridad.
+13. Resultado de rendimiento.
+14. Versión final.
+15. Nombre del ZIP.
+16. Tamaño.
+17. SHA-256.
+
+---
+
+# 31. REGLAS CONTRA RESULTADOS FICTICIOS
+
+Estas reglas son especialmente importantes.
+
+No afirmes:
+
+- Que Firefox está automatizado si solamente se abrió.
+- Que existe Computer Use completo si solamente se detectaron herramientas.
+- Que el ratón funciona si no se implementaron clics.
+- Que el navegador está conectado si no existe una sesión real.
+- Que Chat Global ejecuta acciones si solamente genera planes.
+- Que los workflows sobreviven a reinicios si no se probó su recuperación.
+- Que ACP es estándar si se trata de un protocolo propio.
+- Que un test demuestra una operación real si utiliza mocks.
+- Que un proyecto está reparado si no se comprobó.
+- Que una tarea terminó si no existen evidencias.
+
+Diferencia siempre:
+
+**IMPLEMENTADO ≠ INTEGRADO ≠ EJECUTADO ≠ VERIFICADO.**
+
+Una funcionalidad solamente puede considerarse completamente terminada cuando las cuatro condiciones aplicables estén demostradas.
+
+---
+
+# 32. ORDEN DE EJECUCIÓN
+
+Trabaja siguiendo este orden.
+
+### FASE 1 — AUDITORÍA Y RESPALDO
+
+- Examinar proyecto.
+- Identificar versión.
+- Analizar arquitectura.
+- Revisar problemas conocidos.
+- Crear backup.
+- Generar baseline.
+
+### FASE 2 — REPARACIÓN DE LA BASE
+
+- Corregir errores estructurales.
+- Corregir integraciones rotas.
+- Corregir persistencia.
+- Corregir recuperación.
+- Corregir estados.
+- Corregir permisos.
+
+### FASE 3 — COMPUTER USE
+
+- Implementar clics.
+- Implementar scroll.
+- Implementar movimiento.
+- Implementar arrastre.
+- Implementar control de ventanas.
+- Implementar verificación.
+- Mejorar compatibilidad Wayland.
+
+### FASE 4 — BROWSER AUTOMATION
+
+- Implementar sesiones reales.
+- Implementar Firefox.
+- Implementar Chromium.
+- Implementar pestañas.
+- Implementar interacciones.
+- Implementar formularios.
+- Implementar verificación.
+
+### FASE 5 — WORKFLOW AUTOMATION
+
+- Mejorar persistencia.
+- Restaurar programaciones.
+- Implementar checkpoints.
+- Implementar recuperación.
+- Evitar duplicaciones.
+
+### FASE 6 — INTEGRACIÓN CHAT GLOBAL
+
+- Conectar motores.
+- Conectar agentes.
+- Conectar Skills.
+- Conectar herramientas.
+- Implementar ejecución real.
+- Implementar progreso.
+- Implementar verificación.
+
+### FASE 7 — MULTIAGENTE Y PROTOCOLOS
+
+- Mejorar orquestador.
+- Mejorar MCP.
+- Verificar ACP.
+- Mejorar comunicación.
+- Mejorar selección dinámica.
+
+### FASE 8 — MEMORIA Y RECUPERACIÓN
+
+- Mejorar Task Memory.
+- Mejorar checkpoints.
+- Mejorar Error Recovery.
+- Mejorar persistencia.
+- Mejorar recuperación después de reinicios.
+
+### FASE 9 — INTERFAZ
+
+- Mejorar Autonomous Control.
+- Mejorar indicadores.
+- Mejorar actividad.
+- Mejorar estados.
+- Mejorar aprobaciones.
+- Mantener Dark Neon Glass.
+
+### FASE 10 — PRUEBAS
+
+- Ejecutar unit tests.
+- Ejecutar integración.
+- Ejecutar E2E.
+- Ejecutar build.
+- Ejecutar TypeScript.
+- Ejecutar lint.
+- Comprobar seguridad.
+- Documentar limitaciones.
+
+### FASE 11 — ENTREGA
+
+- Revisar cambios.
+- Comprobar integridad.
+- Generar ZIP.
+- Calcular SHA-256.
+- Entregar informe.
+
+---
+
+# 33. AUTONOMÍA DE DESARROLLO
+
+No detengas el trabajo para pedir confirmación sobre cada corrección técnica.
+
+Puedes tomar decisiones de ingeniería razonables.
+
+Puedes crear archivos.
+
+Puedes modificar archivos.
+
+Puedes reorganizar código cuando sea necesario.
+
+Puedes implementar nuevas clases, servicios y componentes.
+
+Puedes corregir problemas relacionados con el objetivo.
+
+Puedes optimizar funcionalidades existentes.
+
+Puedes añadir pruebas.
+
+Puedes mejorar documentación.
+
+Puedes elegir la mejor solución técnica compatible con el proyecto.
+
+No debes pedir autorización para cada cambio de código ordinario.
+
+Sin embargo, no debes realizar operaciones destructivas, alterar datos reales, modificar Firebase, publicar información, desplegar servicios externos o realizar acciones irreversibles sin autorización.
+
+Si una integración no puede completarse por falta de un recurso externo, no te quedes paralizado: desarrolla la parte independiente y deja el adaptador preparado, documentado y probado.
+
+No sustituyas una implementación real por una simulación para poder marcar una tarea como terminada.
+
+---
+
+# 34. RESULTADO FINAL ESPERADO
+
+Quiero que MINATO AI STUDIO evolucione hacia una plataforma donde Chat Global pueda coordinar:
+
+- 32 agentes.
+- 14 Skills.
+- Proveedores de IA.
+- Computer Use.
+- Browser Automation.
+- Workflow Automation.
+- MCP.
+- ACP.
+- Workspace.
+- Live Studio.
+- Task Memory.
+- Execution Verifier.
+- Error Recovery.
+- Gestión de archivos.
+- Automatización de tareas.
+- Investigación.
+- Desarrollo de software.
+- Ejecución de procesos.
+- Recuperación de tareas.
+
+El usuario debe poder hablar normalmente con MINATO.
+
+No debería necesitar conocer qué motor debe utilizar.
+
+No debería tener que seleccionar manualmente todos los agentes.
+
+No debería tener que dividir cada instrucción en diez solicitudes si el sistema puede planificarla correctamente.
+
+MINATO debe comprender el objetivo, planificar, seleccionar capacidades, ejecutar, verificar y entregar resultados.
+
+**CHAT GLOBAL DEBE SER LA PUERTA DE ENTRADA A TODAS LAS CAPACIDADES DE MINATO.**
+
+Autonomous Control debe convertirse en una capacidad transversal del sistema, no en una aplicación independiente que el usuario tenga que administrar manualmente.
+
+El sistema debe ser capaz de combinar herramientas y agentes para resolver tareas complejas.
+
+---
+
+# 35. INSTRUCCIÓN FINAL
+
+No quiero que termines cuando hayas creado los archivos.
+
+No quiero que termines cuando compile.
+
+No quiero que termines cuando la interfaz se vea bonita.
+
+No quiero que termines cuando las pruebas simuladas pasen.
+
+Quiero que avances hasta donde el entorno y los permisos permitan, implementando las capacidades reales y verificando cada una.
+
+Si detectas un fallo durante el desarrollo, corrígelo antes de entregar.
+
+Si una corrección rompe otra funcionalidad, soluciona la regresión.
+
+Si una prueba revela una integración incompleta, vuelve al código y corrígela.
+
+Si una capacidad depende de otra, implementa la dependencia primero.
+
+Si una función no puede probarse físicamente, déjala claramente identificada como pendiente de validación real.
+
+No escondas limitaciones.
+
+No inventes resultados.
+
+No reduzcas el alcance.
+
+No elimines funcionalidades existentes.
+
+No entregues una versión simplificada.
+
+No entregues solamente código parcial cuando puedas completar la implementación.
+
+**TU OBJETIVO ES ENTREGAR UNA EVOLUCIÓN REAL, FUNCIONAL, ESTABLE Y VERIFICABLE DE MINATO AI STUDIO.**
+
+Comienza con la auditoría completa del ZIP proporcionado y continúa con la implementación siguiendo las fases anteriores.
+
+No te limites a planificar.
+
+**EJECUTA EL TRABAJO. CORRIGE. IMPLEMENTA. INTEGRA. PRUEBA. VERIFICA. ENTREGA.**
+
+# FIN DEL PROMPT MAESTRO

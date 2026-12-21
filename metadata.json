@@ -1,0 +1,7 @@
+{
+  "name": "MINATO Beta",
+  "version": "4.8.0",
+  "description": "MINATO Beta — Espacio de trabajo persistente con proyectos inteligentes, Chat Global multi-agente, Live Studio integrado e Información Universal en tiempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

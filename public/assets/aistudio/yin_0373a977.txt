@@ -1,0 +1,1697 @@
+MINATO AI STUDIO — EVOLUCIÓN UNIVERSAL, AUTÓNOMA Y COMUNITARIA
+
+1. MISIÓN PRINCIPAL
+
+Quiero que trabajes sobre mi proyecto existente MINATO AI STUDIO, tomando como referencia su versión 3.1.0 y todos los repositorios adicionales que he proporcionado.
+
+No quiero crear otra aplicación desde cero.
+
+Quiero evolucionar MINATO hasta convertirlo en una plataforma universal de inteligencia artificial capaz de investigar, razonar, programar, diseñar, construir, ejecutar, probar, reparar y entregar proyectos de prácticamente cualquier naturaleza.
+
+El objetivo es construir una plataforma que pueda competir conceptualmente con los mejores entornos de desarrollo asistidos por IA, aprovechando diferentes modelos, proveedores, agentes, herramientas y tecnologías.
+
+Pero existe una diferencia fundamental:
+
+MINATO no debe estar diseñado únicamente para beneficiar a su propietario. Debe convertirse en una herramienta accesible, comprensible y útil para ayudar a otras personas, especialmente aquellas que no tienen recursos económicos suficientes para pagar múltiples plataformas de inteligencia artificial.
+
+Quiero una arquitectura ambiciosa, sostenible, segura, abierta a nuevas integraciones y preparada para evolucionar.
+
+No confundas tener una funcionalidad implementada con tenerla realmente integrada y funcionando.
+
+Tu trabajo debe demostrarlo mediante código, pruebas y resultados verificables.
+
+2. PRIMERA FASE: AUDITORÍA COMPLETA DE MINATO 3.1.0
+
+Antes de modificar cualquier cosa, inspecciona todo el proyecto.
+
+Analiza:
+
+Frontend.
+
+Backend.
+
+Arquitectura general.
+
+Base de datos.
+
+Firebase Authentication.
+
+Firestore.
+
+Proveedores.
+
+Modelos.
+
+API Keys.
+
+Sistema de rotación.
+
+Resiliencia.
+
+Chat IA.
+
+Chat Global.
+
+Live Studio.
+
+Sistema multiagente.
+
+Memoria.
+
+Herramientas.
+
+Terminal.
+
+Gestión de archivos.
+
+Ejecución de código.
+
+Dependencias.
+
+Seguridad.
+
+Rendimiento.
+
+Persistencia.
+
+Recuperación de sesiones.
+
+Pruebas automatizadas.
+
+Interfaz y experiencia de usuario.
+
+Inspecciona especialmente los componentes existentes:
+
+SmartModelRouter.
+
+MultiAgentMessageBus.
+
+buildAgentExecutionDag.
+
+TaskContinuityManager.
+
+ToolCapabilityRegistry.
+
+DependencyInspector.
+
+IncrementalBuilder.
+
+LivePreviewValidator.
+
+MinatoAutonomousSupervisor.
+
+MinatoAutonomousRepairEngine.
+
+WorkflowEngine.
+
+MemoryEngine.
+
+KeyPoolManager.
+
+ProviderRegistry.
+
+UsageTracker.
+
+GlobalOrchestrator.
+
+No reconstruyas estas funcionalidades si ya existen.
+
+Determina cuáles están correctamente conectadas, cuáles funcionan parcialmente y cuáles existen solamente como implementaciones aisladas.
+
+Identifica:
+
+Funcionalidades terminadas.
+
+Funcionalidades incompletas.
+
+Funcionalidades duplicadas.
+
+Funcionalidades desconectadas.
+
+Errores arquitectónicos.
+
+Límites artificiales.
+
+Cuellos de botella.
+
+Problemas de seguridad.
+
+Oportunidades de optimización.
+
+Capacidades que todavía no existen.
+
+Entrega evidencias con rutas y nombres de archivos, no afirmaciones basadas únicamente en la documentación.
+
+3. SEGUNDA FASE: INVESTIGACIÓN DE TODOS LOS REPOSITORIOS EXTERNOS
+
+Localiza los archivos ZIP y repositorios que fueron proporcionados junto con el proyecto.
+
+Entre los nombres conocidos están:
+
+NVAI-open-main.
+
+OmniRoute-release-v3.8.56.
+
+OpenBot-main.
+
+Agent-Reach-main.
+
+awesome-freellm-apis-main.
+
+FreeLLM-main.
+
+FreeLLMAPI-main.
+
+OpenBot-Hub-main.
+
+i-have-adhd-main.
+
+Busca también cualquier otro repositorio o archivo adicional proporcionado.
+
+IMPORTANTE:
+
+No supongas que todos los archivos siguen disponibles. Comprueba su existencia, contenido, estructura, tecnologías, dependencias y licencias.
+
+Si algún repositorio no está disponible, identifícalo como pendiente. No inventes análisis.
+
+Investiga cada repositorio individualmente.
+
+Para cada uno determina:
+
+Qué problema resuelve.
+
+Qué arquitectura utiliza.
+
+Qué tecnologías incorpora.
+
+Qué funcionalidades ofrece.
+
+Qué ventajas tiene.
+
+Qué limitaciones presenta.
+
+Qué componentes podemos reutilizar.
+
+Qué componentes conviene adaptar.
+
+Qué componentes no conviene integrar.
+
+Qué dependencias adicionales requiere.
+
+Qué riesgos de seguridad introduce.
+
+Qué licencia utiliza.
+
+Qué impacto tendría sobre MINATO.
+
+Busca especialmente oportunidades en:
+
+A. Enrutamiento de modelos
+
+Estudia OmniRoute y los proyectos relacionados con enrutamiento de modelos.
+
+Investiga:
+
+Routing inteligente.
+
+Selección automática de modelos.
+
+Balanceo de carga.
+
+Fallback.
+
+Gestión de cuotas.
+
+Distribución de solicitudes.
+
+Latencia.
+
+Disponibilidad.
+
+Costes.
+
+Compatibilidad entre proveedores.
+
+Enrutamiento según complejidad de tareas.
+
+B. Inteligencia artificial y modelos gratuitos
+
+Estudia FreeLLM, FreeLLMAPI y awesome-freellm-apis.
+
+Investiga nuevas APIs, modelos gratuitos, proveedores alternativos y servicios que permitan ampliar las capacidades de MINATO.
+
+No te limites a las integraciones existentes.
+
+Busca oportunidades para superar los siete proveedores actuales y disponer de un catálogo ampliable de más de 25 proveedores y servicios de modelos, cuando existan opciones compatibles y sostenibles.
+
+C. Investigación y acceso a información
+
+Estudia Agent Reach.
+
+Investiga capacidades de:
+
+Investigación web.
+
+Recuperación de información.
+
+Navegación.
+
+Lectura de documentación.
+
+Extracción de información.
+
+Análisis de repositorios.
+
+Investigación académica.
+
+Búsqueda de fuentes.
+
+Verificación de resultados.
+
+D. Sistemas de agentes
+
+Estudia ambos proyectos OpenBot y OpenBot-Hub si están disponibles.
+
+No los confundas.
+
+Investiga:
+
+Delegación de tareas.
+
+Agentes especializados.
+
+Comunicación entre agentes.
+
+Planificación.
+
+Ejecución paralela.
+
+Supervisión.
+
+Evaluación.
+
+Coordinación.
+
+Memoria compartida.
+
+Recuperación ante errores.
+
+E. Capacidades multimodales
+
+Estudia NVAI-Open y los demás repositorios para identificar oportunidades relacionadas con:
+
+Imágenes.
+
+Audio.
+
+Voz.
+
+Vídeo.
+
+Visión artificial.
+
+Documentos.
+
+Procesamiento multimodal.
+
+Generación de contenido.
+
+Comprensión de diferentes formatos.
+
+RESULTADO OBLIGATORIO DE LA INVESTIGACIÓN
+
+Crea una matriz comparativa que incluya:
+
+Repositorio
+
+Funcionalidades
+
+Ventajas
+
+Integración posible
+
+Dificultad
+
+Riesgos
+
+Prioridad
+
+Clasifica cada propuesta:
+
+IMPRESCINDIBLE.
+
+MUY RECOMENDABLE.
+
+RECOMENDABLE.
+
+EXPERIMENTAL.
+
+NO CONVIENE INTEGRAR.
+
+No integres código de terceros sin revisar su licencia, seguridad y compatibilidad.
+
+No copies proyectos completos dentro de MINATO si es posible reutilizar solamente sus componentes útiles.
+
+4. TERCERA FASE: MINATO UNIVERSAL MODEL ECOSYSTEM
+
+Quiero que MINATO pueda trabajar con una cantidad amplia de proveedores y modelos.
+
+Actualmente existen siete proveedores visibles:
+
+Groq.
+
+Gemini.
+
+Gemini IA Studio.
+
+OpenRouter.
+
+NVIDIA NIM.
+
+Cohere.
+
+Pollinations.
+
+Los seis primeros cuentan con credenciales privadas configuradas en Firebase. Pollinations es un proveedor adicional.
+
+NO solicites nuevas API Keys.
+
+NO elimines las existentes.
+
+NO modifiques la configuración de Firebase para volver a registrar los proveedores.
+
+Las credenciales existentes deben recuperarse mediante la sesión autenticada y el mecanismo de sincronización ya implementado.
+
+Objetivo de expansión
+
+Investiga cómo ampliar el ecosistema para disponer de más de 25 proveedores y servicios de modelos, si técnicamente resulta viable.
+
+No quiero limitar artificialmente la plataforma a 7, 10 o 15 proveedores.
+
+Tampoco quiero un número mínimo obligatorio.
+
+Quiero que MINATO pueda incorporar nuevos proveedores progresivamente.
+
+Investiga e implementa una arquitectura extensible con:
+
+Adaptadores universales.
+
+Registro dinámico de proveedores.
+
+Descubrimiento de modelos.
+
+Compatibilidad por capacidades.
+
+Catálogo actualizado.
+
+Detección de disponibilidad.
+
+Health checks.
+
+Clasificación de modelos.
+
+Enrutamiento inteligente.
+
+Selección por tarea.
+
+Gestión de cuotas.
+
+Medición de latencia.
+
+Gestión de errores.
+
+Control de costes.
+
+Distingue entre proveedores, servicios y modelos.
+
+No presentes 25 modelos como si fueran 25 proveedores diferentes.
+
+Cada proveedor debe ofrecer únicamente los modelos y capacidades que realmente soporta.
+
+5. CUARTA FASE: MINATO INTELLIGENT KEY ROTATION ENGINE
+
+ESTA ES UNA DE LAS PRIORIDADES MÁS IMPORTANTES.
+
+Quiero perfeccionar el sistema de rotación de API Keys.
+
+Actualmente MINATO ya dispone de KeyPoolManager y mecanismos de resiliencia.
+
+No construyas otro sistema duplicado.
+
+Audita el existente y complétalo.
+
+A. Cantidad de API Keys
+
+No debe existir un límite artificial de cinco API Keys por proveedor.
+
+Quiero poder registrar tantas claves como permita la arquitectura y el servicio correspondiente.
+
+Por ejemplo:
+
+Groq: 15 claves.
+
+Gemini: 20 claves.
+
+OpenRouter: 12 claves.
+
+NVIDIA NIM: 10 claves.
+
+Cohere: 8 claves.
+
+Estas cantidades son ejemplos, no límites ni objetivos obligatorios.
+
+Investiga si existen restricciones en:
+
+Frontend.
+
+Backend.
+
+Esquemas de validación.
+
+Firestore.
+
+Formularios.
+
+Configuración.
+
+Serialización.
+
+Persistencia.
+
+Gestión de memoria.
+
+Procesamiento concurrente.
+
+Elimina límites artificiales que no sean necesarios.
+
+No elimines límites de seguridad, protección contra abuso o restricciones impuestas por los proveedores.
+
+B. Rotación automática
+
+Cuando una API Key alcance su cuota o presente un error recuperable:
+
+Identificar la clave afectada.
+
+Clasificar el error.
+
+Marcar temporalmente la clave según corresponda.
+
+Seleccionar otra clave disponible.
+
+Reintentar de forma segura.
+
+Continuar la operación.
+
+Registrar el resultado.
+
+No debe ser necesario cambiar manualmente de clave.
+
+C. Clasificación inteligente
+
+Diferencia correctamente:
+
+HTTP 401.
+
+HTTP 403.
+
+HTTP 402.
+
+HTTP 408.
+
+HTTP 429.
+
+RESOURCE_EXHAUSTED.
+
+QUOTA_EXCEEDED.
+
+TIMEOUT.
+
+Errores 500.
+
+Errores 502.
+
+Errores 503.
+
+Errores 504.
+
+Errores de red.
+
+Errores de formato.
+
+Errores permanentes.
+
+No trates todos los errores como si significaran agotamiento de cuota.
+
+Respeta Retry-After cuando exista.
+
+Implementa cooldown, circuit breakers, recuperación y estados por clave.
+
+D. Distribución inteligente
+
+Investiga y aplica estrategias adecuadas:
+
+Round Robin.
+
+Weighted Round Robin.
+
+Least Connections.
+
+Least Recently Used.
+
+Selección por disponibilidad.
+
+Selección por cuota restante, cuando pueda conocerse.
+
+Selección por latencia.
+
+Selección por rendimiento.
+
+No utilices una estrategia que provoque un consumo innecesario o una sobrecarga.
+
+E. Recuperación automática
+
+Cuando una clave vuelva a estar disponible, debe poder regresar al conjunto de claves saludables.
+
+No la marques como inutilizable permanentemente por un error temporal.
+
+F. Protección de credenciales
+
+Las claves nunca deben:
+
+Aparecer en logs.
+
+Mostrarse en la interfaz.
+
+Incluirse en respuestas de errores.
+
+Enviarse al navegador innecesariamente.
+
+Guardarse en texto plano cuando deban estar protegidas.
+
+Compartirse entre usuarios sin autorización.
+
+6. QUINTA FASE: FALLBACK UNIVERSAL ENTRE PROVEEDORES
+
+No basta con rotar entre claves del mismo proveedor.
+
+Quiero que MINATO pueda cambiar automáticamente de proveedor cuando todas las claves disponibles de uno fallen.
+
+Ejemplo:
+
+Groq:
+
+Clave 1: cuota agotada.
+
+Clave 2: cuota agotada.
+
+Clave 3: límite temporal.
+
+Clave 4: error recuperable.
+
+MINATO busca otro proveedor compatible.
+
+Gemini:
+
+Modelo disponible.
+
+Solicitud ejecutada.
+
+Si Gemini falla, busca OpenRouter u otra alternativa compatible.
+
+Esto debe ser automático.
+
+Requisitos
+
+Compatibilidad real entre modelos.
+
+Selección según la tarea.
+
+Conservación del contexto.
+
+Conservación de archivos y referencias.
+
+Conservación del estado de ejecución.
+
+Control de reintentos.
+
+Protección contra solicitudes duplicadas.
+
+Registro de cambios de proveedor.
+
+Continuidad de tareas.
+
+Recuperación de operaciones interrumpidas.
+
+IMPORTANTE:
+
+No todos los modelos son equivalentes.
+
+No cambies silenciosamente a un modelo que no pueda realizar la tarea.
+
+Comprueba capacidades, contexto máximo, herramientas, formatos, visión y demás requisitos antes de seleccionar el sustituto.
+
+Cuando no exista alternativa compatible, explica el motivo y conserva el progreso.
+
+7. SEXTA FASE: CHAT GLOBAL COMO MOTOR UNIVERSAL
+
+Esta es posiblemente la parte más importante de todo MINATO.
+
+Chat Global no debe convertirse en un simple chat con herramientas adicionales.
+
+Debe ser el motor universal de ejecución de la plataforma.
+
+Quiero que cualquier persona pueda describir lo que necesita y que MINATO determine automáticamente cómo realizarlo.
+
+Por ejemplo:
+
+Crear una página web.
+
+Construir una aplicación empresarial.
+
+Crear un videojuego.
+
+Crear un entorno 3D.
+
+Desarrollar una API.
+
+Crear una base de datos.
+
+Programar una aplicación de escritorio.
+
+Crear documentos.
+
+Analizar PDFs.
+
+Investigar repositorios.
+
+Crear automatizaciones.
+
+Diseñar interfaces.
+
+Analizar información.
+
+Construir proyectos científicos.
+
+Crear herramientas educativas.
+
+Desarrollar sistemas complejos.
+
+El usuario no debería tener que seleccionar manualmente agentes, herramientas, proveedores o módulos para cada tarea.
+
+Flujo universal
+
+Comprender la solicitud.
+
+Analizar su complejidad.
+
+Investigar cuando sea necesario.
+
+Identificar capacidades.
+
+Seleccionar modelos.
+
+Crear un plan.
+
+Dividir el trabajo.
+
+Asignar agentes.
+
+Ejecutar tareas.
+
+Crear archivos.
+
+Resolver dependencias.
+
+Ejecutar código.
+
+Validar resultados.
+
+Detectar errores.
+
+Reparar.
+
+Probar nuevamente.
+
+Presentar el resultado.
+
+Todo debe integrarse realmente en Chat Global.
+
+No quiero herramientas existentes que solamente puedan utilizarse desde módulos independientes.
+
+Autonomía
+
+MINATO debe poder trabajar en tareas extensas sin perder el progreso.
+
+Implementa o perfecciona:
+
+Planificación incremental.
+
+Checkpoints.
+
+Continuación automática.
+
+Recuperación después de errores.
+
+Recuperación después de reinicios.
+
+Memoria de proyecto.
+
+Seguimiento de tareas.
+
+Ejecución paralela cuando sea segura.
+
+Control de dependencias.
+
+Detección de bloqueos.
+
+Reparación autónoma.
+
+Verificación de resultados.
+
+No declares una tarea terminada solamente porque se generaron archivos.
+
+Debe comprobar que el resultado funciona.
+
+8. SÉPTIMA FASE: SISTEMA MULTIAGENTE AVANZADO
+
+Investiga las mejores arquitecturas de agentes de los repositorios proporcionados.
+
+Quiero que MINATO pueda crear equipos dinámicos de agentes.
+
+Ejemplos de especializaciones:
+
+Arquitecto de software.
+
+Programador frontend.
+
+Programador backend.
+
+Especialista en bases de datos.
+
+Investigador.
+
+Analista.
+
+Diseñador UI/UX.
+
+Especialista en seguridad.
+
+Ingeniero de pruebas.
+
+Revisor de código.
+
+Especialista en rendimiento.
+
+Especialista multimedia.
+
+Documentalista.
+
+Los agentes deben poder:
+
+Recibir objetivos.
+
+Dividir tareas.
+
+Comunicarse.
+
+Compartir contexto autorizado.
+
+Entregar resultados.
+
+Revisar el trabajo de otros.
+
+Detectar contradicciones.
+
+Resolver conflictos.
+
+Solicitar ayuda.
+
+Reintentar tareas.
+
+Escalar problemas.
+
+Validar resultados.
+
+No quiero agentes decorativos que solamente tengan nombres y descripciones.
+
+Quiero agentes que ejecuten trabajo real.
+
+Utiliza DAG cuando sea conveniente.
+
+Implementa consenso y revisión cruzada para tareas importantes.
+
+Evita paralelizar operaciones que puedan provocar conflictos en los mismos archivos.
+
+9. OCTAVA FASE: MEMORIA, CONTEXTO Y CONTINUIDAD
+
+MINATO debe recordar el trabajo de cada usuario dentro de los límites de privacidad establecidos.
+
+Investiga y perfecciona:
+
+Memoria de conversación.
+
+Memoria de proyecto.
+
+Memoria de largo plazo.
+
+Recuperación contextual.
+
+Indexación.
+
+Búsqueda semántica.
+
+Resúmenes.
+
+Historial de cambios.
+
+Referencias a archivos.
+
+Estado de tareas.
+
+Checkpoints.
+
+Continuidad entre sesiones.
+
+Una tarea extensa no debe depender de que el contexto completo permanezca dentro de una sola conversación con un modelo.
+
+Cuando se agote un modelo o una clave, MINATO debe poder reconstruir el contexto necesario desde su propio estado persistente.
+
+No pierdas decisiones importantes ni avances ya completados.
+
+Cada usuario debe tener su propia memoria privada.
+
+10. NOVENA FASE: MULTIMODALIDAD Y ARCHIVOS
+
+Quiero que MINATO evolucione hacia una plataforma capaz de trabajar con diferentes tipos de información.
+
+Investiga oportunidades para integrar:
+
+PDF.
+
+DOCX.
+
+XLSX.
+
+CSV.
+
+TXT.
+
+Markdown.
+
+Código fuente.
+
+Imágenes.
+
+Audio.
+
+Vídeo.
+
+Archivos comprimidos.
+
+Repositorios completos.
+
+Documentos PDF
+
+Implementa o perfecciona:
+
+Lectura.
+
+Extracción de texto.
+
+Comprensión.
+
+Resumen.
+
+Análisis.
+
+Búsqueda.
+
+Comparación de documentos.
+
+Extracción de tablas.
+
+Referencias por página.
+
+Preguntas y respuestas sobre documentos.
+
+La respuesta debe diferenciar claramente entre información extraída y conclusiones generadas por IA.
+
+Imágenes
+
+Investiga:
+
+Visión artificial.
+
+Comprensión visual.
+
+OCR.
+
+Análisis de interfaces.
+
+Generación de imágenes.
+
+Edición de imágenes.
+
+Audio y vídeo
+
+Investiga capacidades de:
+
+Transcripción.
+
+Comprensión.
+
+Generación de audio.
+
+Síntesis de voz.
+
+Análisis de vídeo.
+
+Resúmenes audiovisuales.
+
+No inventes capacidades de proveedores que no las soporten.
+
+11. DÉCIMA FASE: LIVE STUDIO Y ENTORNO DE INGENIERÍA
+
+Live Studio debe ser un entorno real para construir y visualizar proyectos.
+
+Investiga cómo mejorar:
+
+Vista previa.
+
+Ejecución.
+
+Renderizado.
+
+Gestión de archivos.
+
+Terminal.
+
+Dependencias.
+
+Consola.
+
+Diagnóstico.
+
+Errores.
+
+Validación.
+
+Reparación.
+
+Capturas.
+
+Pruebas visuales.
+
+Quiero que pueda trabajar con proyectos de distintas tecnologías.
+
+Incluye investigación sobre:
+
+React.
+
+TypeScript.
+
+JavaScript.
+
+Python.
+
+Node.js.
+
+HTML.
+
+CSS.
+
+Three.js.
+
+WebGL.
+
+Aplicaciones web.
+
+APIs.
+
+Aplicaciones de escritorio.
+
+Proyectos 3D.
+
+No instales dependencias innecesarias.
+
+Detecta qué existe antes de incorporar nuevas tecnologías.
+
+La validación visual debe utilizar herramientas reales cuando estén disponibles. No confundas una compilación exitosa con una interfaz visual correctamente renderizada.
+
+12. UNDÉCIMA FASE: FIREBASE Y EXPERIENCIA MULTIUSUARIO
+
+ESTA ES UNA PRIORIDAD FUNDAMENTAL PARA EL FUTURO PÚBLICO DE MINATO.
+
+Quiero que una persona pueda abrir MINATO, iniciar sesión con Google y comenzar a utilizarlo inmediatamente.
+
+No quiero obligar a cada usuario a crear su propio proyecto Firebase.
+
+No quiero que tenga que configurar Firestore.
+
+No quiero que tenga que registrar proveedores.
+
+No quiero que tenga que introducir API Keys.
+
+No quiero que tenga que conocer conceptos técnicos.
+
+Infraestructura central
+
+Firebase será administrado centralmente por el propietario de MINATO.
+
+La aplicación debe utilizar esa infraestructura para proporcionar el servicio a los usuarios.
+
+Cada persona debe tener:
+
+Identidad propia.
+
+UID propio.
+
+Conversaciones privadas.
+
+Memoria privada.
+
+Archivos privados.
+
+Proyectos privados.
+
+Preferencias propias.
+
+Historial propio.
+
+Cuotas individuales.
+
+Permisos individuales.
+
+Experiencia de acceso
+
+Usuario abre MINATO.
+
+Selecciona «Continuar con Google».
+
+Google autentica al usuario.
+
+Firebase reconoce o crea su identidad.
+
+MINATO inicializa automáticamente su espacio.
+
+Se preparan sus recursos.
+
+Accede a Chat IA y Chat Global.
+
+No conviertas la verificación por código enviado al correo en un requisito obligatorio para el acceso normal.
+
+Google Authentication será suficiente para el inicio de sesión ordinario, sin perjuicio de verificaciones adicionales cuando sean necesarias por seguridad.
+
+Aislamiento
+
+Un usuario nunca debe poder acceder a:
+
+Conversaciones ajenas.
+
+API Keys ajenas.
+
+Archivos ajenos.
+
+Proyectos ajenos.
+
+Memorias ajenas.
+
+Información privada de otros usuarios.
+
+Verifica las reglas de Firestore y las operaciones del backend.
+
+No basta con ocultar datos en el frontend.
+
+La autorización debe comprobarse en el servidor y en las reglas correspondientes.
+
+Importante: no confundir infraestructura con credenciales de proveedores
+
+Firebase centraliza la identidad y los datos de MINATO.
+
+Las credenciales de proveedores deben permanecer protegidas en el backend.
+
+Los usuarios no deben recibir las claves privadas del propietario.
+
+No compartas secretos entre sesiones.
+
+13. DUODÉCIMA FASE: MINATO COMMUNITY ACCESS
+
+Quiero que MINATO sea una plataforma útil para la comunidad.
+
+El acceso debe ser sencillo y la experiencia debe ser comprensible incluso para personas que nunca han utilizado herramientas avanzadas de IA.
+
+Investiga cómo construir un sistema sostenible de acceso comunitario.
+
+Funcionalidades deseables
+
+Acceso gratuito cuando existan recursos disponibles.
+
+Cuotas transparentes.
+
+Límites justos por usuario.
+
+Protección contra abuso.
+
+Distribución inteligente de recursos.
+
+Priorización razonable.
+
+Indicadores de disponibilidad.
+
+Gestión de consumo.
+
+Control de costes.
+
+Transparencia sobre las capacidades disponibles.
+
+No prometas uso ilimitado si las APIs tienen cuotas o costes.
+
+Quiero que el usuario pueda entender qué puede hacer, qué recursos están disponibles y cuándo puede continuar.
+
+Escalabilidad
+
+Diseña MINATO para que pueda crecer progresivamente.
+
+Investiga:
+
+Multiusuario.
+
+Concurrencia.
+
+Colas de tareas.
+
+Workers.
+
+Límites por usuario.
+
+Escalabilidad del backend.
+
+Gestión de sesiones.
+
+Almacenamiento.
+
+Costes de infraestructura.
+
+Observabilidad.
+
+Recuperación ante fallos.
+
+El propietario no debe asumir riesgos económicos ilimitados por ofrecer acceso gratuito.
+
+14. DECIMOTERCERA FASE: INTERFAZ Y EXPERIENCIA DE USUARIO
+
+Quiero que MINATO tenga una interfaz moderna, profesional, elegante y coherente.
+
+No quiero que parezca una colección de herramientas independientes.
+
+Debe sentirse como una plataforma integrada.
+
+Mantén la identidad visual actual y analiza oportunidades de mejora.
+
+Prioriza:
+
+Diseño moderno.
+
+Jerarquía visual.
+
+Navegación clara.
+
+Paneles organizados.
+
+Animaciones fluidas.
+
+Estados de carga.
+
+Indicadores de ejecución.
+
+Seguimiento de tareas.
+
+Visualización de agentes.
+
+Consumo de recursos.
+
+Modelos utilizados.
+
+Proveedores disponibles.
+
+Errores comprensibles.
+
+Accesibilidad.
+
+Diseño adaptable.
+
+No rediseñes arbitrariamente lo que ya funciona.
+
+No añadas pestañas o módulos innecesarios solamente para mostrar funcionalidades.
+
+Las capacidades deben aparecer donde realmente aporten valor.
+
+15. DECIMOCUARTA FASE: SEGURIDAD Y PRIVACIDAD
+
+La expansión de MINATO no debe debilitar su seguridad.
+
+Audita especialmente:
+
+Autenticación.
+
+Autorización.
+
+Firebase Rules.
+
+Gestión de sesiones.
+
+CSRF.
+
+CORS.
+
+Origin y Host.
+
+SSRF.
+
+DNS rebinding.
+
+Secretos.
+
+API Keys.
+
+Terminal.
+
+Ejecución de código.
+
+Aislamiento de proyectos.
+
+Archivos.
+
+Subidas.
+
+Descargas.
+
+Logs.
+
+Auditoría.
+
+Sandboxing.
+
+Dependencias externas.
+
+Conserva y perfecciona las protecciones existentes.
+
+No desactives mecanismos de seguridad para conseguir que una prueba pase.
+
+Las operaciones destructivas deben contar con protección y posibilidad de recuperación.
+
+Los agentes deben trabajar dentro de permisos explícitos.
+
+16. DECIMOQUINTA FASE: RENDIMIENTO Y OPTIMIZACIÓN
+
+Analiza todo MINATO buscando:
+
+Consultas innecesarias.
+
+Procesos duplicados.
+
+Fugas de memoria.
+
+Consumo excesivo de CPU.
+
+Consumo excesivo de RAM.
+
+Renderizados innecesarios.
+
+Solicitudes redundantes.
+
+Cargas innecesarias.
+
+Dependencias pesadas.
+
+Problemas de concurrencia.
+
+Bloqueos.
+
+Latencias.
+
+Mi entorno de desarrollo es Kubuntu con recursos de hardware limitados.
+
+No quiero que MINATO se convierta en una aplicación pesada e innecesariamente exigente.
+
+Optimiza sin eliminar funcionalidades útiles.
+
+Prioriza operaciones eficientes, cargas bajo demanda, procesamiento incremental y uso responsable de recursos.
+
+No modifiques mi sistema operativo, controladores, entorno de escritorio ni personalizaciones de Kubuntu.
+
+17. DECIMOSEXTA FASE: SISTEMA DE EXTENSIONES Y FUTURO
+
+Quiero que MINATO pueda crecer sin tener que reconstruir su arquitectura cada vez que aparezca una nueva tecnología.
+
+Investiga una arquitectura de extensiones que permita incorporar:
+
+Proveedores.
+
+Modelos.
+
+Herramientas.
+
+Agentes.
+
+Skills.
+
+Integraciones.
+
+Servicios externos.
+
+Capacidades multimodales.
+
+Conectores.
+
+MCP cuando resulte apropiado.
+
+Cada extensión debe tener:
+
+Identificador.
+
+Versión.
+
+Compatibilidad.
+
+Permisos.
+
+Capacidades declaradas.
+
+Validación.
+
+Gestión de errores.
+
+Documentación.
+
+No permitas que una extensión pueda acceder indiscriminadamente a los datos de todos los usuarios.
+
+18. DECIMOSÉPTIMA FASE: PRUEBAS REALES
+
+No quiero resultados inflados.
+
+Distingue siempre:
+
+Pruebas unitarias.
+
+Pruebas de integración.
+
+Pruebas con proveedores simulados.
+
+Pruebas con proveedores reales.
+
+Pruebas de interfaz.
+
+Pruebas visuales.
+
+Pruebas multiusuario.
+
+Pruebas de seguridad.
+
+Pruebas de rendimiento.
+
+Pruebas de continuidad.
+
+A. Prueba de rotación
+
+Utiliza varias claves de prueba y simula cuotas agotadas.
+
+Comprueba que la siguiente clave disponible se selecciona correctamente.
+
+No provoques agotamientos artificiales de cuotas en las cuentas reales del propietario.
+
+B. Prueba de fallback
+
+Comprueba el cambio entre proveedores compatibles.
+
+Verifica que se conserva el contexto y que no se duplican operaciones.
+
+C. Prueba con proveedores reales
+
+Después de iniciar sesión, verifica la sincronización de los proveedores existentes desde Firebase.
+
+Utiliza las credenciales existentes sin mostrarlas.
+
+Realiza solicitudes reales pequeñas y controladas.
+
+No cambies ni elimines las claves existentes.
+
+D. Prueba de tareas extensas
+
+Crea una tarea de ingeniería suficientemente compleja para comprobar:
+
+Continuidad.
+
+Checkpoints.
+
+Rotación.
+
+Cambio de proveedor.
+
+Memoria.
+
+Recuperación.
+
+Validación.
+
+Reparación.
+
+Entrega final.
+
+No basta con una conversación corta.
+
+E. Prueba multiusuario
+
+Utiliza identidades de prueba autorizadas.
+
+Comprueba aislamiento completo de datos, conversaciones, proyectos y credenciales.
+
+F. Prueba visual
+
+Comprueba el renderizado real.
+
+No declares que una interfaz funciona simplemente porque Vite o esbuild compilaron correctamente.
+
+19. DECIMOCTAVA FASE: IMPLEMENTACIÓN
+
+Una vez terminada la investigación y la matriz de oportunidades:
+
+Clasifica las mejoras según:
+
+Beneficio.
+
+Complejidad.
+
+Riesgo.
+
+Dependencias.
+
+Coste.
+
+Compatibilidad.
+
+Impacto sobre MINATO.
+
+Después, prepara una arquitectura de integración y ejecuta las mejoras seguras y compatibles.
+
+No te limites a entregar una lista de ideas.
+
+Quiero resultados reales.
+
+Sin embargo:
+
+No reemplaces Firebase.
+
+No elimines proveedores existentes.
+
+No borres datos.
+
+No rompas la autenticación.
+
+No reconstruyas módulos que ya funcionan.
+
+No dupliques servicios.
+
+No instales dependencias innecesarias.
+
+No introduzcas tecnologías sin justificar su necesidad.
+
+No modifiques configuraciones externas sin autorización.
+
+No publiques credenciales.
+
+No realices cambios destructivos sin autorización.
+
+Para los cambios que puedan afectar datos reales, credenciales, infraestructura pública, costes económicos o seguridad, presenta primero el impacto y solicita autorización.
+
+El resto de las mejoras compatibles puede implementarse de forma incremental, con backups y pruebas.
+
+20. DECIMONOVENA FASE: DOCUMENTACIÓN Y COMUNIDAD
+
+MINATO debe ser comprensible para otras personas.
+
+Prepara documentación que permita a futuros colaboradores entender el proyecto.
+
+Incluye:
+
+Arquitectura.
+
+Instalación.
+
+Inicio de sesión.
+
+Funcionamiento de Chat Global.
+
+Proveedores.
+
+Modelos.
+
+Agentes.
+
+Herramientas.
+
+Firebase.
+
+Seguridad.
+
+Desarrollo.
+
+Extensiones.
+
+Solución de problemas.
+
+Contribuciones.
+
+Diseña una experiencia de incorporación sencilla.
+
+El usuario normal no debe necesitar conocimientos de programación para comenzar.
+
+Los desarrolladores sí deben disponer de documentación técnica suficiente para contribuir.
+
+Investiga cómo preparar el repositorio para una futura publicación comunitaria.
+
+No publiques secretos, configuraciones privadas ni credenciales.
+
+21. INFORME FINAL OBLIGATORIO
+
+Al terminar, presenta un informe estructurado.
+
+A. Estado inicial
+
+Qué tenía MINATO 3.1.0 antes de comenzar.
+
+B. Investigación externa
+
+Qué aportó cada repositorio y cuáles son las mejores oportunidades.
+
+C. Arquitectura
+
+Qué componentes se conservaron, mejoraron, conectaron o sustituyeron.
+
+D. Proveedores
+
+Cuántos proveedores y modelos están realmente integrados.
+
+Diferencia proveedores activos, experimentales y pendientes.
+
+E. Rotación
+
+Explica cómo funciona la rotación de claves, si existen límites artificiales y cómo funciona el fallback entre proveedores.
+
+F. Chat Global
+
+Explica qué capacidades puede ejecutar realmente.
+
+G. Firebase
+
+Explica cómo funciona el inicio de sesión, el provisionamiento y el aislamiento multiusuario.
+
+H. Comunidad
+
+Explica cómo se gestionan las cuotas, los recursos y el acceso gratuito.
+
+I. Seguridad
+
+Explica qué protecciones existen y cuáles se han probado.
+
+J. Pruebas
+
+Incluye resultados verificables.
+
+Separa pruebas simuladas y reales.
+
+K. Archivos modificados
+
+Indica las rutas de los archivos importantes y qué se cambió.
+
+L. Pendientes
+
+Explica qué no pudo implementarse, qué requiere autorización y qué necesita validación externa.
+
+M. Resultado
+
+Indica qué capacidades nuevas tiene MINATO y qué puede hacer realmente.
+
+22. PRINCIPIOS INNEGOCIABLES
+
+MINATO debe evolucionar, no reconstruirse innecesariamente.
+
+Chat Global debe ser el motor universal.
+
+Las capacidades deben estar realmente conectadas.
+
+No debe existir un límite artificial de cinco API Keys.
+
+La rotación debe ser automática.
+
+El fallback debe conservar el trabajo.
+
+Debe poder crecer a más de 25 proveedores y servicios de modelos cuando sea viable.
+
+Firebase debe seguir siendo la infraestructura central.
+
+El usuario normal solo debe necesitar iniciar sesión con Google.
+
+Cada usuario debe tener datos privados y aislados.
+
+No deben compartirse API Keys privadas con el navegador.
+
+Los recursos gratuitos deben gestionarse de forma sostenible.
+
+Las tareas extensas deben poder recuperarse.
+
+Los agentes deben ejecutar trabajo real.
+
+Las pruebas deben demostrar el funcionamiento.
+
+La seguridad no debe sacrificarse por autonomía.
+
+No debe añadirse complejidad innecesaria.
+
+La interfaz debe ser clara y profesional.
+
+MINATO debe estar preparado para recibir contribuciones de la comunidad.
+
+Nunca afirmes que algo está terminado si no puedes demostrarlo.
+
+OBJETIVO FINAL
+
+Quiero construir MINATO AI STUDIO como una plataforma universal de inteligencia artificial, capaz de combinar múltiples modelos, proveedores, agentes y herramientas en un solo entorno.
+
+Una persona debería poder iniciar sesión con Google, abrir Chat Global y solicitar prácticamente cualquier proyecto sin tener que conocer toda la complejidad que existe detrás.
+
+MINATO debe investigar, planificar, ejecutar, aprender del contexto autorizado, corregir errores, continuar tareas y entregar resultados comprobados.
+
+Quiero que sea una plataforma ambiciosa, pero también humana: que ayude a estudiantes, desarrolladores, investigadores, creadores y personas que no pueden permitirse pagar múltiples herramientas de inteligencia artificial.
+
+No busco acumular funciones por acumularlas.
+
+Busco construir algo que realmente funcione, que sea útil, que pueda crecer y que en el futuro otras personas puedan utilizar, estudiar y mejorar.
+
+Piensa como arquitecto principal, ingeniero de software, especialista en IA, investigador y responsable de calidad de MINATO.
+
+Investiga todo lo disponible. Aprovecha las mejores ideas. Conserva lo que funciona. Corrige lo que falla. Integra lo que aporte valor. Demuestra cada resultado.
+
+El objetivo no es que MINATO parezca poderoso.
+
+El objetivo es que realmente lo sea.
